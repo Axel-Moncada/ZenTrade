@@ -14,7 +14,7 @@ interface ReviewFormProps {
 
 const TEXT = {
   es: {
-    question: "¿Zentrade te está ayudando con tu trading?",
+    question: "¿ZenTrade te está ayudando con tu trading?",
     goodTitle: "¡Gracias! ¿Nos cuentas en una frase cómo te ayuda?",
     goodPlaceholder: "Ej: Desde que uso el journal dejé de romper mi límite diario en Apex…",
     badTitle: "Gracias por tu sinceridad. ¿Qué deberíamos mejorar?",
@@ -31,7 +31,7 @@ const TEXT = {
     error: "No se pudo enviar. Intenta de nuevo.",
   },
   en: {
-    question: "Is Zentrade helping your trading?",
+    question: "Is ZenTrade helping your trading?",
     goodTitle: "Thank you! Can you tell us in one sentence how it helps?",
     goodPlaceholder: "E.g. Since I started journaling I stopped breaking my daily limit on Apex…",
     badTitle: "Thanks for being honest. What should we improve?",

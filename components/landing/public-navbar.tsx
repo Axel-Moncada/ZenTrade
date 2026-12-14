@@ -50,7 +50,7 @@ export default function PublicNavbar({ isAuthenticated = false }: PublicNavbarPr
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
-            <Image src={logoMenu} alt="Zentrade Logo" className="h-12 w-auto" />
+            <Image src={logoMenu} alt="ZenTrade Logo" className="h-12 w-auto" />
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-1">

@@ -51,7 +51,7 @@ export function useDocumentPip() {
     if (api.window) return api.window;
     const win = await api.requestWindow({ width, height });
     copyStyles(win);
-    win.document.title = "Zentrade Copilot";
+    win.document.title = "ZenTrade Copilot";
     win.addEventListener("pagehide", () => setPipWindow(null));
     setPipWindow(win);
     return win;

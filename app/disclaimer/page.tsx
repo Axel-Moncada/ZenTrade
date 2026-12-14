@@ -6,7 +6,7 @@ import LegalContent from "@/components/legal/legal-content";
 
 export const metadata: Metadata = {
   title: "Disclaimer",
-  description: "Zentrade disclaimer. The platform does not provide financial advice.",
+  description: "ZenTrade disclaimer. The platform does not provide financial advice.",
   alternates: { canonical: "https://www.zen-trader.com/disclaimer" },
   robots: { index: true, follow: false },
 };

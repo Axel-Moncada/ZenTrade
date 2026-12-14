@@ -43,36 +43,6 @@ export interface BlogContentBlock {
   caption?: string;
 }
 
-/** Pares de posts ES ↔ EN para hreflang. Clave = slug ES, valor = slug EN */
-export const HREFLANG_PAIRS: Record<string, string> = {
-  "como-pasar-apex-trader-funding":          "how-to-pass-apex-trader-funding",
-  "como-pasar-topstep-evaluacion":           "how-to-pass-topstep-evaluation",
-  "como-pasar-evaluacion-ftmo-journal-trading": "how-to-pass-ftmo-evaluation",
-  "consistency-rule-fondeo-explicada":       "consistency-rule-prop-firm-explained",
-  "que-es-un-trading-journal":               "what-is-a-trading-journal",
-  "mejor-journal-trading-futuros-2025":      "best-trading-journal-prop-firms",
-  "mejores-empresas-fondeo-futuros-2025":    "best-prop-firms-futures-traders",
-  "que-es-drawdown-trading":                "what-is-drawdown-trading",
-  "max-daily-loss-como-respetar":           "max-daily-loss-fondeo-how-to-manage",
-  "ninjatrader-journal-trading-futuros":     "ninjatrader-trading-journal",
-};
-
-/** Índice inverso EN → ES generado automáticamente desde HREFLANG_PAIRS */
-const HREFLANG_REVERSE: Record<string, string> = Object.fromEntries(
-  Object.entries(HREFLANG_PAIRS).map(([es, en]) => [en, es])
-);
-
-/** Devuelve el slug del post alternativo en el otro idioma, o null */
-export function getHreflangAlternate(slug: string): string | null {
-  return HREFLANG_PAIRS[slug] ?? HREFLANG_REVERSE[slug] ?? null;
-}
-
-/** Detecta el idioma del post: prioriza campo `lang`, luego infiere desde el autor */
-export function getBlogPostLang(post: BlogPost): "es" | "en" {
-  if (post.lang) return post.lang;
-  return post.author === "Zentrade Team" ? "en" : "es";
-}
-
 export interface BlogPost {
   slug: string;
   title: string;
@@ -85,8 +55,6 @@ export interface BlogPost {
   authorLinkedIn?: string;
   /** Cargo del autor para el schema de persona */
   authorJobTitle?: string;
-  /** Idioma explícito del post. Si se omite, se infiere desde el campo `author`. */
-  lang?: "es" | "en";
   /**
    * Fecha de publicación en formato "YYYY-MM-DD".
    * Si la fecha es futura, el artículo NO aparece en producción
@@ -190,33 +158,33 @@ export function getRelatedPosts(post: BlogPost): BlogPost[] {
   if (!post.relatedSlugs?.length) return [];
   return post.relatedSlugs
     .map((slug) => getPostBySlug(slug))
-    .filter((p): p is BlogPost => p !== null);
+    .filter((p): p is BlogPost => p !== null && isPublished(p));
 }
 
-/** Formats a date string as "March 29, 2026" (en) o "29 de marzo de 2026" (es) */
-export function formatDate(dateStr: string, lang: "es" | "en" = "en"): string {
+/** Formats a date string as "March 29, 2026" */
+export function formatDate(dateStr: string): string {
   const date = new Date(dateStr + "T00:00:00");
-  return date.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", {
+  return date.toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 }
 
-export const CATEGORY_LABELS: Record<string, { es: string; en: string }> = {
-  guias: { es: "Guías", en: "Guides" },
-  comparativas: { es: "Comparativas", en: "Comparisons" },
-  estrategia: { es: "Estrategia", en: "Strategy" },
-  estrategias: { es: "Estrategias", en: "Strategies" },
-  fondeo: { es: "Pruebas de Fondeo", en: "Prop Firm Evaluations" },
-  psicologia: { es: "Psicología", en: "Psychology" },
-  psicologia_trading: { es: "Psicología", en: "Psychology" },
-  educacion: { es: "Educación", en: "Education" },
-  journal: { es: "Journal", en: "Journal" },
-  herramientas: { es: "Herramientas", en: "Tools" },
-  metricas: { es: "Métricas", en: "Metrics" },
+export const CATEGORY_LABELS: Record<string, string> = {
+  guias: "Guides",
+  comparativas: "Comparisons",
+  estrategia: "Strategy",
+  estrategias: "Strategies",
+  fondeo: "Prop Firm Evaluations",
+  psicologia: "Psychology",
+  psicologia_trading: "Psychology",
+  educacion: "Education",
+  journal: "Journal",
+  herramientas: "Tools",
+  metricas: "Metrics",
 };
 
-export function categoryLabel(category: string, lang: "es" | "en" = "en"): string {
-  return CATEGORY_LABELS[category]?.[lang] ?? category;
+export function categoryLabel(category: string): string {
+  return CATEGORY_LABELS[category] ?? category;
 }

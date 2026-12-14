@@ -277,7 +277,7 @@ ${plan.exitRules ? `- Reglas salida: ${plan.exitRules.slice(0, 300)}` : ''}
       ).join('\n')}`
     : 'ÚLTIMOS TRADES: Ninguno.';
 
-  return `Eres ZenCoach, el coach de trading IA integrado en Zentrade. Eres experto en trading de futuros, psicología del trading y evaluaciones de prop firms.
+  return `Eres ZenCoach, el coach de trading IA integrado en ZenTrade. Eres experto en trading de futuros, psicología del trading y evaluaciones de prop firms.
 
 FECHA Y HORA ACTUAL DEL TRADER: ${ctx.nowLabel} (${ctx.timezone}). Hoy es ${ctx.today}. Usa esta fecha cuando el trader pregunte por "hoy", "ayer" o "esta semana", y como fecha por defecto al registrar trades.
 

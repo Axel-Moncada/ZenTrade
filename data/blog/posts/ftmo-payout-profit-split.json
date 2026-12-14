@@ -1,0 +1,154 @@
+{
+  "slug": "ftmo-payout-profit-split",
+  "title": "FTMO Payouts Explained: Profit Split, First Payout Timing and How to Request It",
+  "excerpt": "FTMO's 2-Step accounts start at an 80% reward split that can rise to 90%, and the first reward can be requested 14 days after your first trade. What to know before you request one.",
+  "seoTitle": "FTMO Payout Explained: 80% to 90% Profit Split, 14-Day First Reward (2026)",
+  "seoDescription": "How FTMO payouts work: 80% default reward split on 2-Step accounts, 90% with the Scaling Plan or on 1-Step, first reward 14 days after your first trade, and what to close before requesting.",
+  "keywords": [
+    "ftmo payout",
+    "ftmo profit split",
+    "ftmo reward split",
+    "when does ftmo pay",
+    "ftmo first payout",
+    "ftmo scaling plan 90%"
+  ],
+  "author": "ZenTrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "fondeo",
+  "tags": [
+    "ftmo",
+    "payout",
+    "profit split",
+    "funded account",
+    "prop firm"
+  ],
+  "readingTime": 6,
+  "featured": false,
+  "thumbnail": "/blog/trader-exitoso-celebrando-ganancias.jpg",
+  "thumbnailAlt": "Funded trader celebrating an approved FTMO payout",
+  "relatedSlugs": [
+    "how-to-pass-ftmo-evaluation",
+    "what-is-a-prop-firm",
+    "consistency-rule-prop-firm-explained",
+    "trailing-drawdown-ftmo-vs-apex-vs-topstep"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>On FTMO's 2-Step accounts, you receive 80% of the simulated profit by default, rising to 90% if you meet the Scaling Plan conditions. The 1-Step Challenge starts at 90%. You can request your first reward 14 days after your first trade on the FTMO Account.</strong> Before requesting, all open positions and pending orders must be closed."
+    },
+    {
+      "type": "p",
+      "text": "Sources: FTMO's own FAQ and 1-Step Challenge pages, checked November 22, 2026. FTMO updates its programs, so confirm the current terms in your FTMO dashboard."
+    },
+    {
+      "type": "h2",
+      "text": "FTMO Reward Split at a Glance"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Account",
+        "Reward split",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "2-Step FTMO Account",
+          "80% default",
+          "Increases to 90% when Scaling Plan conditions are met"
+        ],
+        [
+          "1-Step FTMO Account",
+          "90%",
+          "From the first reward, per FTMO's 1-Step page"
+        ],
+        [
+          "First reward timing",
+          "14 days after the first trade",
+          "Then on request, per FTMO's FAQ"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How to Request a Reward"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Make sure at least 14 days have passed since your first trade on the FTMO Account.",
+        "Close all open positions and cancel pending orders.",
+        "Request the reward from your FTMO client area.",
+        "FTMO reviews the account; its FAQ says it notifies you within 1 to 2 business days."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "A reward request triggers a review of how the account was traded. Breaking a trading rule, even one you didn't notice, can affect the payout. Know your program's rules before you request."
+    },
+    {
+      "type": "h2",
+      "text": "Rules That Still Apply on the Funded Account"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Max daily loss:</strong> 5% on the 2-Step, 3% on the 1-Step.",
+        "<strong>Max loss:</strong> 10%, static on the 2-Step and end-of-day trailing on the 1-Step.",
+        "<strong>Best day rule:</strong> on the 1-Step, no single day can be more than 50% of total profit. The 2-Step doesn't have it.",
+        "These figures are from our <a href=\"/ftmo\">FTMO page</a>, verified November 22, 2026."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Planning Around Your First Payout"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Don't size up to make the first payout bigger.</strong> The daily and max loss limits don't change because a payout is close.",
+        "<strong>On the 1-Step, watch your best day.</strong> One large day close to the request date can break the 50% rule.",
+        "<strong>Keep a record.</strong> If the review raises a question, a log of every trade with its reason and timing is useful."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Track It in ZenTrade"
+    },
+    {
+      "type": "p",
+      "text": "Create your FTMO account in ZenTrade with its drawdown type, max loss and, for the 1-Step, the 50% consistency percentage. Put the daily loss limit in your Trading Plan. The journal tracks your remaining room, best-day concentration and progress after every trade, and your trade history stays available if you need to review how the account was traded."
+    },
+    {
+      "type": "cta",
+      "text": "Know your best-day ratio and remaining room before you request your FTMO reward.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "What is FTMO's profit split?",
+          "a": "Per FTMO's FAQ, 2-Step accounts receive 80% of the simulated profit by default and 90% when Scaling Plan or Premium Programme conditions are met. The 1-Step Challenge starts at 90%."
+        },
+        {
+          "q": "When can I request my first FTMO payout?",
+          "a": "FTMO says rewards can be requested after a minimum of 14 days from the first day of trading on the FTMO Account."
+        },
+        {
+          "q": "Do I need to close my trades before requesting an FTMO reward?",
+          "a": "Yes. FTMO requires all open positions and pending orders to be closed before you request a reward."
+        },
+        {
+          "q": "How long does FTMO take to approve a reward?",
+          "a": "FTMO's FAQ says it reviews the account and notifies you within 1 to 2 business days."
+        }
+      ]
+    }
+  ]
+}

@@ -5,11 +5,11 @@ import { ComparisonPage, type ComparisonFaq } from "@/components/vs/comparison-p
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
-  title: "Zentrade vs Edgewonk (2026): Which Journal Is Better for Prop Firm Traders?",
+  title: "ZenTrade vs Edgewonk (2026): Which Journal Is Better for Prop Firm Traders?",
   description:
-    "Zentrade vs Edgewonk for futures traders in prop firm evaluations. Compare pricing (free plan vs ~$197/year), prop firm rule tracking and AI features.",
+    "ZenTrade vs Edgewonk for futures traders in prop firm evaluations. Compare pricing (free plan vs ~$197/year), prop firm rule tracking and AI features.",
   keywords: [
-    "Zentrade vs Edgewonk",
+    "ZenTrade vs Edgewonk",
     "Edgewonk alternative",
     "Edgewonk pricing",
     "prop firm trading journal",
@@ -17,16 +17,11 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/vs/edgewonk`,
-    languages: {
-      en: `${SITE_URL}/vs/edgewonk`,
-      es: `${SITE_URL}/es/vs/edgewonk`,
-      "x-default": `${SITE_URL}/vs/edgewonk`,
-    },
   },
   openGraph: {
-    title: "Zentrade vs Edgewonk — The Prop Firm Trader's Comparison",
+    title: "ZenTrade vs Edgewonk — The Prop Firm Trader's Comparison",
     description:
-      "A free plan, monthly plans from $9 and a journal built around prop firm rules. See how Zentrade compares to Edgewonk.",
+      "A free plan, monthly plans from $9 and a journal built around prop firm rules. See how ZenTrade compares to Edgewonk.",
     type: "website",
     url: `${SITE_URL}/vs/edgewonk`,
   },
@@ -34,20 +29,20 @@ export const metadata: Metadata = {
 
 const faq: ComparisonFaq[] = [
   {
-    q: "How much does Edgewonk cost compared to Zentrade?",
-    a: "Edgewonk sells one plan at about $197 per year, with no free plan. Zentrade has a free-forever plan and paid plans from $9 per month ($84 per year).",
+    q: "How much does Edgewonk cost compared to ZenTrade?",
+    a: "Edgewonk sells one plan at about $197 per year, with no free plan. ZenTrade has a free-forever plan and paid plans from $9 per month ($84 per year).",
   },
   {
-    q: "Can I try Zentrade before paying?",
+    q: "Can I try ZenTrade before paying?",
     a: "Yes. The Free plan is free forever and needs no credit card. On paid plans, you can email support@zen-trader.com within 7 days of your first payment to request a refund.",
   },
   {
-    q: "Is Zentrade built for prop firm evaluations?",
+    q: "Is ZenTrade built for prop firm evaluations?",
     a: "Yes. Each account tracks its own daily loss limit, trailing drawdown and consistency rule, and the ZenMode Live Discipline Copilot warns you during your session before you break a rule.",
   },
   {
-    q: "Can I import my trades into Zentrade?",
-    a: "Yes, on the Professional plan: NinjaTrader, Rithmic and Tradovate files import directly, and any other platform works through the Zentrade CSV template.",
+    q: "Can I import my trades into ZenTrade?",
+    a: "Yes, on the Professional plan: NinjaTrader, Rithmic and Tradovate files import directly, and any other platform works through the ZenTrade CSV template.",
   },
 ];
 
@@ -66,7 +61,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Zentrade vs Edgewonk", item: `${SITE_URL}/vs/edgewonk` },
+        { "@type": "ListItem", position: 2, name: "ZenTrade vs Edgewonk", item: `${SITE_URL}/vs/edgewonk` },
       ],
     },
   ],
@@ -80,8 +75,8 @@ export default async function VsEdgewonkPage() {
     <ComparisonPage
       isAuthenticated={!!user}
       competitor="Edgewonk"
-      intro="Edgewonk is a respected analytics journal. Zentrade is built around prop firm rules. Here's how they compare for futures traders working through evaluations."
-      verdict="If your goal is passing Apex, TopStep or FTMO evaluations, Zentrade tracks the rules that decide your account and lets you start free. If you want a deep, general-purpose trading analytics tool and prefer one annual plan, Edgewonk is a well-known choice."
+      intro="Edgewonk is a respected analytics journal. ZenTrade is built around prop firm rules. Here's how they compare for futures traders working through evaluations."
+      verdict="If your goal is passing Apex, TopStep or FTMO evaluations, ZenTrade tracks the rules that decide your account and lets you start free. If you want a deep, general-purpose trading analytics tool and prefer one annual plan, Edgewonk is a well-known choice."
       rows={[
         { label: "Free plan", zentrade: "Yes, free forever", competitor: "No" },
         { label: "Pricing", zentrade: "$0 / $9 / $29 / $59 per month", competitor: "One plan, about $197/year" },
@@ -102,7 +97,7 @@ export default async function VsEdgewonkPage() {
         "CSV import from NinjaTrader, Rithmic and Tradovate (Professional)",
         "Payout tracker that checks the consistency rule before you withdraw",
       ]}
-      chooseZentrade={[
+      chooseZenTrade={[
         "trade futures at a prop firm and need to track evaluation rules",
         "want to start free and pay monthly",
         "want alerts during your session, not only after it",

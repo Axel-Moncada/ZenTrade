@@ -3,7 +3,7 @@
   "title": "How to Track Emotions in Trading (And Why It Predicts Your Prop Firm Evaluation Results)",
   "excerpt": "Tracking emotions in trading isn't journaling for therapy — it's generating the data that predicts whether you'll pass your next prop firm evaluation. Here's the ROI of emotional tracking with real examples.",
   "seoTitle": "How to Track Emotions in Trading: The ROI for Prop Firm Evaluations",
-  "seoDescription": "How to track emotions in trading and why it predicts prop firm evaluation results. Emotional tracking methods, data patterns, and how Zentrade automates the process.",
+  "seoDescription": "How to track emotions in trading and why it predicts prop firm evaluation results. Emotional tracking methods, data patterns, and how ZenTrade automates the process.",
   "keywords": [
     "how to track emotions trading",
     "emotional trading journal",
@@ -38,7 +38,7 @@
   "content": [
     {
       "type": "p",
-      "text": "Tracking emotions in trading is one of the highest-ROI activities a futures trader can do during a prop firm evaluation — and almost nobody does it. Not because they don't believe psychology matters, but because they don't know what to track, how to track it, or what to do with the data afterward. This guide answers all three questions, with concrete examples of how emotional data predicts evaluation outcomes and how Zentrade makes the tracking process take less than 90 seconds per trade."
+      "text": "Tracking emotions in trading is one of the highest-ROI activities a futures trader can do during a prop firm evaluation — and almost nobody does it. Not because they don't believe psychology matters, but because they don't know what to track, how to track it, or what to do with the data afterward. This guide answers all three questions, with concrete examples of how emotional data predicts evaluation outcomes and how ZenTrade makes the tracking process take less than 90 seconds per trade."
     },
     {
       "type": "callout",
@@ -102,7 +102,7 @@
     },
     {
       "type": "p",
-      "text": "Before entering a trade, pause for 5 seconds and label your emotional state from a fixed list. This is the most predictive method because it captures the emotion that drove the decision, not a post-hoc rationalization. In Zentrade, the emotion tag field appears on the trade entry form — you select from the dropdown before saving the trade."
+      "text": "Before entering a trade, pause for 5 seconds and label your emotional state from a fixed list. This is the most predictive method because it captures the emotion that drove the decision, not a post-hoc rationalization. In ZenTrade, the emotion tag field appears on the trade entry form — you select from the dropdown before saving the trade."
     },
     {
       "type": "h3",
@@ -181,11 +181,11 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Tracks Emotions Specifically"
+      "text": "How ZenTrade Tracks Emotions Specifically"
     },
     {
       "type": "p",
-      "text": "Zentrade is built around emotional data as a first-class metric — not an optional add-on. Here's how it works across plans:"
+      "text": "ZenTrade is built around emotional data as a first-class metric — not an optional add-on. Here's how it works across plans:"
     },
     {
       "type": "p",
@@ -202,7 +202,7 @@
     {
       "type": "callout",
       "variant": "success",
-      "text": "In Zentrade's free plan, you can start tracking emotions today with zero setup. Add a trade, tag the emotion, and the dashboard builds the pattern automatically. No configuration needed — the emotional analysis is built into the core product."
+      "text": "In ZenTrade's free plan, you can start tracking emotions today with zero setup. Add a trade, tag the emotion, and the dashboard builds the pattern automatically. No configuration needed — the emotional analysis is built into the core product."
     },
     {
       "type": "h2",
@@ -235,8 +235,8 @@
           "a": "Track 5-7 states that are directly linked to trading decisions: Focused/Calm, Anxious/Nervous, Frustrated, Confident, Impatient/Bored, FOMO, and Overconfident. More than 8 categories increases friction and reduces consistency. The key is that each label predicts a different behavioral pattern — frustrated predicts revenge trading, impatient predicts low-quality setups, overconfident predicts oversizing."
         },
         {
-          "q": "How does Zentrade track emotions specifically?",
-          "a": "Zentrade includes an emotion tag field in the trade entry form — available on all plans including Free. You select from a dropdown (Focused, Anxious, Frustrated, Confident, Impatient, FOMO, Overconfident) before or immediately after each trade. The dashboard automatically groups your PnL, win rate, and profit factor by emotional state, so you can see your performance profile for each emotional category."
+          "q": "How does ZenTrade track emotions specifically?",
+          "a": "ZenTrade includes an emotion tag field in the trade entry form — available on all plans including Free. You select from a dropdown (Focused, Anxious, Frustrated, Confident, Impatient, FOMO, Overconfident) before or immediately after each trade. The dashboard automatically groups your PnL, win rate, and profit factor by emotional state, so you can see your performance profile for each emotional category."
         },
         {
           "q": "Can emotional tracking help me pass FTMO or Apex evaluations?",
@@ -244,7 +244,7 @@
         },
         {
           "q": "How long does emotional tracking take per trading day?",
-          "a": "With Zentrade, tagging the emotion on a trade takes under 10 seconds — it's one dropdown selection in the trade form. A brief session note at the end of the day takes 2-3 minutes. Total daily investment: under 5 minutes for a full day of tracking. The weekly AI review in Professional and ZenMode provides the analysis automatically, so you don't need to spend additional time interpreting the data."
+          "a": "With ZenTrade, tagging the emotion on a trade takes under 10 seconds — it's one dropdown selection in the trade form. A brief session note at the end of the day takes 2-3 minutes. Total daily investment: under 5 minutes for a full day of tracking. The weekly AI review in Professional and ZenMode provides the analysis automatically, so you don't need to spend additional time interpreting the data."
         },
         {
           "q": "What if I'm not sure what emotion to tag a trade with?",
@@ -286,7 +286,7 @@
     {
       "type": "cta",
       "href": "/register",
-      "buttonText": "Start Free on Zentrade — No Credit Card Required"
+      "buttonText": "Start Free on ZenTrade — No Credit Card Required"
     }
   ],
   "relatedSlugs": [
@@ -295,6 +295,6 @@
     "best-trading-journal-prop-firms",
     "profit-factor-trading-explained"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

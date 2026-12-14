@@ -46,7 +46,7 @@ const faq: ToolFaq[] = [
   },
   {
     q: "Is this calculator free?",
-    a: "Yes. It runs in your browser and does not store your numbers. Zentrade's free plan can also track the rule automatically from the trades you log.",
+    a: "Yes. It runs in your browser and does not store your numbers. ZenTrade's free plan can also track the rule automatically from the trades you log.",
   },
 ];
 
@@ -60,7 +60,7 @@ const jsonLd = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
     },
     {
       "@type": "FAQPage",
@@ -131,7 +131,7 @@ export default async function ConsistencyToolPage() {
         { href: "/blog/apex-consistency-rule-explained-2026", label: "Apex consistency rule explained (2026)" },
         { href: "/blog/consistency-rule-prop-firm-explained", label: "The consistency rule in prop firms, explained" },
         { href: "/tools/trailing-drawdown-calculator", label: "Free trailing drawdown calculator" },
-        { href: "/apex-trader-funding", label: "Zentrade for Apex Trader Funding" },
+        { href: "/apex-trader-funding", label: "ZenTrade for Apex Trader Funding" },
       ]}
       jsonLd={jsonLd}
     />

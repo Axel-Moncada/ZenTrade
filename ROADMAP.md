@@ -1,6 +1,6 @@
-# Zentrade — Roadmap
+# ZenTrade — Roadmap
 
-Última actualización: **2026-11-22**
+Última actualización: **2026-12-14**
 Historial anterior (fases 0–9, marzo 2026): [`docs/archive/ROADMAP-2026-03.md`](docs/archive/ROADMAP-2026-03.md)
 Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -10,11 +10,23 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 
 - **En producción** en https://www.zen-trader.com (Vercel + Supabase).
 - **Cobro**: PayPal Subscriptions (`lib/paypal/`, modo según `PAYPAL_MODE`). Hay clientes de pago reales: uno lleva ~4 meses pagando y subió a Pro el 2026-11-18.
-- **Mercado objetivo**: traders de futuros en **EE.UU.** que buscan pasar evaluaciones de prop firms (Apex, TopStep, FTMO, Tradoverse, Uprofit). LATAM es secundario (rutas `/es/*`, posts en español).
-- **Idiomas**: **English-first** (desde 2026-11-22). UI bilingüe ES/EN (`lib/i18n/translations.ts`, default `en`; el español solo si el navegador está en español). Emails y errores de la API en inglés.
+- **Mercado objetivo**: traders de futuros en **EE.UU.** que buscan pasar evaluaciones de prop firms (Apex, Topstep, FTMO, Lucid, Tradeify).
+- **Idioma**: **solo inglés** desde 2026-12-14 (decisión del fundador). Sitio público, blog y emails ya están 100 % en inglés; falta quitar el español del dashboard (PR aparte).
 - **Planes**: Free · Starter $9 · Professional $29 · ZenMode $59 (anual: $84 / $249 / $499).
 - **Competidor de referencia**: TradeZella ($35/$59/$99 desde julio 2026). Sus quejas más comunes: sincronización con el broker rota, IA de auto-tagging poco fiable, no se puede probar gratis y renovaciones inesperadas.
 - **Posicionamiento**: *"The trading journal built to help you pass your prop firm evaluation"*. Especialista en prop firms y a 1/3 del precio de TradeZella.
+
+---
+
+## Plan SEO/GEO 2026-12-14 (`PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md`)
+
+- [x] **Bloque 1** — higiene técnica: 301 sin cadenas, sitio solo en inglés (`lang="en"`), `llms*.txt` dinámicos, revalidación cada hora, IndexNow con una clave, marca "ZenTrade" (PR `seo/bloque-1`, pendiente de merge y deploy)
+- [ ] Quitar el español del dashboard: selector de idioma del sidebar, `lib/i18n`, diccionarios `{ es, en }` (PR aparte, siguiente)
+- [ ] Fundador: aprobar el merge y desplegar el Bloque 1; verificar el sitio en Bing Webmaster Tools y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo `supabase/templates/*` en Supabase
+- [ ] Bloque 2 — registro limpio y medición (Turnstile, Web Analytics, UTM, eventos de embudo)
+- [ ] Bloque 3 — activación (dashboard vacío en inglés, presets de firma); T3.3 espera decisión del fundador
+- [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
+- [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado
 
 ---
 
@@ -68,13 +80,23 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] Correr `node scripts/indexnow.mjs` después de cada deploy con contenido (hoy da 403: verificar el sitio en Bing Webmaster Tools)
 - [x] Reglas 2026 verificadas en los hubs de Apex, TopStep y FTMO (PR #9)
 - [x] Guías "how to pass" en inglés (Apex, TopStep, FTMO) con las reglas 2026 verificadas y fecha real
-- [ ] Guías en español (`como-pasar-*`, `pasos-evaluacion-ftmo`, `regla-consistencia-ftmo-explicada`) con reglas viejas: corregir
+- [x] `pasos-evaluacion-ftmo`, `regla-consistencia-ftmo-explicada`, `reglas-riesgo-ftmo-futuros-*` y `reglas-riesgo-diario-fondeo` consolidados con 301 (2026-12-13)
+- [ ] Guías en español `como-pasar-*` con reglas viejas: corregir
 - [ ] Decidir si se fusionan las guías "how to pass" con los hubs (canibalización, ver `data/ZENTRADE-SEO-STUDY.md`)
 - [ ] Verificar el MLL de TopStep en 100K y 150K, y sus reglas para operar noticias
-- [ ] Posts en español con "2025" (12)
+- [ ] Posts en español con "2025" en el contenido (los slugs de `mejor-journal-*` y `mejores-empresas-*` ya no lo llevan, 2026-12-13)
 - [ ] Páginas de intención: "best trading journal for Apex" y "best trading journal for TopStep"
 - [ ] **Pegar en Supabase (Auth → Email Templates) las 3 plantillas en inglés** de `supabase/templates/` (Confirm signup, Reset password, Change email address) con su asunto; revisar Magic link e Invite
 - [ ] Unificar el nombre de marca (Zentrade / ZenTrade / zen-trader.com) para que las IA reconozcan una sola entidad
+
+### Indexación en Google (GSC 2026-12-13: 5 indexadas, 66 "descubiertas sin indexar")
+- [x] Consolidar duplicados con 301, enlaces del home a 8 guías pilar y bloque "Tools and guides" en cada post (2026-12-13)
+- [ ] Fundador, después del deploy: reenviar `https://www.zen-trader.com/sitemap.xml` en GSC (quitar el que no tiene www si sigue)
+- [ ] Fundador: "Solicitar indexación" de `/`, `/pricing`, `/ftmo`, `/apex-trader-funding`, `/topstep`, `/vs/tradezella`, `/tools/consistency-rule-calculator`, `/tools/trailing-drawdown-calculator`, `/blog/consistency-rule-prop-firm-explained`, `/blog/max-daily-loss-prop-firms` (unas 10 por día)
+- [ ] Fundador: "Validar corrección" en "Rastreada: actualmente sin indexar"
+- [ ] Congelar posts nuevos hasta que más del 50 % del sitemap esté indexado (decidir si se pausan los programados del 17 al 31 de diciembre)
+- [ ] Fusionar las guías "how to pass" con los hubs de cada firma si la canibalización persiste en 4 semanas
+- [ ] `<html lang="es">` en los posts en español (route groups)
 
 ### Fuera del sitio (fundador)
 - [ ] YouTube en inglés (canal de marca, no "Latam"): demos, "how to track Apex consistency rule", "TradeZella alternative"

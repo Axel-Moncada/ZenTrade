@@ -11,7 +11,7 @@
  *   El piso sigue al pico y se congela al llegar al balance inicial (regla común
  *   de Topstep y Apex; Apex la fija en balance inicial + $100 → pendiente de
  *   parametrizar por prop firm). El pico se calcula con el balance después de cada
- *   trade cerrado (no con P&L flotante intradía, que Zentrade no registra).
+ *   trade cerrado (no con P&L flotante intradía, que ZenTrade no registra).
  */
 
 export type DrawdownType = 'trailing' | 'static';

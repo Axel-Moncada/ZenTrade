@@ -695,7 +695,7 @@ const translations = {
     // ── Tour de onboarding ───────────────────────────────────
     tour: {
       welcome: {
-        title: '¡Bienvenido a Zentrade! 👋',
+        title: '¡Bienvenido a ZenTrade! 👋',
         description: 'Hagamos un recorrido rápido de 30 segundos para que empieces a rastrear tus trades como un profesional.',
       },
       accounts: {
@@ -1423,7 +1423,7 @@ const translations = {
     // ── Onboarding Tour ──────────────────────────────────────
     tour: {
       welcome: {
-        title: 'Welcome to Zentrade! 👋',
+        title: 'Welcome to ZenTrade! 👋',
         description: "Let's take a quick 30-second tour so you can start tracking your trades like a pro.",
       },
       accounts: {

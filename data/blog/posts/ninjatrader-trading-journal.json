@@ -12,7 +12,7 @@
     "ninjatrader prop firm journal",
     "import ninjatrader trades"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-10",
   "updatedAt": "2026-11-22",
@@ -96,16 +96,16 @@
     },
     {
       "type": "h2",
-      "text": "Importing NinjaTrader Trades Into Zentrade"
+      "text": "Importing NinjaTrader Trades Into ZenTrade"
     },
     {
       "type": "p",
-      "text": "Zentrade has a NinjaTrader import preset that reads the Trades grid export: entry time, instrument, side, quantity, profit and cumulative net profit. It is one of our verified import formats, alongside Rithmic (R Trader Pro). CSV import is included in the Professional and ZenMode plans. On the Free and Starter plans you can log trades manually."
+      "text": "ZenTrade has a NinjaTrader import preset that reads the Trades grid export: entry time, instrument, side, quantity, profit and cumulative net profit. It is one of our verified import formats, alongside Rithmic (R Trader Pro). CSV import is included in the Professional and ZenMode plans. On the Free and Starter plans you can log trades manually."
     },
     {
       "type": "ol",
       "items": [
-        "Create the account in Zentrade with your firm's rules: starting balance, drawdown type and amount, profit target and consistency percentage. Put your daily loss limit in your Trading Plan.",
+        "Create the account in ZenTrade with your firm's rules: starting balance, drawdown type and amount, profit target and consistency percentage. Put your daily loss limit in your Trading Plan.",
         "Go to Trades → Import, choose <strong>NinjaTrader</strong> and upload the CSV.",
         "Check the preview, then confirm.",
         "Add tags to the imported trades: setup, emotion, planned or impulsive."
@@ -114,7 +114,7 @@
     {
       "type": "callout",
       "variant": "info",
-      "text": "Honest note: Zentrade does not connect to NinjaTrader automatically. You export and import the CSV. Most traders do it once a day after the close; it takes about a minute."
+      "text": "Honest note: ZenTrade does not connect to NinjaTrader automatically. You export and import the CSV. Most traders do it once a day after the close; it takes about a minute."
     },
     {
       "type": "h2",
@@ -161,8 +161,8 @@
           "a": "NinjaTrader has performance reports and a trade list, but it doesn't track setup tags, emotions, plan adherence or prop firm rules like trailing drawdown and consistency. Most traders pair it with a dedicated journal."
         },
         {
-          "q": "Does Zentrade sync with NinjaTrader automatically?",
-          "a": "No. Zentrade imports the NinjaTrader Trades CSV export on the Professional and ZenMode plans. Manual entry works on every plan, including Free."
+          "q": "Does ZenTrade sync with NinjaTrader automatically?",
+          "a": "No. ZenTrade imports the NinjaTrader Trades CSV export on the Professional and ZenMode plans. Manual entry works on every plan, including Free."
         },
         {
           "q": "Which export should I use: Trades or Executions?",

@@ -19,8 +19,8 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Zentrade — Trading Journal for Prop Firm Futures Traders",
-    template: "%s | Zentrade",
+    default: "ZenTrade — Trading Journal for Prop Firm Futures Traders",
+    template: "%s | ZenTrade",
   },
   description:
     "The AI trading journal built to help futures traders pass prop firm evaluations (Apex, TopStep, FTMO). Track drawdown, consistency rules and revenge trading in one place.",
@@ -34,11 +34,11 @@ export const metadata: Metadata = {
     "TradeZella alternative",
     "consistency rule",
     "trailing drawdown",
-    "Zentrade",
+    "ZenTrade",
   ],
-  authors: [{ name: "Zentrade", url: SITE_URL }],
-  creator: "Zentrade",
-  publisher: "Zentrade",
+  authors: [{ name: "ZenTrade", url: SITE_URL }],
+  creator: "ZenTrade",
+  publisher: "ZenTrade",
   robots: {
     index: true,
     follow: true,
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: "es_ES",
     url: SITE_URL,
-    siteName: "Zentrade",
-    title: "Zentrade — Trading Journal for Prop Firm Futures Traders",
+    siteName: "ZenTrade",
+    title: "ZenTrade — Trading Journal for Prop Firm Futures Traders",
     description:
       "Pass your Apex, TopStep or FTMO evaluation with a journal that tracks drawdown, consistency rules and revenge trading.",
     images: [
@@ -63,13 +63,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Zentrade — Trading Journal for Prop Firm Futures Traders",
+        alt: "ZenTrade — Trading Journal for Prop Firm Futures Traders",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zentrade — Trading Journal for Prop Firm Futures Traders",
+    title: "ZenTrade — Trading Journal for Prop Firm Futures Traders",
     description:
       "Pass your Apex, TopStep or FTMO evaluation with a journal that tracks drawdown, consistency rules and revenge trading.",
     images: ["/og-image.png"],

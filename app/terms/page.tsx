@@ -6,7 +6,7 @@ import LegalContent from "@/components/legal/legal-content";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms and conditions for using the Zentrade platform.",
+  description: "Terms and conditions for using the ZenTrade platform.",
   alternates: { canonical: "https://www.zen-trader.com/terms" },
   robots: { index: true, follow: false },
 };

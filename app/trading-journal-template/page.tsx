@@ -41,7 +41,7 @@ const faq: ToolFaq[] = [
   },
   {
     q: "Is a spreadsheet good enough for a prop firm evaluation?",
-    a: "It's a solid start. The limits show up when you trade several accounts, want to import trades from your platform, or need a warning during your session before you break a rule. That's what a dedicated journal like Zentrade adds.",
+    a: "It's a solid start. The limits show up when you trade several accounts, want to import trades from your platform, or need a warning during your session before you break a rule. That's what a dedicated journal like ZenTrade adds.",
   },
   {
     q: "How often should I fill in my trading journal?",
@@ -49,7 +49,7 @@ const faq: ToolFaq[] = [
   },
   {
     q: "Is the template free?",
-    a: "Yes, it's free with no sign-up. You can also use Zentrade's free plan, which journals your trades and tracks your prop firm rules automatically.",
+    a: "Yes, it's free with no sign-up. You can also use ZenTrade's free plan, which journals your trades and tracks your prop firm rules automatically.",
   },
 ];
 
@@ -58,11 +58,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "DigitalDocument",
-      name: "Zentrade Free Trading Journal Template",
+      name: "ZenTrade Free Trading Journal Template",
       url: URL,
       encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       isAccessibleForFree: true,
-      publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
     },
     {
       "@type": "HowTo",
@@ -118,7 +118,7 @@ function DownloadCard() {
         </a>
         <p className="text-xs text-zen-anti-flash/50">No sign-up. Excel 2019+, Microsoft 365 or Google Sheets.</p>
         <Link href="/register" className="text-sm font-semibold text-zen-caribbean-green hover:underline">
-          Or skip the spreadsheet: journal for free in Zentrade →
+          Or skip the spreadsheet: journal for free in ZenTrade →
         </Link>
       </div>
     </div>
@@ -169,8 +169,8 @@ export default async function TradingJournalTemplatePage() {
           body: (
             <p>
               A spreadsheet is free and flexible, and it&apos;s a great way to build the habit. A journal app saves you the manual
-              work: Zentrade imports NinjaTrader, Rithmic and Tradovate files, tracks each account&apos;s rules automatically and, on
-              ZenMode, warns you during your session before you break a rule. Zentrade also has a free plan.
+              work: ZenTrade imports NinjaTrader, Rithmic and Tradovate files, tracks each account&apos;s rules automatically and, on
+              ZenMode, warns you during your session before you break a rule. ZenTrade also has a free plan.
             </p>
           ),
         },
@@ -180,7 +180,7 @@ export default async function TradingJournalTemplatePage() {
         { href: "/blog/what-is-a-trading-journal", label: "What is a trading journal?" },
         { href: "/tools/consistency-rule-calculator", label: "Free consistency rule calculator" },
         { href: "/tools/trailing-drawdown-calculator", label: "Free trailing drawdown calculator" },
-        { href: "/vs/tradezella", label: "Zentrade vs TradeZella" },
+        { href: "/vs/tradezella", label: "ZenTrade vs TradeZella" },
       ]}
       jsonLd={jsonLd}
     />

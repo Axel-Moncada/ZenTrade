@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight, ArrowLeft } from "lucide-react";
+import { ChevronRight, ArrowLeft, ArrowRight } from "lucide-react";
 import {
   getAllSlugs,
   getPostBySlug,
   getRelatedPosts,
-  getHreflangAlternate,
-  getBlogPostLang,
 } from "@/lib/blog";
 import PostContent from "@/components/blog/post-content";
 import PostHero from "@/components/blog/post-hero";
@@ -15,6 +13,7 @@ import PostCard from "@/components/blog/post-card";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
+import { getTopicLinks } from "@/lib/blog-topic-links";
 
 // Revalida cada hora — artículos programados aparecen sin redeploy
 export const revalidate = 3600;
@@ -38,8 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = post.seoDescription;
   const canonical = `${SITE_URL}/blog/${slug}`;
   const ogImage = `${SITE_URL}/blog/og/${slug}`;
-  const lang = getBlogPostLang(post);
-  const alternateSlug = getHreflangAlternate(slug);
 
   return {
     title,
@@ -70,16 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [ogImage],
     },
-    alternates: {
-      canonical,
-      ...(alternateSlug && {
-        languages: {
-          [lang === "es" ? "en" : "es"]: `${SITE_URL}/blog/${alternateSlug}`,
-          [lang]: canonical,
-          "x-default": lang === "en" ? canonical : `${SITE_URL}/blog/${alternateSlug}`,
-        },
-      }),
-    },
+    alternates: { canonical },
   };
 }
 
@@ -89,7 +77,6 @@ function buildJsonLd(post: ReturnType<typeof getPostBySlug>) {
   const canonical = `${SITE_URL}/blog/${post.slug}`;
   const hasFaq = post.content.some((b) => b.type === "faq");
   const ogImageUrl = `${SITE_URL}/blog/og/${post.slug}`;
-  const lang = getBlogPostLang(post);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -108,7 +95,7 @@ function buildJsonLd(post: ReturnType<typeof getPostBySlug>) {
           name: post.author,
           jobTitle: post.authorJobTitle,
           ...(post.authorLinkedIn && { url: post.authorLinkedIn }),
-          worksFor: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+          worksFor: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
         }
       : {
           "@type": "Organization",
@@ -117,21 +104,21 @@ function buildJsonLd(post: ReturnType<typeof getPostBySlug>) {
         },
     publisher: {
       "@type": "Organization",
-      name: "Zentrade",
+      name: "ZenTrade",
       url: SITE_URL,
     },
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     url: canonical,
     keywords: post.keywords.join(", "),
-    inLanguage: lang === "en" ? "en-US" : "es-ES",
+    inLanguage: "en-US",
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
       { "@type": "ListItem", position: 3, name: post.title, item: canonical },
     ],
@@ -179,7 +166,7 @@ function buildJsonLd(post: ReturnType<typeof getPostBySlug>) {
       "@type": "HowTo",
       name: post.title,
       description: post.seoDescription,
-      inLanguage: lang === "en" ? "en-US" : "es-ES",
+      inLanguage: "en-US",
       step: howToSteps,
     });
   }
@@ -198,8 +185,9 @@ export default async function BlogPostPage({ params }: Props) {
   } = await supabase.auth.getUser();
 
   const related = getRelatedPosts(post);
-  const lang = getBlogPostLang(post);
   const schemas = buildJsonLd(post);
+  const topicLinks = getTopicLinks(post);
+  const blogHref = "/blog";
 
   return (
     <div className="min-h-screen bg-zen-rich-black">
@@ -212,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <PublicNavbar isAuthenticated={!!user} />
 
-      <main lang={lang} className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-24">
+      <main className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-24">
         <div className="max-w-5xl mx-auto">
 
           {/* ── Breadcrumb ── */}
@@ -221,10 +209,10 @@ export default async function BlogPostPage({ params }: Props) {
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-zen-caribbean-green transition-colors duration-200">
-              Inicio
+              Home
             </Link>
             <ChevronRight className="w-3 h-3 text-zen-anti-flash/30" />
-            <Link href="/blog" className="hover:text-zen-caribbean-green transition-colors duration-200">
+            <Link href={blogHref} className="hover:text-zen-caribbean-green transition-colors duration-200">
               Blog
             </Link>
             <ChevronRight className="w-3 h-3 text-zen-anti-flash/30" />
@@ -240,7 +228,7 @@ export default async function BlogPostPage({ params }: Props) {
             itemType="https://schema.org/Article"
             itemProp="articleBody"
           >
-            <PostContent blocks={post.content} lang={lang} />
+            <PostContent blocks={post.content} />
           </article>
 
           {/* ── Tags ── */}
@@ -259,13 +247,42 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </div>
 
+        {/* ── Hubs, calculadoras y comparativas (enlazado interno) ── */}
+        {topicLinks.length > 0 && (
+          <section className="max-w-3xl mx-auto mt-16 pt-12 border-t border-zen-border-soft">
+            <div className="flex items-center gap-3 mb-7">
+              <span className="w-1 h-5 rounded-full bg-zen-caribbean-green shrink-0" />
+              <h2 className="text-xs uppercase tracking-[0.15em] text-zen-anti-flash font-semibold">
+                Tools and guides
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {topicLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="group flex items-start justify-between gap-4 rounded-xl border border-zen-border-soft bg-zen-surface p-5 hover:border-zen-caribbean-green/40 transition-colors duration-200"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors duration-200">
+                      {link.label}
+                    </span>
+                    <span className="block mt-1 text-xs text-zen-anti-flash/60">{link.description}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-zen-anti-flash/40 group-hover:text-zen-caribbean-green transition-colors duration-200" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ── Related posts ── */}
         {related.length > 0 && (
           <section className="max-w-3xl mx-auto mt-16 pt-12 border-t border-zen-border-soft">
             <div className="flex items-center gap-3 mb-7">
               <span className="w-1 h-5 rounded-full bg-zen-caribbean-green shrink-0" />
               <h2 className="text-xs uppercase tracking-[0.15em] text-zen-anti-flash font-semibold">
-                {lang === "es" ? "Artículos relacionados" : "Related articles"}
+                Related articles
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -279,11 +296,11 @@ export default async function BlogPostPage({ params }: Props) {
         {/* ── Back to blog ── */}
         <div className="max-w-3xl mx-auto mt-12">
           <Link
-            href="/blog"
+            href={blogHref}
             className="inline-flex items-center gap-2 text-sm text-zen-anti-flash/60 hover:text-zen-caribbean-green transition-colors duration-200 group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-            {lang === "es" ? "Volver al blog" : "Back to the blog"}
+            Back to the blog
           </Link>
         </div>
       </main>

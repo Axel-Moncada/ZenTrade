@@ -143,15 +143,15 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Tracks Your Consistency Rule in Real Time"
+      "text": "How ZenTrade Tracks Your Consistency Rule in Real Time"
     },
     {
       "type": "p",
-      "text": "<strong>Zentrade</strong> includes a consistency rule tracker in the main dashboard that updates with every trade registered. The consistency percentage — your best day as a percentage of total net profit — is always visible, and the system generates a visual alert when you approach the threshold configured for your specific firm. You can set the consistency limit per account, so if you're running an FTMO evaluation at 30% alongside a Uprofit account also at 30%, each account tracks independently."
+      "text": "<strong>ZenTrade</strong> includes a consistency rule tracker in the main dashboard that updates with every trade registered. The consistency percentage — your best day as a percentage of total net profit — is always visible, and the system generates a visual alert when you approach the threshold configured for your specific firm. You can set the consistency limit per account, so if you're running an FTMO evaluation at 30% alongside a Uprofit account also at 30%, each account tracks independently."
     },
     {
       "type": "p",
-      "text": "Unlike TradeZella, which shows daily P&L but doesn't have a prop-firm-specific consistency rule tracker, or Edgewonk, which operates as a desktop app without real-time alerts, Zentrade was built with the active evaluation trader as the primary user. The dashboard is designed so that the metrics most likely to cause a rejection — consistency percentage, daily drawdown, equity curve slope — are always visible without needing to navigate to a separate report."
+      "text": "Unlike TradeZella, which shows daily P&L but doesn't have a prop-firm-specific consistency rule tracker, or Edgewonk, which operates as a desktop app without real-time alerts, ZenTrade was built with the active evaluation trader as the primary user. The dashboard is designed so that the metrics most likely to cause a rejection — consistency percentage, daily drawdown, equity curve slope — are always visible without needing to navigate to a separate report."
     },
     {
       "type": "h2",
@@ -187,7 +187,7 @@
     },
     {
       "type": "p",
-      "text": "Exceptional trading days — the kind that push the consistency percentage toward the limit — often coincide with specific emotional states: overconfidence after a winning streak, FOMO on a high-volatility news day, or the recovery euphoria after a bad week. Logging these emotions in a trading journal like Zentrade creates a dataset that lets you anticipate and manage these states before they turn into evaluation-ending violations."
+      "text": "Exceptional trading days — the kind that push the consistency percentage toward the limit — often coincide with specific emotional states: overconfidence after a winning streak, FOMO on a high-volatility news day, or the recovery euphoria after a bad week. Logging these emotions in a trading journal like ZenTrade creates a dataset that lets you anticipate and manage these states before they turn into evaluation-ending violations."
     },
     {
       "type": "table",
@@ -208,7 +208,7 @@
           "Low — adjust trading plan"
         ],
         [
-          "Real-time tracker (Zentrade)",
+          "Real-time tracker (ZenTrade)",
           "High — constant visibility of percentage",
           "Low — automatic"
         ],
@@ -237,7 +237,7 @@
         },
         {
           "q": "How do I calculate if I'm violating the consistency rule?",
-          "a": "Divide your best single day's net profit by your total cumulative net profit. If the result is greater than the threshold percentage for your firm (e.g., 30%), you're in violation. Zentrade calculates this automatically and displays it in the dashboard."
+          "a": "Divide your best single day's net profit by your total cumulative net profit. If the result is greater than the threshold percentage for your firm (e.g., 30%), you're in violation. ZenTrade calculates this automatically and displays it in the dashboard."
         },
         {
           "q": "Can I have a very profitable day without violating the rule?",
@@ -248,8 +248,8 @@
           "a": "TopStep's standard Combine evaluation does not have an explicit consistency rule in the same format as FTMO. However, TopStep monitors trading behavior and risk management patterns. Always verify current TopStep rules on their official site."
         },
         {
-          "q": "Does Zentrade track the consistency rule in real time?",
-          "a": "Yes. Zentrade's dashboard shows the consistency percentage updated with every trade. You can configure the threshold for each account based on your specific firm's rules, and the system generates a visual alert when you're approaching the limit."
+          "q": "Does ZenTrade track the consistency rule in real time?",
+          "a": "Yes. ZenTrade's dashboard shows the consistency percentage updated with every trade. You can configure the threshold for each account based on your specific firm's rules, and the system generates a visual alert when you're approaching the limit."
         },
         {
           "q": "What should I do if I'm about to violate the consistency rule?",
@@ -268,8 +268,7 @@
       "type": "ul",
       "items": [
         "<a href=\"/blog/how-to-pass-ftmo-evaluation\">How to pass the FTMO evaluation</a>",
-        "<a href=\"/blog/consistency-rule-fondeo-explicada\">La consistency rule de las prop firms explicada</a>",
-        "<a href=\"/blog/max-daily-loss-fondeo-how-to-manage\">Max daily loss in funded accounts: how to manage it</a>"
+        "<a href=\"/blog/max-daily-loss-prop-firms\">Max daily loss in funded accounts: how to manage it</a>"
       ]
     },
     {
@@ -289,16 +288,15 @@
     },
     {
       "type": "cta",
-      "text": "Track your consistency rule in real time with Zentrade and protect every evaluation from the most common hidden violation.",
+      "text": "Track your consistency rule in real time with ZenTrade and protect every evaluation from the most common hidden violation.",
       "href": "/register",
       "buttonText": "Start free — no credit card"
     }
   ],
   "relatedSlugs": [
     "how-to-pass-ftmo-evaluation",
-    "consistency-rule-fondeo-explicada",
-    "max-daily-loss-fondeo-how-to-manage"
+    "max-daily-loss-prop-firms"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

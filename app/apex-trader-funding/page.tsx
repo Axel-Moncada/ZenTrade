@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, categoryLabel } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
   title: "Best Trading Journal for Apex Trader Funding",
   description:
-    "Zentrade tracks the Apex Trader Funding trailing drawdown, daily loss limit and profit target in real time. The trading journal built for Apex futures evaluations.",
+    "ZenTrade tracks the Apex Trader Funding trailing drawdown, daily loss limit and profit target in real time. The trading journal built for Apex futures evaluations.",
   keywords: [
     "Apex Trader Funding journal",
     "best journal for Apex Trader Funding",
@@ -25,7 +25,6 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/apex-trader-funding`,
-    languages: { en: `${SITE_URL}/apex-trader-funding`, es: `${SITE_URL}/es/apex-trader-funding` },
   },
   openGraph: {
     title: "Best Trading Journal for Apex Trader Funding",
@@ -40,12 +39,12 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Zentrade for Apex Trader Funding — AI Trading Journal",
+    name: "ZenTrade for Apex Trader Funding — AI Trading Journal",
     description:
-      "Zentrade tracks the Apex Trader Funding trailing drawdown, daily loss limit, profit target and payout consistency rule. The trading journal built for Apex futures evaluations.",
+      "ZenTrade tracks the Apex Trader Funding trailing drawdown, daily loss limit, profit target and payout consistency rule. The trading journal built for Apex futures evaluations.",
     url: `${SITE_URL}/apex-trader-funding`,
     inLanguage: "en",
-    publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
   },
   {
     "@context": "https://schema.org",
@@ -64,7 +63,7 @@ const jsonLd = [
         name: "What should a trading journal track for Apex Trader Funding?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Zentrade tracks the Apex trailing drawdown per account: it updates your liquidation floor after every trade so you always know your real buffer, along with your daily P&L, your profit target progress and, on Performance Accounts, the 50% consistency rule for payouts.",
+          text: "ZenTrade tracks the Apex trailing drawdown per account: it updates your liquidation floor after every trade so you always know your real buffer, along with your daily P&L, your profit target progress and, on Performance Accounts, the 50% consistency rule for payouts.",
         },
       },
       {
@@ -80,7 +79,7 @@ const jsonLd = [
         name: "Does Apex Trader Funding have a consistency rule?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Not during the evaluation. On Performance Accounts, Apex applies a 50% consistency rule for payouts: your largest profitable day must be under 50% of your net profit since your last approved payout (updated March 2026; legacy accounts may still use 30%). Zentrade calculates this for you.",
+          text: "Not during the evaluation. On Performance Accounts, Apex applies a 50% consistency rule for payouts: your largest profitable day must be under 50% of your net profit since your last approved payout (updated March 2026; legacy accounts may still use 30%). ZenTrade calculates this for you.",
         },
       },
     ],
@@ -107,15 +106,12 @@ const ZENTRADE_FEATURES = [
 ];
 
 const APEX_SLUGS = [
+  "apex-trailing-drawdown-explained",
+  "apex-consistency-rule-explained-2026",
   "how-to-pass-apex-trader-funding",
-  "como-pasar-apex-trader-funding",
-  "apex-trader-funding-trailing-drawdown-guia",
   "trailing-drawdown-ftmo-vs-apex-vs-topstep",
-  "drawdown-trailing-vs-estatico-prop-firms",
   "what-is-drawdown-trading",
-  "que-es-drawdown-trading",
   "best-prop-firms-futures-traders",
-  "mejores-empresas-fondeo-futuros-2025",
 ];
 
 export default async function ApexPage() {
@@ -152,7 +148,7 @@ export default async function ApexPage() {
             <span className="text-zen-caribbean-green">Apex Trader Funding</span>
           </h1>
           <p className="text-zen-text-muted text-xl max-w-2xl mx-auto mb-8">
-            Zentrade tracks the Apex trailing drawdown floor in real time — the metric
+            ZenTrade tracks the Apex trailing drawdown floor in real time — the metric
             that catches most traders off guard when their equity peaks and then retraces.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -174,7 +170,7 @@ export default async function ApexPage() {
         <section className="mb-20">
           <h2 className="text-2xl font-bold text-zen-anti-flash mb-2">Apex Trader Funding evaluation rules</h2>
           <p className="text-zen-text-muted mb-8">
-            The rules that decide your Apex evaluation and payouts, and how Zentrade tracks each one.
+            The rules that decide your Apex evaluation and payouts, and how ZenTrade tracks each one.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {APEX_RULES.map((rule) => (
@@ -201,11 +197,11 @@ export default async function ApexPage() {
         {/* Features */}
         <section className="mb-20 rounded-2xl border border-zen-caribbean-green/20 bg-zen-surface p-8 lg:p-12">
           <h2 className="text-2xl font-bold text-zen-anti-flash mb-2">
-            What Zentrade tracks for your Apex account
+            What ZenTrade tracks for your Apex account
           </h2>
           <p className="text-zen-text-muted mb-8">
             The trailing drawdown is the hardest rule to track manually because it changes
-            every time your equity hits a new high. Zentrade does it automatically.
+            every time your equity hits a new high. ZenTrade does it automatically.
           </p>
           <ul className="space-y-3">
             {ZENTRADE_FEATURES.map((f) => (
@@ -234,7 +230,7 @@ export default async function ApexPage() {
             {[
               {
                 bad: "Equity spikes to a new high, trailing floor moves up — then a normal retracement kills the account",
-                good: "Zentrade shows the live trailing floor so you always know your real buffer, not just your current P&L",
+                good: "ZenTrade shows the live trailing floor so you always know your real buffer, not just your current P&L",
               },
               {
                 bad: "Hit the daily loss limit after a news event and fail without knowing the exact threshold for your account size",
@@ -242,7 +238,7 @@ export default async function ApexPage() {
               },
               {
                 bad: "One oversized winning day breaks the 50% consistency rule and delays your first payout",
-                good: "Zentrade shows your best day's share of profit and how much more you need before requesting a payout",
+                good: "ZenTrade shows your best day's share of profit and how much more you need before requesting a payout",
               },
               {
                 bad: "Pass the evaluation but lose the funded account because trading habits change under pressure",
@@ -278,7 +274,7 @@ export default async function ApexPage() {
                   className="rounded-xl border border-zen-border-soft bg-zen-surface hover:border-zen-caribbean-green/40 transition-colors p-5 group"
                 >
                   <span className="text-xs font-semibold text-zen-caribbean-green uppercase tracking-wider">
-                    {post.lang === "en" || post.author === "Zentrade Team" ? "EN" : "ES"}
+                    {categoryLabel(post.category)}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors leading-snug">
                     {post.title}
@@ -296,7 +292,7 @@ export default async function ApexPage() {
             Ready to pass your Apex evaluation?
           </h2>
           <p className="text-zen-text-muted mb-8 max-w-xl mx-auto">
-            Set up your Apex account in Zentrade with your plan size and limits.
+            Set up your Apex account in ZenTrade with your plan size and limits.
             Every trade you log is automatically measured against Apex&apos;s trailing drawdown.
           </p>
           <Link href="/register">

@@ -17,7 +17,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 
 ## Producto (estado a 2026-11-22)
 - SaaS **en producción**: https://www.zen-trader.com. Trading journal para traders de futuros que quieren **pasar evaluaciones de prop firms** (Apex, TopStep, FTMO, Tradoverse, Uprofit).
-- **Mercado principal: EE.UU.** (desde 2026-05-28). LATAM es secundario (`/es/*` y posts en español).
+- **Mercado: EE.UU.** (desde 2026-05-28). **Desde 2026-12-14 el producto es 100 % en inglés**: se eliminaron `/es/*`, los posts en español (301 a su par en inglés) y el hreflang.
 - Cobro con **PayPal Subscriptions** (`lib/paypal/`). Hay clientes de pago reales.
 - Planes: Free · Starter $9 · Professional $29 · ZenMode $59. La fuente de verdad de features es `components/shared/plan-features.tsx`; el gating está en `lib/lemonsqueezy/get-user-plan.ts` (`getUserPlan`, el nombre es histórico) y en `lib/hooks/usePlan.ts`.
 - Features principales: cuentas, trades, calendario, dashboard, trading plan, importación CSV (NinjaTrader, Rithmic, Tradovate), ZenCoach (IA), revenge trading, reporte semanal con IA, Radar de mercado, **Copiloto de Disciplina en vivo** (`/dashboard/live-session`), **reseñas reales** (`/dashboard/review` y el admin), afiliados, email marketing desde el admin y blog (`data/blog/posts/*.json`).
@@ -32,13 +32,15 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 - **Seguridad**: RLS estricta; cada usuario solo ve sus datos. Las rutas de admin usan `ADMIN_EMAILS` + `supabaseAdmin`.
 - Las rutas `route.ts` solo exportan handlers HTTP y config de Next. Los helpers van en `lib/`.
 - **🇺🇸 ENGLISH-FIRST (regla tatuada, 2026-11-22)**: toda la pauta va a EE.UU. Un usuario gringo **nunca** debe ver una palabra en español: UI, errores de la API, toasts, emails, CSVs, PDFs, metadata y JSON-LD. El inglés es el idioma por defecto y la versión que se escribe primero, con copy nativo (no traducido) y pensado para **convertir**.
-- **UI bilingüe ES/EN**: el español se mantiene como idioma secundario. **Desde 2026-11-22 las páginas públicas salen siempre en inglés** (sin selector de idioma ni de tema en el menú público y sin auto-detección por navegador); el español solo aparece en `/es/*` y en el dashboard si el usuario lo elige en el sidebar (`zoneLocale` en `lib/i18n/context.tsx`). Todo texto nuevo debe existir en ambos idiomas (`lib/i18n/translations.ts`, o un diccionario local `{ es, en }` dentro del componente). **Emails solo en inglés.**
+- **Solo inglés (decisión del fundador, 2026-12-14)**: no se escribe texto nuevo en español en ningún lado (UI, blog, emails, metadata). No se crean rutas `/es/*` ni hreflang. El español del dashboard (`lib/i18n/translations.ts`, `zoneLocale`, selector de idioma del sidebar) se elimina en un PR aparte después del Bloque 1; mientras tanto, no agregues strings en español.
 - **Conversión sin mentiras**: todo cambio de UI o copy se piensa para convertir (CTA claro, fricción mínima, beneficio concreto), pero **nunca prometas algo que el código no hace**. Verifica cada feature, integración, precio o plazo antes de escribirlo; lo que no existe va como *Coming soon*. (FTC: publicidad engañosa = multas y chargebacks.)
 - **Cobro y reembolsos**: se cobra **desde el día 1** (no hay free trial). El cliente puede **solicitar un reembolso por escrito** a support@zen-trader.com **dentro de los 7 días** siguientes a su primer pago y el fundador decide caso por caso. Nunca escribas "free trial", "money-back guarantee" ni "no questions asked". La frase aprobada: *"Not happy? Email us within 7 days of your first payment to request a refund."*
 - Desktop-first, pero usable en móvil.
 - Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `024_qa_fixes.sql`).
 - **Nada de reseñas, ratings ni testimonios inventados** en el sitio ni en el schema (regla de la FTC de 2024 y política de Google). Solo datos reales (`lib/reviews/`).
 - Prop firms: no inventes reglas ni estadísticas. Verifícalas y cita la fuente.
+- **Marca**: se escribe **"ZenTrade"** en todo texto visible, metadata, schema y `llms.txt` (no "Zentrade"). El dominio (`zen-trader.com`), slugs, keys y nombres de archivo no cambian.
+- **Trabajo con `PROYECTO GENERAL/`**: Claude (chat) hace los análisis y deja documentos de tareas ahí; Claude Code implementa en orden, un PR por bloque, y deja un reporte en `PROYECTO GENERAL/REPORTES/`.
 
 ## Preferencias de usuario
 - Timezone editable por usuario (default `America/Bogota`).

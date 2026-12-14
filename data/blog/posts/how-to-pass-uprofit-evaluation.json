@@ -1,0 +1,185 @@
+{
+  "slug": "how-to-pass-uprofit-evaluation",
+  "title": "How to Pass the Uprofit Evaluation: Confirm Your Rules First, Then Track Them Daily",
+  "excerpt": "Uprofit offers several futures programs, and third-party sources (even Uprofit's own pages at one point) disagree on the numbers. How to confirm your exact rules, then a daily routine for drawdown, consistency and size.",
+  "seoTitle": "How to Pass the Uprofit Evaluation (2026): Rules to Confirm + Daily Routine",
+  "seoDescription": "How to pass an Uprofit futures evaluation: why you should confirm your program's rules in your dashboard first, what to track daily (drawdown, consistency, size) and a step-by-step routine.",
+  "keywords": [
+    "how to pass uprofit",
+    "uprofit evaluation rules",
+    "uprofit consistency rule",
+    "uprofit trailing drawdown",
+    "uprofit futures",
+    "uprofit challenge tips"
+  ],
+  "author": "ZenTrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "fondeo",
+  "tags": [
+    "uprofit",
+    "evaluation",
+    "prop firm",
+    "consistency rule",
+    "futures"
+  ],
+  "readingTime": 7,
+  "featured": false,
+  "thumbnail": "/blog/trader-ganancias-prueba-fondeo-futuros.jpg",
+  "thumbnailAlt": "Futures trader working through a prop firm evaluation",
+  "relatedSlugs": [
+    "consistency-rule-prop-firm-explained",
+    "trailing-drawdown-ftmo-vs-apex-vs-topstep",
+    "prop-firm-evaluation-mistakes",
+    "what-is-a-prop-firm"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>To pass an Uprofit evaluation, first confirm the exact rules of the program you bought in your Uprofit dashboard, because Uprofit runs several futures programs with different drawdown types, targets and consistency rules. Then track three numbers every day: your distance to the drawdown floor, your best day as a share of total profit, and your size relative to the remaining room.</strong>"
+    },
+    {
+      "type": "h2",
+      "text": "Why We Don't Quote Uprofit's Numbers Here"
+    },
+    {
+      "type": "p",
+      "text": "When we researched this guide in November 2026, third-party reviews listed different profit targets, consistency percentages (from 30% to 50%) and profit splits for Uprofit, and drawdowns that are end-of-day trailing on some programs and static on others. One review, <a href=\"https://theindustryspread.com/uprofit-review-consistency-rule-activation-fee-safetynet/\" target=\"_blank\" rel=\"noopener nofollow\">The Industry Spread</a>, reported that on August 9, 2026 Uprofit's own pages showed three different consistency percentages and two different profit splits."
+    },
+    {
+      "type": "p",
+      "text": "Rather than add another set of numbers that may not match your account, this guide tells you which rules to confirm and how to track them. Your dashboard and your purchase terms are the source of truth."
+    },
+    {
+      "type": "h2",
+      "text": "Step 1: Confirm These Rules for Your Program"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Rule",
+        "Question to answer",
+        "Where it matters"
+      ],
+      "rows": [
+        [
+          "Profit target",
+          "How much do I need, in dollars?",
+          "Planning your daily goal"
+        ],
+        [
+          "Drawdown type",
+          "Static, intraday trailing or end-of-day trailing?",
+          "How your floor moves"
+        ],
+        [
+          "Drawdown amount",
+          "How many dollars from my highest balance (or start)?",
+          "Position size"
+        ],
+        [
+          "Daily loss limit",
+          "Is there one? How much?",
+          "Your personal stop"
+        ],
+        [
+          "Consistency rule",
+          "What % can my best day be, and does it apply in the evaluation, at payout or both?",
+          "Whether a big day helps or hurts"
+        ],
+        [
+          "Minimum days",
+          "How many trading days before passing or a payout?",
+          "Pacing"
+        ],
+        [
+          "Contract limits",
+          "Max contracts, and how micros count",
+          "Scaling"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "Screenshot the rules page the day you buy. If the firm updates its rules later, you'll know which version applied to your account."
+    },
+    {
+      "type": "h2",
+      "text": "Step 2: Set Your Own Limits Inside Theirs"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Personal daily limit:</strong> about half of your remaining drawdown room.",
+        "<strong>Risk per trade:</strong> 10% to 15% of the remaining room, converted into contracts with your stop distance.",
+        "<strong>Best-day cap:</strong> if your program has a consistency rule, set a daily profit target that keeps any single day under that percentage of your expected total."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Step 3: A Daily Routine"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "<strong>Before the open:</strong> write your balance, highest balance, floor and remaining room. Set today's limit and max size.",
+        "<strong>During the session:</strong> stop at your personal limit, pause after every loss, don't increase size after a loss.",
+        "<strong>After the close:</strong> log every trade, update your best-day percentage, and recalculate tomorrow's size if the room changed."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Use our free <a href=\"/tools/consistency-rule-calculator\">consistency rule calculator</a> and <a href=\"/tools/trailing-drawdown-calculator\">trailing drawdown calculator</a> with your program's numbers."
+    },
+    {
+      "type": "h2",
+      "text": "Common Ways Uprofit Attempts End"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Assuming the rules of a different Uprofit program, or of another firm.",
+        "One oversized day that breaks the consistency percentage.",
+        "A pullback from a new high reaching a trailing floor.",
+        "Revenge trades after an early loss."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Tracking Uprofit in ZenTrade"
+    },
+    {
+      "type": "p",
+      "text": "Create the account in ZenTrade with your program's starting balance, drawdown type and amount, profit target and consistency percentage. The journal tracks your floor, remaining room, target progress and best-day concentration after every trade, so the numbers you confirmed in Step 1 are checked every session."
+    },
+    {
+      "type": "cta",
+      "text": "Enter your Uprofit program's rules once and track them after every trade.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "What are the Uprofit evaluation rules?",
+          "a": "They depend on the program you buy. Uprofit offers several futures programs with different targets, drawdown types and consistency rules, and third-party sources disagree. Confirm your program's rules in your Uprofit dashboard."
+        },
+        {
+          "q": "Does Uprofit have a consistency rule?",
+          "a": "Sources in 2026 report consistency percentages between 30% and 50%, applied in the evaluation, at payout or both depending on the program. Check your account's terms."
+        },
+        {
+          "q": "Is Uprofit's drawdown trailing or static?",
+          "a": "It depends on the program: some are reported as end-of-day trailing and others as static. Your dashboard shows which one applies."
+        },
+        {
+          "q": "How do I avoid failing Uprofit's consistency rule?",
+          "a": "Set a daily profit cap that keeps your best day below the required percentage of your expected total profit, and check your best-day share after every session."
+        }
+      ]
+    }
+  ]
+}

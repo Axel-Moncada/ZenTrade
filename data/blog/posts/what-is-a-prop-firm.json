@@ -1,0 +1,159 @@
+{
+  "slug": "what-is-a-prop-firm",
+  "title": "What Is a Prop Firm? How Futures Funding Evaluations Work",
+  "excerpt": "A prop firm gives you a simulated or funded account after you pass an evaluation with strict risk rules. How the model works, the rules that decide most attempts, and how to prepare before you pay.",
+  "seoTitle": "What Is a Prop Firm? How Futures Prop Firm Evaluations Work (2026)",
+  "seoDescription": "What a prop firm is, how futures evaluations work step by step, the key rules (profit target, daily loss, trailing drawdown, consistency) and how to prepare before you pay.",
+  "keywords": [
+    "what is a prop firm",
+    "how do prop firms work",
+    "futures prop firm",
+    "prop firm evaluation",
+    "funded trader account",
+    "prop firm rules explained"
+  ],
+  "author": "ZenTrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "fondeo",
+  "tags": [
+    "prop firm",
+    "evaluation",
+    "funded account",
+    "beginners",
+    "futures"
+  ],
+  "readingTime": 8,
+  "featured": false,
+  "thumbnail": "/blog/trader-aprobado-pulgar-arriba-fondeo.jpg",
+  "thumbnailAlt": "Trader giving a thumbs up after passing a prop firm evaluation",
+  "relatedSlugs": [
+    "why-most-traders-fail-prop-firm-evaluations",
+    "best-prop-firms-futures-traders",
+    "trailing-drawdown-ftmo-vs-apex-vs-topstep",
+    "consistency-rule-prop-firm-explained"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>A prop firm (proprietary trading firm) lets you trade its capital, usually a simulated or funded account, after you pass a paid evaluation with strict risk rules. If you pass and keep following the rules, you receive a share of the profits, often 80% to 90%.</strong> The firm earns from evaluation fees and from the profitable traders it keeps."
+    },
+    {
+      "type": "p",
+      "text": "Well-known firms for futures traders include Apex Trader Funding, Topstep, FTMO, Tradoverse and Uprofit. Each one has its own rules and pricing, but the model is similar everywhere."
+    },
+    {
+      "type": "h2",
+      "text": "How It Works, Step by Step"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "<strong>Buy an evaluation</strong> for an account size, such as $50,000. Some firms charge monthly, others a one-time fee.",
+        "<strong>Trade the evaluation</strong> and reach the profit target without breaking any risk rule.",
+        "<strong>Get a funded or performance account.</strong> Many firms charge an activation fee or have extra rules at this stage.",
+        "<strong>Request payouts</strong> once you meet the firm's payout conditions, such as minimum trading days or a consistency rule.",
+        "<strong>Break a rule at any point</strong> and the account is closed. You can usually buy a reset or a new evaluation."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The Rules That Decide Most Attempts"
+    },
+    {
+      "type": "h3",
+      "text": "Profit target"
+    },
+    {
+      "type": "p",
+      "text": "The profit you need to pass. On a $50K futures evaluation it's often $3,000: for example, both Apex and Topstep list $3,000 on their 50K accounts."
+    },
+    {
+      "type": "h3",
+      "text": "Maximum drawdown"
+    },
+    {
+      "type": "p",
+      "text": "The level where the account closes. It can be static (fixed from the start) or trailing (it rises with your highest balance). On a $50K Apex or Topstep evaluation, it's $2,000 and trailing. Read our <a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">trailing vs static drawdown guide</a>."
+    },
+    {
+      "type": "h3",
+      "text": "Daily loss limit"
+    },
+    {
+      "type": "p",
+      "text": "The most you can lose in one day. Some firms always have one (FTMO's 2-Step: 5% per day), some only on certain plans (Apex's 50K end-of-day evaluation: $1,000), and some make it optional (Topstep, depending on what you choose at checkout)."
+    },
+    {
+      "type": "h3",
+      "text": "Consistency rule"
+    },
+    {
+      "type": "p",
+      "text": "A limit on how much of your total profit can come from one day. Topstep lists a 55% target in the Combine. Apex applies 50% on Performance Accounts for payouts. FTMO applies a 50% best-day rule on its 1-Step challenge only. See our <a href=\"/blog/consistency-rule-prop-firm-explained\">consistency rule guide</a>."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "text": "Figures above were checked against the firms' help centers on November 22, 2026, for 50K accounts. Prop firm rules change often. Confirm your exact program before trading."
+    },
+    {
+      "type": "h2",
+      "text": "Why Most Traders Fail"
+    },
+    {
+      "type": "p",
+      "text": "Published pass rates vary by firm and by how attempts are counted, but most attempts don't pass. The common causes are behavioral and measurable: oversizing to reach the target fast, revenge trading after a loss, not tracking the trailing floor, and one big day that breaks a consistency rule."
+    },
+    {
+      "type": "h2",
+      "text": "How to Prepare Before You Pay"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Read the firm's full rulebook, including payout rules, not just the target and drawdown.",
+        "Trade the same plan on a simulator with the same rules for at least a few weeks.",
+        "Size from the drawdown, not from the profit target.",
+        "Write a trading plan with a personal daily limit below the firm's.",
+        "Log every trade from day one so you can see why an attempt ends."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Where a Trading Journal Fits"
+    },
+    {
+      "type": "p",
+      "text": "ZenTrade is a trading journal built around prop firm rules. You create one account per evaluation with its drawdown type, profit target and consistency rule, then track your remaining room, best-day concentration and progress after every trade. A journal won't make a strategy profitable, but it makes the reasons attempts end visible."
+    },
+    {
+      "type": "cta",
+      "text": "Track each evaluation's rules in one place, before the firm's dashboard tells you it's over.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "What is a prop firm?",
+          "a": "A company that lets traders use its capital, usually a simulated or funded account, after passing a paid evaluation with risk rules. Traders keep a share of profits, often 80% to 90%."
+        },
+        {
+          "q": "Do prop firms use real money?",
+          "a": "Many futures prop firms run evaluations and often funded accounts on simulated capital, and pay traders a share of the simulated profits. Check each firm's terms for how its accounts work."
+        },
+        {
+          "q": "How much does a prop firm evaluation cost?",
+          "a": "It depends on the firm, account size and current promotions. Check the firm's pricing page and count resets and activation fees in your budget."
+        },
+        {
+          "q": "What happens if I break a rule?",
+          "a": "The evaluation or funded account is closed. Most firms let you buy a reset or a new evaluation."
+        }
+      ]
+    }
+  ]
+}

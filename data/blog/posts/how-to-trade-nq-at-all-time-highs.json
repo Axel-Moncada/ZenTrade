@@ -1,0 +1,164 @@
+{
+  "slug": "how-to-trade-nq-at-all-time-highs",
+  "title": "How to Trade NQ at All-Time Highs (Without Blowing Your Evaluation)",
+  "excerpt": "At all-time highs there's no overhead resistance, ranges expand and headlines move price fast. A risk protocol for NQ and MNQ traders in evaluations: smaller size, a tighter daily limit and fewer trades.",
+  "seoTitle": "How to Trade NQ at All-Time Highs: Risk Protocol for Prop Firm Traders",
+  "seoDescription": "How to trade Nasdaq futures (NQ, MNQ) at all-time highs and in high-volatility weeks: reduce size, cut your daily limit, avoid FOMO and revenge trades, and protect your evaluation.",
+  "keywords": [
+    "how to trade nq at all time highs",
+    "nasdaq futures all time high",
+    "trading high volatility futures",
+    "nq volatility risk management",
+    "mnq prop firm volatility",
+    "trading news volatility futures"
+  ],
+  "author": "ZenTrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "estrategia",
+  "tags": [
+    "NQ",
+    "MNQ",
+    "volatility",
+    "risk management",
+    "prop firm"
+  ],
+  "readingTime": 7,
+  "featured": false,
+  "thumbnail": "/blog/graficas-velas-japonesas-futuros.jpg",
+  "thumbnailAlt": "Nasdaq futures candlestick chart at all-time highs",
+  "relatedSlugs": [
+    "nq-futures-trading-beginners-guide",
+    "position-sizing-prop-firm-evaluation",
+    "how-to-stop-overtrading-futures",
+    "trading-psychology-futures-traders"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>When NQ trades at all-time highs, the safest adjustment for an evaluation account is to cut size by 30% to 50%, cut your personal daily limit in half, and take fewer trades.</strong> Above prior highs there's no historical resistance to lean on, daily ranges tend to expand, and one headline can move price dozens of points in minutes. You can't control direction. You can control how much a wrong trade costs."
+    },
+    {
+      "type": "p",
+      "text": "This is a risk protocol, not a price prediction. Nobody knows whether a market at highs keeps going or reverses. Educational content only, not financial advice."
+    },
+    {
+      "type": "h2",
+      "text": "Why All-Time-High Weeks Are Dangerous in an Evaluation"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Wider ranges:</strong> stops that fit a normal day get hit by noise. Wider stops at the same size means bigger losses.",
+        "<strong>FOMO:</strong> a market that's up three days in a row pulls you into longs without a setup.",
+        "<strong>Contrarian shorts:</strong> \"It can't go higher\" isn't a setup either.",
+        "<strong>Faster revenge trades:</strong> a sharp pullback stops you out, and the next entry comes from frustration, not your plan."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "The Protocol"
+    },
+    {
+      "type": "h3",
+      "text": "1. Reduce size by 30% to 50%"
+    },
+    {
+      "type": "p",
+      "text": "If your setup normally needs a 20-point stop and now needs 35, keep the dollar risk the same by trading fewer contracts. On NQ, 35 points is $700 per contract; on MNQ it's $70. This is where micros earn their place: you can cut size precisely."
+    },
+    {
+      "type": "h3",
+      "text": "2. Cut your personal daily limit in half"
+    },
+    {
+      "type": "p",
+      "text": "Your firm's limit doesn't change with volatility. Yours should. If you normally stop at $1,000, stop at $500 this week. A smaller red day is easy to recover from; a closed account isn't."
+    },
+    {
+      "type": "h3",
+      "text": "3. Fewer trades, cleaner setups"
+    },
+    {
+      "type": "p",
+      "text": "Lower your trade cap for the week. Before each entry, ask: is this a signal from my strategy, or a reaction to what price just did? If you need more than a few seconds to answer, skip it."
+    },
+    {
+      "type": "h3",
+      "text": "4. Know the calendar"
+    },
+    {
+      "type": "p",
+      "text": "Check scheduled releases like CPI, FOMC and payrolls before the session, and decide in advance whether you trade them, trade smaller or sit out. Check whether your firm has news-trading restrictions."
+    },
+    {
+      "type": "h2",
+      "text": "Example Adjustments"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Normal week",
+        "All-time-high / high-volatility week"
+      ],
+      "rows": [
+        [
+          "4 MNQ, 20-pt stop = $160 risk",
+          "2 MNQ, 35-pt stop = $140 risk"
+        ],
+        [
+          "Personal daily limit $1,000",
+          "Personal daily limit $500"
+        ],
+        [
+          "Max 4 trades",
+          "Max 2 to 3 trades"
+        ],
+        [
+          "Trade the open",
+          "Wait for the first range to form"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Use Your Journal to Find Your Danger Zone"
+    },
+    {
+      "type": "p",
+      "text": "Some traders lose at the open; others give it back in the slow afternoon. Tag each trade with your emotional state at entry and log the time. After a volatile week, compare the trades you tagged \"FOMO\" or \"frustrated\" with the rest. The difference is usually obvious."
+    },
+    {
+      "type": "p",
+      "text": "In ZenTrade, ZenMode flags revenge-trading patterns (re-entering within 30 minutes of a loss, or three losses in a row), and the live Discipline Copilot reminds you of the 15-minute pause after a loss and warns you near your daily limit. Professional and ZenMode also get a weekly AI report that looks at emotions and trading hours."
+    },
+    {
+      "type": "cta",
+      "text": "See which trades you take out of FOMO or frustration, and stop paying for them.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "Should I buy NQ at all-time highs?",
+          "a": "That depends on your strategy, not on the level. What changes at highs is risk: ranges are wider and there's no prior resistance, so trade smaller and only on your own setups."
+        },
+        {
+          "q": "How do I manage risk in high-volatility weeks?",
+          "a": "Keep dollar risk per trade the same or lower by trading fewer contracts with the wider stops volatility requires, cut your personal daily limit and lower your trade cap."
+        },
+        {
+          "q": "Is MNQ better than NQ in volatile markets?",
+          "a": "MNQ lets you reduce size in small steps, since one MNQ is a tenth of an NQ. That makes it easier to keep risk constant when stops need to be wider."
+        },
+        {
+          "q": "Should I trade news releases in an evaluation?",
+          "a": "Decide before the session, and check your firm's rules on news trading. Many evaluation traders reduce size or stay flat around major releases."
+        }
+      ]
+    }
+  ]
+}

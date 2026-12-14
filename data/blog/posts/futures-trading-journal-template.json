@@ -13,7 +13,7 @@
     "prop firm journal template 2025"
   ],
   "author": "Axel Moncada",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "publishedAt": "2026-05-23",
   "updatedAt": "2026-05-23",
   "category": "journal",
@@ -43,7 +43,7 @@
     },
     {
       "type": "p",
-      "text": "This template works whether you use paper, spreadsheet, or a purpose-built tool like Zentrade. The fields are what matter."
+      "text": "This template works whether you use paper, spreadsheet, or a purpose-built tool like ZenTrade. The fields are what matter."
     },
     {
       "type": "h2",
@@ -274,7 +274,7 @@
     },
     {
       "type": "p",
-      "text": "A purpose-built futures journal like Zentrade handles the calculation layer automatically — instrument-specific PnL, prop firm rule compliance tracking, consistency score, drawdown floor position — and lets you focus on logging the qualitative fields (emotional state, plan compliance, setup type) that the software cannot calculate for you."
+      "text": "A purpose-built futures journal like ZenTrade handles the calculation layer automatically — instrument-specific PnL, prop firm rule compliance tracking, consistency score, drawdown floor position — and lets you focus on logging the qualitative fields (emotional state, plan compliance, setup type) that the software cannot calculate for you."
     },
     {
       "type": "p",
@@ -282,7 +282,7 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built for futures prop firm traders. Import from NinjaTrader, Rithmic, or Tradovate, and your compliance dashboard updates automatically after every trade.",
+      "text": "ZenTrade is the trading journal built for futures prop firm traders. Import from NinjaTrader, Rithmic, or Tradovate, and your compliance dashboard updates automatically after every trade.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -344,9 +344,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade gives you the journal template and the automation. Log trades, track emotions, and monitor your prop firm compliance — all in one place, free to start.",
+      "text": "ZenTrade gives you the journal template and the automation. Log trades, track emotions, and monitor your prop firm compliance — all in one place, free to start.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ]
 }

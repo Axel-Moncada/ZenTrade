@@ -13,7 +13,7 @@
     "stop revenge trading"
   ],
   "author": "Axel Moncada",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "publishedAt": "2026-05-23",
   "updatedAt": "2026-05-23",
   "category": "psicologia",
@@ -31,7 +31,6 @@
   "thumbnailAlt": "Focused futures trader maintaining discipline at trading desk to avoid revenge trading during prop firm evaluation",
   "lang": "en",
   "relatedSlugs": [
-    "que-es-revenge-trading",
     "trading-psychology-futures-traders",
     "how-to-pass-ftmo-evaluation",
     "how-to-track-emotions-trading"
@@ -181,7 +180,7 @@
     },
     {
       "type": "p",
-      "text": "The next level of revenge trading detection is algorithmic. Zentrade's ZenMode plan includes <strong>AI-powered revenge trading detection</strong> that flags the behavioral pattern in real time based on your trade data — specifically:"
+      "text": "The next level of revenge trading detection is algorithmic. ZenTrade's ZenMode plan includes <strong>AI-powered revenge trading detection</strong> that flags the behavioral pattern in real time based on your trade data — specifically:"
     },
     {
       "type": "ul",
@@ -197,7 +196,7 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade's ZenMode detects revenge trading patterns automatically — flagging the behavioral sequence before you act on it. Free to start on any plan.",
+      "text": "ZenTrade's ZenMode detects revenge trading patterns automatically — flagging the behavioral sequence before you act on it. Free to start on any plan.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -236,7 +235,6 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/que-es-revenge-trading\">¿Qué es el revenge trading?</a>",
         "<a href=\"/blog/trading-psychology-futures-traders\">Trading psychology for futures traders</a>",
         "<a href=\"/blog/how-to-pass-ftmo-evaluation\">How to pass the FTMO evaluation</a>",
         "<a href=\"/blog/how-to-track-emotions-trading\">How to track emotions in trading</a>"
@@ -259,9 +257,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built to detect and prevent revenge trading. Real-time behavioral alerts, emotional state tracking, and AI analysis for prop firm traders.",
+      "text": "ZenTrade is the trading journal built to detect and prevent revenge trading. Real-time behavioral alerts, emotional state tracking, and AI analysis for prop firm traders.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ]
 }

@@ -352,15 +352,15 @@
     },
     {
       "type": "p",
-      "text": "This is exactly where a trading journal designed for prop firm traders becomes essential. <strong>Zentrade</strong> lets you create separate accounts for each evaluation you are running, assign the specific rules of each firm (profit target, max daily loss, consistency percentage), and track your KPIs in real time against those benchmarks."
+      "text": "This is exactly where a trading journal designed for prop firm traders becomes essential. <strong>ZenTrade</strong> lets you create separate accounts for each evaluation you are running, assign the specific rules of each firm (profit target, max daily loss, consistency percentage), and track your KPIs in real time against those benchmarks."
     },
     {
       "type": "p",
-      "text": "Zentrade's professional dashboard shows your <strong>profit factor, equity curve, and consistency percentage</strong> in real time — so you always know exactly where you stand on every evaluation, not just after the fact when it is too late to adjust."
+      "text": "ZenTrade's professional dashboard shows your <strong>profit factor, equity curve, and consistency percentage</strong> in real time — so you always know exactly where you stand on every evaluation, not just after the fact when it is too late to adjust."
     },
     {
       "type": "cta",
-      "text": "Track all your prop firm evaluations in one place. Zentrade is built for futures traders running FTMO, Apex, TopStep, and more.",
+      "text": "Track all your prop firm evaluations in one place. ZenTrade is built for futures traders running FTMO, Apex, TopStep, and more.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -475,9 +475,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built for futures traders in prop firm evaluations. Track FTMO, Apex, TopStep, and more — all in one dashboard with real-time KPIs.",
+      "text": "ZenTrade is the trading journal built for futures traders in prop firm evaluations. Track FTMO, Apex, TopStep, and more — all in one dashboard with real-time KPIs.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ],
   "relatedSlugs": [
@@ -486,6 +486,6 @@
     "how-to-pass-topstep-evaluation",
     "best-trading-journal-prop-firms"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

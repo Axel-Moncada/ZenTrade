@@ -14,7 +14,7 @@
     "NQ futures risk management"
   ],
   "author": "Axel Moncada",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "publishedAt": "2026-05-23",
   "updatedAt": "2026-05-23",
   "category": "estrategia",
@@ -307,7 +307,7 @@
     },
     {
       "type": "cta",
-      "text": "Trading NQ in a prop firm evaluation? Zentrade tracks your daily loss limit, trailing drawdown, and consistency rule against your real NQ PnL — updated after every trade.",
+      "text": "Trading NQ in a prop firm evaluation? ZenTrade tracks your daily loss limit, trailing drawdown, and consistency rule against your real NQ PnL — updated after every trade.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -369,9 +369,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built for NQ and ES futures traders in prop firm evaluations. Track your real PnL, daily limits, and behavioral patterns — all in one dashboard.",
+      "text": "ZenTrade is the trading journal built for NQ and ES futures traders in prop firm evaluations. Track your real PnL, daily limits, and behavioral patterns — all in one dashboard.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ]
 }

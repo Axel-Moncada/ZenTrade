@@ -12,7 +12,7 @@
     "risk per trade prop firm",
     "micro futures evaluation"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-13",
   "updatedAt": "2026-11-22",
@@ -144,7 +144,7 @@
     },
     {
       "type": "p",
-      "text": "Decide size before the session, write it down, and don't recalculate in the middle of a trade. In Zentrade, the Trading Plan stores your max risk per trade, max trades per day and daily loss limit, and the account tracks your drawdown so you can see the buffer before you size. On ZenMode, the live Discipline Copilot alerts you when you approach your daily loss limit or your max trade count."
+      "text": "Decide size before the session, write it down, and don't recalculate in the middle of a trade. In ZenTrade, the Trading Plan stores your max risk per trade, max trades per day and daily loss limit, and the account tracks your drawdown so you can see the buffer before you size. On ZenMode, the live Discipline Copilot alerts you when you approach your daily loss limit or your max trade count."
     },
     {
       "type": "cta",

@@ -1,8 +1,44 @@
-# Changelog — Zentrade
+# Changelog — ZenTrade
 
 Registro de cambios para que cualquier sesión de Claude (Claude Code, Claude web o la app) tenga el contexto real del producto.
 **Regla**: cada sesión de trabajo que cambie código, estrategia o contenido agrega una entrada arriba (la más reciente primero).
 Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
+
+---
+
+## 2026-12-14 — Bloque 1 (higiene técnica SEO/GEO) + sitio 100 % en inglés
+
+Origen: `PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md` (Bloque 1). Reporte: `PROYECTO GENERAL/REPORTES/bloque-1.md`. Rama `seo/bloque-1` (incluye el commit de `fix/e2e-funnel`).
+
+- **Decisión del fundador: todo en inglés.** Se borraron los 25 posts en español y las páginas `/es`, `/es/blog`, `/es/ftmo`, `/es/apex-trader-funding`, `/es/topstep`, `/es/vs/tradezella` y `/es/vs/edgewonk`. Cada URL responde **301** a su equivalente en inglés (23 posts tenían par; `ftmo-swing-account-vs-regular-cuando-elegir` → `how-to-pass-ftmo-evaluation`, `uprofit-colombia-empresa-fondeo` → `how-to-pass-uprofit-evaluation`). Se quitaron el hreflang, `HREFLANG_PAIRS`, `getBlogPostLang`, el badge EN/ES de los hubs y los enlaces `/es` del footer. Con eso todo el HTML servido es `lang="en"` (T1.2 resuelto sin route groups).
+- **[T1.1]** Redirecciones con `statusCode: 301` (antes `permanent: true` = 308) y sin cadenas: las que apuntaban a posts en español van directo al destino en inglés. 43 orígenes verificados en local: 301 → 200 en un salto.
+- **[T1.3]** `llms.txt` y `llms-full.txt` pasan de `public/` a route handlers (`app/llms*.txt/route.ts` + `lib/seo/llms.ts`): precios desde `lib/paypal/prices.ts`, blog desde `getAllPosts()` (filtro `publishedAt <= hoy`), "Free forever plan…", sin "no free trial", sin sección en español. Se quitaron los porcentajes de daily loss por firma (sin "Last verified").
+- **[T1.4]** Sitemap revalida cada 3600 s (antes 86400). `/blog`, `/blog/[slug]`, `llms*.txt` ya en 3600 s.
+- **[T1.5]** IndexNow con una sola clave (`2d613df4…`, host `www`). `lib/seo/site-urls.ts` es la fuente única de URLs indexables (sitemap + IndexNow). El cron diario envía solo las URLs modificadas en los últimos 2 días; `?all=1` envía todo. Se borró la clave vieja `334f8cd9…`.
+- **[T1.6]** "Zentrade" → "ZenTrade" en 90 archivos (app, components, lib, posts, plantillas de Supabase). Dominio, slugs, keys y nombres de archivo sin cambios.
+- `CLAUDE.md`: reglas nuevas de solo inglés, marca "ZenTrade" y flujo con `PROYECTO GENERAL/`.
+- **Pendiente:** PR aparte para quitar el español del dashboard (selector de idioma, `lib/i18n`, diccionarios `{ es, en }` en ~45 archivos). Fundador: aprobar el merge y desplegar; verificar el sitio en Bing Webmaster Tools (IndexNow da 403 sin eso) y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo las plantillas de `supabase/templates/` en Supabase (cambió la marca).
+
+---
+
+## 2026-12-13 — Indexación en Google: consolidación de duplicados y enlazado interno
+
+**Search Console (13 dic):** 5 indexadas y 80 sin indexar. De esas 80, **66 están en "Descubierta: actualmente sin indexar"**, 4 en "Rastreada: actualmente sin indexar", 6 son redirecciones (normales), 1 es noindex (`/login`) y 3 son 404 (ya validados). Revisé las 76 URLs del sitemap en producción: todas dan 200, tienen canonical propio, `index, follow` y hreflang. **No hay bloqueo técnico.** El problema es de autoridad, contenido duplicado y enlazado interno.
+
+- **Consolidación (un tema = una URL por idioma), con 301 en `next.config.mjs`:**
+  - `/blog/zentrade-vs-edgewonk` → `/es/vs/edgewonk`; `/blog/zentrade-vs-tradezella-es` → `/es/vs/tradezella`.
+  - `trailing-vs-static-drawdown-prop-firms` → `trailing-drawdown-ftmo-vs-apex-vs-topstep` (su par ES `drawdown-trailing-vs-estatico-prop-firms` ahora apunta ahí).
+  - `pasos-evaluacion-ftmo` y `reglas-riesgo-ftmo-futuros-drawdown-consistency` → `como-pasar-evaluacion-ftmo-journal-trading` (Google ya había rastreado y descartado `pasos-evaluacion-ftmo`).
+  - `regla-consistencia-ftmo-explicada` → `consistency-rule-fondeo-explicada`.
+  - `reglas-riesgo-diario-fondeo` → `max-daily-loss-como-respetar`.
+  - Slugs renombrados (con el contenido intacto): `max-daily-loss-fondeo-how-to-manage` → `max-daily-loss-prop-firms`, `mejor-journal-trading-futuros-2025` → `mejor-journal-trading-futuros` (rankeaba en la posición 2.8: el 301 conserva la autoridad) y `mejores-empresas-fondeo-futuros-2025` → `mejores-empresas-fondeo-futuros`. Se quitó "2025" de sus titles.
+  - Se borraron 7 JSON de posts. Se reescribieron `relatedSlugs`, los enlaces dentro del contenido, `HREFLANG_PAIRS` (`lib/blog.ts`), las listas de los hubs (`app/{ftmo,topstep,apex-trader-funding}` y `/es/*`), `/es/vs/*` y `public/llms*.txt`. No queda ningún enlace interno a URLs que redirigen.
+- **Enlazado interno:**
+  - Nueva sección **"Prop firm guides"** en el home (`components/landing/sections/guides-section.tsx`), entre el FAQ y el CTA final, con 3 hubs y 5 posts pilares. Antes el home no enlazaba a ningún post.
+  - Bloque **"Tools and guides"** al final de cada post (`lib/blog-topic-links.ts`): enlaza por tema al hub de la firma, las calculadoras, la plantilla y `/vs/*`.
+- **English-first:** el breadcrumb de los posts en inglés decía "Inicio" (también en el JSON-LD). Ahora dice "Home" en inglés, y en los posts en español apunta a `/es/blog`.
+- Validado con `tsc`, `build` y `next start` en local: los 10 redirects llegan a 200 en un solo salto, el hreflang de los pares renombrados está bien y el sitemap tiene 79 URLs sin ninguna redirigida.
+- **Pendiente (fundador, en GSC):** después del deploy, reenviar `https://www.zen-trader.com/sitemap.xml`, solicitar indexación de 10 URLs prioritarias (ver ROADMAP) y validar la corrección de "Rastreada/Descubierta sin indexar". Conseguir los primeros backlinks. **Congelar posts nuevos** hasta que más del 50 % del sitemap esté indexado (los programados de diciembre siguen saliendo: decidir si se pausan).
 
 ---
 

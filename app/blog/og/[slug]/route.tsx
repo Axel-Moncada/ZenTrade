@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug, categoryLabel as getCategoryLabel, getBlogPostLang } from "@/lib/blog";
+import { getPostBySlug, categoryLabel as getCategoryLabel } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export async function GET(_req: Request, { params }: Props) {
     return new Response("Not found", { status: 404 });
   }
 
-  const categoryLabel = getCategoryLabel(post.category, getBlogPostLang(post));
+  const categoryLabel = getCategoryLabel(post.category);
   const accentColor = CATEGORY_COLORS[post.category] ?? ZEN_GREEN;
 
   // Trunca el título si es muy largo para que quepa bien
@@ -155,7 +155,7 @@ export async function GET(_req: Request, { params }: Props) {
           </div>
         </div>
 
-        {/* Logotipo Zentrade */}
+        {/* Logotipo ZenTrade */}
         <div
           style={{
             display: "flex",
@@ -188,7 +188,7 @@ export async function GET(_req: Request, { params }: Props) {
               letterSpacing: "-0.02em",
             }}
           >
-            Zentrade
+            ZenTrade
           </div>
         </div>
       </div>

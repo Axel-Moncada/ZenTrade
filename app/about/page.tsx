@@ -10,14 +10,14 @@ import { createClient } from "@/lib/supabase/server";
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
-  title: "About Zentrade — The AI Trading Journal Built for Prop Firm Traders",
+  title: "About ZenTrade — The AI Trading Journal Built for Prop Firm Traders",
   description:
-    "Zentrade was founded in 2024 by a futures trader to solve a real problem: no trading journal was built around prop firm rules like consistency, trailing drawdown and daily loss limits.",
+    "ZenTrade was founded in 2024 by a futures trader to solve a real problem: no trading journal was built around prop firm rules like consistency, trailing drawdown and daily loss limits.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
-    title: "About Zentrade — Story, Mission and Founder",
+    title: "About ZenTrade — Story, Mission and Founder",
     description:
-      "The story behind Zentrade, the AI trading journal built by a futures trader for traders working to pass prop firm evaluations.",
+      "The story behind ZenTrade, the AI trading journal built by a futures trader for traders working to pass prop firm evaluations.",
     type: "profile",
     url: `${SITE_URL}/about`,
   },
@@ -28,13 +28,13 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "AboutPage",
-      name: "About Zentrade",
+      name: "About ZenTrade",
       url: `${SITE_URL}/about`,
       description:
-        "Zentrade is an AI trading journal founded in 2024. Built for futures traders working to pass evaluations at Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+        "ZenTrade is an AI trading journal founded in 2024. Built for futures traders working to pass evaluations at Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
       publisher: {
         "@type": "Organization",
-        name: "Zentrade",
+        name: "ZenTrade",
         url: SITE_URL,
         foundingDate: "2024",
         foundingLocation: { "@type": "Place", name: "Colombia" },
@@ -43,15 +43,15 @@ const jsonLd = {
     {
       "@type": "Person",
       name: "Axel Moncada",
-      jobTitle: "Founder, Zentrade",
-      worksFor: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+      jobTitle: "Founder, ZenTrade",
+      worksFor: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
       nationality: { "@type": "Country", name: "Colombia" },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "About Zentrade", item: `${SITE_URL}/about` },
+        { "@type": "ListItem", position: 2, name: "About ZenTrade", item: `${SITE_URL}/about` },
       ],
     },
   ],
@@ -89,8 +89,8 @@ const TIMELINE = [
     date: "2024",
     title: { es: "Inicio del desarrollo", en: "Development starts" },
     desc: {
-      es: "Primera versión de Zentrade: registro manual de trades, dashboard básico de KPIs y soporte para evaluaciones de FTMO.",
-      en: "First version of Zentrade: manual trade logging, a core KPI dashboard and support for FTMO evaluations.",
+      es: "Primera versión de ZenTrade: registro manual de trades, dashboard básico de KPIs y soporte para evaluaciones de FTMO.",
+      en: "First version of ZenTrade: manual trade logging, a core KPI dashboard and support for FTMO evaluations.",
     },
   },
   {
@@ -131,7 +131,7 @@ export default async function AboutPage() {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-zen-border-soft" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zen-caribbean-green px-1">
-              <T es="Sobre Zentrade" en="About Zentrade" />
+              <T es="Sobre ZenTrade" en="About ZenTrade" />
             </span>
             <div className="h-px flex-1 bg-zen-border-soft" />
           </div>
@@ -141,8 +141,8 @@ export default async function AboutPage() {
           </h1>
           <p className="text-zen-anti-flash/60 text-lg leading-relaxed max-w-2xl">
             <T
-              es="Zentrade nació en 2024 para resolver un problema real: ningún journal de trading estaba diseñado alrededor de las reglas de las prop firms."
-              en="Zentrade started in 2024 to fix a real problem: no trading journal was built around the rules prop firms actually grade you on."
+              es="ZenTrade nació en 2024 para resolver un problema real: ningún journal de trading estaba diseñado alrededor de las reglas de las prop firms."
+              en="ZenTrade started in 2024 to fix a real problem: no trading journal was built around the rules prop firms actually grade you on."
             />
           </p>
         </div>
@@ -167,8 +167,8 @@ export default async function AboutPage() {
             </p>
             <p className="text-zen-anti-flash/70 leading-relaxed">
               <T
-                es="Zentrade se construyó para cerrar ese gap: un journal de trading diseñado desde cero para las reglas de Apex Trader Funding, TopStep, FTMO, Uprofit y Tradoverse, con inteligencia artificial integrada para detectar patrones de error antes de que cuesten una evaluación."
-                en="Zentrade was built to close that gap: a trading journal designed from day one around the rules of Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse, with AI that flags your costly patterns before they blow an evaluation."
+                es="ZenTrade se construyó para cerrar ese gap: un journal de trading diseñado desde cero para las reglas de Apex Trader Funding, TopStep, FTMO, Uprofit y Tradoverse, con inteligencia artificial integrada para detectar patrones de error antes de que cuesten una evaluación."
+                en="ZenTrade was built to close that gap: a trading journal designed from day one around the rules of Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse, with AI that flags your costly patterns before they blow an evaluation."
               />
             </p>
           </div>
@@ -185,7 +185,7 @@ export default async function AboutPage() {
               <div className="space-y-3">
                 <div>
                   <h3 className="text-lg font-bold text-zen-anti-flash">Axel Moncada</h3>
-                  <p className="text-sm text-zen-caribbean-green font-medium"><T es="Fundador y CEO, Zentrade" en="Founder & CEO, Zentrade" /></p>
+                  <p className="text-sm text-zen-caribbean-green font-medium"><T es="Fundador y CEO, ZenTrade" en="Founder & CEO, ZenTrade" /></p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-zen-anti-flash/50">
                   <span className="flex items-center gap-1.5">
@@ -197,8 +197,8 @@ export default async function AboutPage() {
                 </div>
                 <p className="text-zen-anti-flash/70 text-sm leading-relaxed">
                   <T
-                    es="Trader de futuros de CME enfocado en NQ y GC. Construyó Zentrade después de vivir en primera persona la falta de herramientas para gestionar evaluaciones de prop firms con precisión. Combina experiencia en trading con desarrollo de producto."
-                    en="CME futures trader focused on NQ and GC. He built Zentrade after struggling firsthand to track prop firm evaluations with any precision, combining trading experience with product development."
+                    es="Trader de futuros de CME enfocado en NQ y GC. Construyó ZenTrade después de vivir en primera persona la falta de herramientas para gestionar evaluaciones de prop firms con precisión. Combina experiencia en trading con desarrollo de producto."
+                    en="CME futures trader focused on NQ and GC. He built ZenTrade after struggling firsthand to track prop firm evaluations with any precision, combining trading experience with product development."
                   />
                 </p>
               </div>

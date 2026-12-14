@@ -289,7 +289,7 @@
     },
     {
       "type": "p",
-      "text": "<strong>Zentrade</strong> is a trading journal built for futures traders in prop firm evaluations. You configure each account with the specific rules of your TopStep combine — profit target, daily loss limit, consistency threshold — and the dashboard shows your real-time standing against every benchmark every day."
+      "text": "<strong>ZenTrade</strong> is a trading journal built for futures traders in prop firm evaluations. You configure each account with the specific rules of your TopStep combine — profit target, daily loss limit, consistency threshold — and the dashboard shows your real-time standing against every benchmark every day."
     },
     {
       "type": "p",
@@ -297,11 +297,11 @@
     },
     {
       "type": "p",
-      "text": "Zentrade is free to start. <a href='/blog/best-trading-journal-prop-firms'>See our full comparison of the best trading journals for prop firm traders</a> to understand how Zentrade compares to other tools on the market."
+      "text": "ZenTrade is free to start. <a href='/blog/best-trading-journal-prop-firms'>See our full comparison of the best trading journals for prop firm traders</a> to understand how ZenTrade compares to other tools on the market."
     },
     {
       "type": "cta",
-      "text": "Track your TopStep Trading Combine with Zentrade. Real-time consistency monitoring, trailing drawdown tracking, and behavioral alerts — built for futures traders.",
+      "text": "Track your TopStep Trading Combine with ZenTrade. Real-time consistency monitoring, trailing drawdown tracking, and behavioral alerts — built for futures traders.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -322,7 +322,7 @@
         },
         {
           "q": "Does TopStep have a consistency rule?",
-          "a": "Yes, a consistency target. On the Combine your best day should be no more than 55% of your total profit (updated September 2026). If it is higher, the Combine is not failed: your profit target rises to your best day divided by 0.55. Zentrade shows your best day's share of profit live."
+          "a": "Yes, a consistency target. On the Combine your best day should be no more than 55% of your total profit (updated September 2026). If it is higher, the Combine is not failed: your profit target rises to your best day divided by 0.55. ZenTrade shows your best day's share of profit live."
         },
         {
           "q": "Can I trade micro futures on TopStep?",
@@ -348,7 +348,7 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/max-daily-loss-fondeo-how-to-manage\">Max daily loss in funded accounts: how to manage it</a>",
+        "<a href=\"/blog/max-daily-loss-prop-firms\">Max daily loss in funded accounts: how to manage it</a>",
         "<a href=\"/blog/what-is-drawdown-trading\">What is drawdown in trading</a>",
         "<a href=\"/blog/how-to-pass-apex-trader-funding\">How to pass Apex Trader Funding</a>",
         "<a href=\"/blog/best-prop-firms-futures-traders\">Best prop firms for futures traders</a>"
@@ -370,19 +370,19 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built for futures traders passing prop firm evaluations. Configure your TopStep rules, track every KPI in real time, and stop failing on rules you already know.",
+      "text": "ZenTrade is the trading journal built for futures traders passing prop firm evaluations. Configure your TopStep rules, track every KPI in real time, and stop failing on rules you already know.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ],
   "relatedSlugs": [
-    "max-daily-loss-fondeo-how-to-manage",
+    "max-daily-loss-prop-firms",
     "what-is-drawdown-trading",
     "how-to-pass-apex-trader-funding",
     "best-prop-firms-futures-traders"
   ],
   "thumbnail": "/blog/trader-sonriente-setup-trading.jpg",
   "thumbnailAlt": "Professional trader at multi-monitor setup analyzing TopStep evaluation metrics to avoid trailing drawdown violations",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

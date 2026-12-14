@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { supabaseAdmin } from '@/lib/supabase/admin'
 import { getUserPlan } from '@/lib/lemonsqueezy/get-user-plan'
 
 const MAX_TRADES_PER_IMPORT = 50
@@ -89,6 +90,11 @@ export async function POST(request: NextRequest) {
     // Obtener o crear instrumentos
     console.log('[Import API] Procesando instrumentos...')
     const symbols = [...new Set(trades.map((t: Record<string, unknown>) => t.instrument_symbol as string))]
+    // Los símbolos se guardan en una tabla compartida: solo formatos de contrato razonables
+    const invalidSymbol = symbols.find((s) => typeof s !== 'string' || !/^[A-Za-z0-9._ -]{1,20}$/.test(s))
+    if (invalidSymbol !== undefined) {
+      return NextResponse.json({ error: `Invalid instrument symbol: ${String(invalidSymbol).slice(0, 30)}` }, { status: 400 })
+    }
     console.log('[Import API] Símbolos únicos:', symbols)
     
     const { data: existingInstruments } = await supabase
@@ -114,7 +120,9 @@ export async function POST(request: NextRequest) {
 
     if (newInstruments.length > 0) {
       console.log('[Import API] Creando instrumentos nuevos:', newInstruments.length)
-      const { data: createdInstruments, error: createError } = await supabase
+      // instrument_specs es compartida y de solo lectura para los usuarios (migración 027):
+      // los símbolos nuevos del CSV se crean con service role, después de validar auth y plan.
+      const { data: createdInstruments, error: createError } = await supabaseAdmin
         .from('instrument_specs')
         .insert(newInstruments)
         .select()

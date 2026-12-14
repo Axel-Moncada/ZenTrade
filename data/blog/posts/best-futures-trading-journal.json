@@ -13,7 +13,7 @@
     "best trading journal for day traders"
   ],
   "author": "Axel Moncada",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "publishedAt": "2026-05-23",
   "updatedAt": "2026-11-22",
   "category": "journal",
@@ -215,11 +215,11 @@
     },
     {
       "type": "h2",
-      "text": "Zentrade: Built Specifically for Futures Prop Firm Traders"
+      "text": "ZenTrade: Built Specifically for Futures Prop Firm Traders"
     },
     {
       "type": "p",
-      "text": "<strong>Zentrade</strong> was designed from the ground up for traders in FTMO, Apex, TopStep, Uprofit, and Tradoverse evaluations. Every account you create has its own prop firm rule configuration — profit target, daily loss limit, consistency threshold, trailing or static drawdown — and every trade you log is automatically evaluated against those limits in real time."
+      "text": "<strong>ZenTrade</strong> was designed from the ground up for traders in FTMO, Apex, TopStep, Uprofit, and Tradoverse evaluations. Every account you create has its own prop firm rule configuration — profit target, daily loss limit, consistency threshold, trailing or static drawdown — and every trade you log is automatically evaluated against those limits in real time."
     },
     {
       "type": "p",
@@ -240,7 +240,7 @@
       "faqItems": [
         {
           "q": "What is the best free futures trading journal?",
-          "a": "Zentrade's free plan is one of the most complete free options specifically built for futures traders. It includes instrument-aware PnL calculation, one account with prop firm rule configuration, and a basic dashboard. Most other free journals are generic tools that lack futures-specific calculations."
+          "a": "ZenTrade's free plan is one of the most complete free options specifically built for futures traders. It includes instrument-aware PnL calculation, one account with prop firm rule configuration, and a basic dashboard. Most other free journals are generic tools that lack futures-specific calculations."
         },
         {
           "q": "Can I use a stock journal for futures trading?",
@@ -289,9 +289,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal built for futures prop firm traders. Configure your rules, import your trades, and see your real compliance standing — not just your win rate.",
+      "text": "ZenTrade is the trading journal built for futures prop firm traders. Configure your rules, import your trades, and see your real compliance standing — not just your win rate.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ]
 }

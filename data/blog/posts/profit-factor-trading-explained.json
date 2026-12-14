@@ -215,15 +215,15 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "Zentrade Professional and ZenMode display profit factor by instrument, by time of day, and by week directly in the dashboard. You can see whether your NQ trade from 9:30–10:30 AM ET has a better profit factor than your afternoon session — and use that data to trade fewer, better hours."
+      "text": "ZenTrade Professional and ZenMode display profit factor by instrument, by time of day, and by week directly in the dashboard. You can see whether your NQ trade from 9:30–10:30 AM ET has a better profit factor than your afternoon session — and use that data to trade fewer, better hours."
     },
     {
       "type": "h2",
-      "text": "Profit Factor in Zentrade's Dashboard"
+      "text": "Profit Factor in ZenTrade's Dashboard"
     },
     {
       "type": "p",
-      "text": "Zentrade calculates profit factor automatically across all plans. In the free plan, the dashboard shows overall profit factor for the selected period. In Professional and ZenMode, you get profit factor broken down by instrument, trading session, and day of week. ZenMode's weekly AI report includes an analysis of how your profit factor evolved over the past seven days and which specific behaviors drove changes — up or down."
+      "text": "ZenTrade calculates profit factor automatically across all plans. In the free plan, the dashboard shows overall profit factor for the selected period. In Professional and ZenMode, you get profit factor broken down by instrument, trading session, and day of week. ZenMode's weekly AI report includes an analysis of how your profit factor evolved over the past seven days and which specific behaviors drove changes — up or down."
     },
     {
       "type": "divider"
@@ -248,8 +248,8 @@
           "a": "Week-to-week variance in profit factor is normal, especially in NQ/MNQ where a single high-volatility trade can represent 30%+ of weekly PnL. What you want to avoid are weeks where profit factor drops below 1.0 — those almost always correlate with revenge trading sessions or trades taken outside your strategy rules. A trading journal helps you identify exactly which trades caused the drop."
         },
         {
-          "q": "Does Zentrade calculate profit factor automatically?",
-          "a": "Yes. Zentrade calculates profit factor automatically for every trade you log, no manual calculation needed. In the free plan, you see overall profit factor in the KPI dashboard. In Professional and ZenMode plans, profit factor is broken down by instrument, time slot, and week — so you can see exactly where your edge is strongest and weakest."
+          "q": "Does ZenTrade calculate profit factor automatically?",
+          "a": "Yes. ZenTrade calculates profit factor automatically for every trade you log, no manual calculation needed. In the free plan, you see overall profit factor in the KPI dashboard. In Professional and ZenMode plans, profit factor is broken down by instrument, time slot, and week — so you can see exactly where your edge is strongest and weakest."
         },
         {
           "q": "Is profit factor the same as profit/loss ratio?",
@@ -269,8 +269,7 @@
       "items": [
         "<a href=\"/blog/what-is-drawdown-trading\">What is drawdown in trading</a>",
         "<a href=\"/blog/consistency-rule-prop-firm-explained\">Consistency rule prop firm explained</a>",
-        "<a href=\"/blog/best-trading-journal-prop-firms\">Best trading journal for prop firms (2026)</a>",
-        "<a href=\"/blog/profit-factor-trading-que-es\">Qué es el profit factor en trading</a>"
+        "<a href=\"/blog/best-trading-journal-prop-firms\">Best trading journal for prop firms (2026)</a>"
       ]
     },
     {
@@ -291,15 +290,14 @@
     {
       "type": "cta",
       "href": "/register",
-      "buttonText": "Start Free on Zentrade — No Credit Card Required"
+      "buttonText": "Start Free on ZenTrade — No Credit Card Required"
     }
   ],
   "relatedSlugs": [
     "what-is-drawdown-trading",
     "consistency-rule-prop-firm-explained",
-    "best-trading-journal-prop-firms",
-    "profit-factor-trading-que-es"
+    "best-trading-journal-prop-firms"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

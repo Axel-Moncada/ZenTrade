@@ -10,6 +10,7 @@ import ResetCalculator from "@/components/landing/sections/reset-calculator";
 import AdVideo from "@/components/landing/sections/ad-video";
 import RulesShowcase from "@/components/landing/sections/rules-showcase";
 import FinalCta from "@/components/landing/sections/final-cta";
+import GuidesSection from "@/components/landing/sections/guides-section";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import NewsletterPopup from "@/components/landing/newsletter-popup";
@@ -19,7 +20,7 @@ import { MIN_REVIEWS_FOR_RATING_SCHEMA } from "@/lib/reviews/reviews";
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
-  title: "Zentrade — AI Trading Journal for Prop Firm Traders | Free",
+  title: "ZenTrade — AI Trading Journal for Prop Firm Traders | Free",
   description:
     "The AI trading journal built for futures traders passing prop firm evaluations. Track consistency score, drawdown and detect revenge trading in real time. FTMO, Apex, TopStep.",
   keywords: [
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     "FTMO journal",
     "Apex Trader Funding journal",
     "TopStep journal",
-    "Zentrade",
+    "ZenTrade",
     "trading journal for prop firms",
     "how to pass prop firm evaluation",
     "AI trading journal",
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
-    title: "AI Trading Journal for Prop Firm Evaluations | Zentrade",
+    title: "AI Trading Journal for Prop Firm Evaluations | ZenTrade",
     description:
       "AI-powered trading journal for futures traders. FTMO, Apex and TopStep metrics, revenge trading detection and weekly AI report — free plan included.",
     url: SITE_URL,
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 const softwareAppSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Zentrade",
+  name: "ZenTrade",
   alternateName: ["ZenTrade", "Zen Trade"],
   description:
     "AI trading journal for futures traders working to pass prop firm evaluations (Apex Trader Funding, TopStep, FTMO, Uprofit, Tradoverse). Live discipline copilot, revenge trading detection, weekly AI report and prop firm metrics in real time.",
@@ -113,11 +114,11 @@ const softwareAppSchema = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Zentrade",
+  name: "ZenTrade",
   url: SITE_URL,
   logo: `${SITE_URL}/assets/Logo hori-white.png`,
   description:
-    "Zentrade is the AI trading journal for futures traders working to pass prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+    "ZenTrade is the AI trading journal for futures traders working to pass prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
   foundingDate: "2024",
   foundingLocation: {
     "@type": "Place",
@@ -149,7 +150,7 @@ const organizationSchema = {
 const siteNavigationSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Zentrade main navigation",
+  name: "ZenTrade main navigation",
   itemListElement: [
     {
       "@type": "SiteNavigationElement",
@@ -169,7 +170,7 @@ const siteNavigationSchema = {
       "@type": "SiteNavigationElement",
       position: 3,
       name: "Create a free account",
-      description: "Sign up and start using Zentrade at no cost",
+      description: "Sign up and start using ZenTrade at no cost",
       url: `${SITE_URL}/register`,
     },
     {
@@ -189,20 +190,20 @@ const videoSchema = [
     "@type": "VideoObject",
     name: "You didn't fail your eval because of your strategy",
     description:
-      "23-second overview of Zentrade: the trading journal that tracks your prop firm's trailing drawdown and consistency rule live and flags revenge trades after a loss.",
+      "23-second overview of ZenTrade: the trading journal that tracks your prop firm's trailing drawdown and consistency rule live and flags revenge trades after a loss.",
     thumbnailUrl: `${SITE_URL}/videos/zentrade-ad-poster.webp`,
     contentUrl: `${SITE_URL}/videos/zentrade-ad.mp4`,
     uploadDate: "2026-11-22",
     duration: "PT23S",
     inLanguage: "en",
-    publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
   },
 ];
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Zentrade",
+  name: "ZenTrade",
   url: SITE_URL,
   description: "AI trading journal for futures traders passing prop firm evaluations",
   inLanguage: ["en", "es"],
@@ -214,31 +215,31 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is Zentrade?",
+      name: "What is ZenTrade?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade is an AI trading journal built for futures traders. You can log or import trades, analyze performance metrics, get alerted when you break your own rules during a live session, detect revenge trading automatically and receive a weekly AI report. It is designed for traders working through prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+        text: "ZenTrade is an AI trading journal built for futures traders. You can log or import trades, analyze performance metrics, get alerted when you break your own rules during a live session, detect revenge trading automatically and receive a weekly AI report. It is designed for traders working through prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
       },
     },
     {
       "@type": "Question",
-      name: "How is Zentrade different from TradeZella, Tradervue or Edgewonk?",
+      name: "How is ZenTrade different from TradeZella, Tradervue or Edgewonk?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade is built specifically around prop firm rules: it tracks consistency score, daily loss limit and trailing drawdown per account, and its live discipline copilot warns you before you break a rule. Paid plans start at $9/month and there is a free-forever plan.",
+        text: "ZenTrade is built specifically around prop firm rules: it tracks consistency score, daily loss limit and trailing drawdown per account, and its live discipline copilot warns you before you break a rule. Paid plans start at $9/month and there is a free-forever plan.",
       },
     },
     {
       "@type": "Question",
-      name: "How much does Zentrade cost?",
+      name: "How much does ZenTrade cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade has a free-forever plan. Paid plans are Starter at $9/month, Professional at $29/month and ZenMode at $59/month. Billed annually: Starter $84/year, Professional $249/year, ZenMode $499/year. No credit card is required to start.",
+        text: "ZenTrade has a free-forever plan. Paid plans are Starter at $9/month, Professional at $29/month and ZenMode at $59/month. Billed annually: Starter $84/year, Professional $249/year, ZenMode $499/year. No credit card is required to start.",
       },
     },
     {
       "@type": "Question",
-      name: "Does Zentrade have a free plan?",
+      name: "Does ZenTrade have a free plan?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Yes. The Free plan is free forever and includes 1 account, unlimited manual trade logging, a KPI dashboard and a monthly calendar. No credit card and no expiration date.",
@@ -246,18 +247,18 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Can Zentrade help me pass Apex Trader Funding, TopStep or FTMO evaluations?",
+      name: "Can ZenTrade help me pass Apex Trader Funding, TopStep or FTMO evaluations?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade tracks the metrics prop firms evaluate you on: daily loss limit, trailing drawdown, consistency score and profit factor. You can see in real time whether you are within your firm's rules, and the live copilot alerts you before you break them.",
+        text: "ZenTrade tracks the metrics prop firms evaluate you on: daily loss limit, trailing drawdown, consistency score and profit factor. You can see in real time whether you are within your firm's rules, and the live copilot alerts you before you break them.",
       },
     },
     {
       "@type": "Question",
-      name: "Which trading platforms does Zentrade support?",
+      name: "Which trading platforms does ZenTrade support?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "CSV import from NinjaTrader, Rithmic and Tradovate, or from any platform using the Zentrade CSV template. You can also log any trade manually.",
+        text: "CSV import from NinjaTrader, Rithmic and Tradovate, or from any platform using the ZenTrade CSV template. You can also log any trade manually.",
       },
     },
     {
@@ -265,7 +266,7 @@ const faqSchema = {
       name: "Is my trading data private and secure?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Zentrade uses database Row Level Security (RLS), so each user can only access their own data.",
+        text: "Yes. ZenTrade uses database Row Level Security (RLS), so each user can only access their own data.",
       },
     },
     {
@@ -334,6 +335,7 @@ export default async function Home() {
         <section id="faq">
           <FaqSection />
         </section>
+        <GuidesSection />
         <FinalCta />
       </main>
       <PublicFooter />

@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, categoryLabel } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
   title: "Best Trading Journal for FTMO Evaluations",
   description:
-    "Zentrade tracks the FTMO max daily loss, max loss, profit target and the 1-Step Best Day Rule. The trading journal built for FTMO futures traders.",
+    "ZenTrade tracks the FTMO max daily loss, max loss, profit target and the 1-Step Best Day Rule. The trading journal built for FTMO futures traders.",
   keywords: [
     "FTMO trading journal",
     "FTMO journal app",
@@ -25,10 +25,9 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/ftmo`,
-    languages: { en: `${SITE_URL}/ftmo`, es: `${SITE_URL}/es/ftmo` },
   },
   openGraph: {
-    title: "Best Trading Journal for FTMO | Zentrade",
+    title: "Best Trading Journal for FTMO | ZenTrade",
     description:
       "Track your FTMO daily loss, max loss and profit target in real time. Built for futures traders.",
     url: `${SITE_URL}/ftmo`,
@@ -40,12 +39,12 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Zentrade for FTMO — AI Trading Journal",
+    name: "ZenTrade for FTMO — AI Trading Journal",
     description:
-      "Zentrade tracks the FTMO max daily loss, max loss, profit target and 1-Step Best Day Rule. The trading journal for FTMO futures traders.",
+      "ZenTrade tracks the FTMO max daily loss, max loss, profit target and 1-Step Best Day Rule. The trading journal for FTMO futures traders.",
     url: `${SITE_URL}/ftmo`,
     inLanguage: "en",
-    publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
   },
   {
     "@context": "https://schema.org",
@@ -64,7 +63,7 @@ const jsonLd = [
         name: "What should a trading journal track for FTMO?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Zentrade tracks your max daily loss, max loss and profit target progress per account, and on the 1-Step challenge your best day's share of profit for the Best Day Rule, updating after every trade.",
+          text: "ZenTrade tracks your max daily loss, max loss and profit target progress per account, and on the 1-Step challenge your best day's share of profit for the Best Day Rule, updating after every trade.",
         },
       },
       {
@@ -72,7 +71,7 @@ const jsonLd = [
         name: "Does FTMO have a consistency rule?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The standard 2-Step FTMO Challenge has no consistency rule. The 1-Step challenge has a Best Day Rule: no single day can account for more than 50% of your total profit. Zentrade calculates your best day's share of profit in real time; set your threshold to 50%.",
+          text: "The standard 2-Step FTMO Challenge has no consistency rule. The 1-Step challenge has a Best Day Rule: no single day can account for more than 50% of your total profit. ZenTrade calculates your best day's share of profit in real time; set your threshold to 50%.",
         },
       },
       {
@@ -80,7 +79,7 @@ const jsonLd = [
         name: "How does FTMO calculate the max daily loss?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "On the 2-Step challenge the maximum daily loss is 5% of the initial account balance (for example $5,000 on a $100,000 account), measured from the balance at the start of each day; on the 1-Step challenge it is 3%. Check FTMO's rules for how open positions count. Zentrade tracks your daily P&L and how much room you have left.",
+          text: "On the 2-Step challenge the maximum daily loss is 5% of the initial account balance (for example $5,000 on a $100,000 account), measured from the balance at the start of each day; on the 1-Step challenge it is 3%. Check FTMO's rules for how open positions count. ZenTrade tracks your daily P&L and how much room you have left.",
         },
       },
     ],
@@ -106,21 +105,14 @@ const ZENTRADE_FEATURES = [
 ];
 
 const FTMO_SLUGS = [
+  "ftmo-payout-profit-split",
   "how-to-pass-ftmo-evaluation",
-  "como-pasar-evaluacion-ftmo-journal-trading",
   "consistency-rule-prop-firm-explained",
-  "regla-consistencia-ftmo-explicada",
-  "max-daily-loss-fondeo-how-to-manage",
-  "max-daily-loss-como-respetar",
+  "max-daily-loss-prop-firms",
   "what-is-drawdown-trading",
-  "que-es-drawdown-trading",
   "trailing-drawdown-ftmo-vs-apex-vs-topstep",
   "how-to-avoid-revenge-trading-prop-firms",
-  "best-futures-trading-journal-2025",
-  "pasos-evaluacion-ftmo",
-  "ftmo-payout-reparto-ganancias",
-  "ftmo-swing-account-vs-regular-cuando-elegir",
-  "reglas-riesgo-ftmo-futuros-drawdown-consistency",
+  "best-futures-trading-journal",
 ];
 
 export default async function FtmoPage() {
@@ -157,7 +149,7 @@ export default async function FtmoPage() {
             <span className="text-zen-caribbean-green">built for FTMO</span>
           </h1>
           <p className="text-zen-text-muted text-xl max-w-2xl mx-auto mb-8">
-            Zentrade tracks your max daily loss, max loss and profit target
+            ZenTrade tracks your max daily loss, max loss and profit target
             in real time — the metrics FTMO uses to evaluate you.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -179,7 +171,7 @@ export default async function FtmoPage() {
         <section className="mb-20">
           <h2 className="text-2xl font-bold text-zen-anti-flash mb-2">FTMO evaluation rules</h2>
           <p className="text-zen-text-muted mb-8">
-            Every rule FTMO will judge you on — and how Zentrade tracks each one.
+            Every rule FTMO will judge you on — and how ZenTrade tracks each one.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {FTMO_RULES.map((rule) => (
@@ -203,13 +195,13 @@ export default async function FtmoPage() {
           </p>
         </section>
 
-        {/* Zentrade features for FTMO */}
+        {/* ZenTrade features for FTMO */}
         <section className="mb-20 rounded-2xl border border-zen-caribbean-green/20 bg-zen-surface p-8 lg:p-12">
           <h2 className="text-2xl font-bold text-zen-anti-flash mb-2">
-            What Zentrade tracks for your FTMO account
+            What ZenTrade tracks for your FTMO account
           </h2>
           <p className="text-zen-text-muted mb-8">
-            Set up your FTMO account in Zentrade, enter your capital and limits,
+            Set up your FTMO account in ZenTrade, enter your capital and limits,
             and every trade you log is automatically evaluated against FTMO&apos;s rules.
           </p>
           <ul className="space-y-3">
@@ -239,7 +231,7 @@ export default async function FtmoPage() {
             {[
               {
                 bad: "On a 1-Step challenge, one huge day breaks the Best Day Rule",
-                good: "Zentrade shows your best day's share of profit every day, so you know before it's too late",
+                good: "ZenTrade shows your best day's share of profit every day, so you know before it's too late",
               },
               {
                 bad: "Hit the 5% daily loss limit on a bad day and lose the entire evaluation",
@@ -283,7 +275,7 @@ export default async function FtmoPage() {
                   className="rounded-xl border border-zen-border-soft bg-zen-surface hover:border-zen-caribbean-green/40 transition-colors p-5 group"
                 >
                   <span className="text-xs font-semibold text-zen-caribbean-green uppercase tracking-wider">
-                    {post.lang === "en" || post.author === "Zentrade Team" ? "EN" : "ES"}
+                    {categoryLabel(post.category)}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors leading-snug">
                     {post.title}
@@ -301,7 +293,7 @@ export default async function FtmoPage() {
             Ready to pass your FTMO evaluation?
           </h2>
           <p className="text-zen-text-muted mb-8 max-w-xl mx-auto">
-            Create a free Zentrade account, set up your FTMO account with your capital
+            Create a free ZenTrade account, set up your FTMO account with your capital
             and limits, and start trading with full visibility over every rule.
           </p>
           <Link href="/register">

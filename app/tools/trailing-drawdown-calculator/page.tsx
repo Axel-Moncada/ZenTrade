@@ -45,7 +45,7 @@ const faq: ToolFaq[] = [
   },
   {
     q: "Is this calculator free?",
-    a: "Yes. It runs in your browser and does not store your numbers. Zentrade can also track your floor automatically on every account.",
+    a: "Yes. It runs in your browser and does not store your numbers. ZenTrade can also track your floor automatically on every account.",
   },
 ];
 
@@ -59,7 +59,7 @@ const jsonLd = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
     },
     {
       "@type": "FAQPage",
@@ -129,8 +129,8 @@ export default async function DrawdownToolPage() {
       related={[
         { href: "/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep", label: "Trailing drawdown: FTMO vs Apex vs TopStep" },
         { href: "/tools/consistency-rule-calculator", label: "Free consistency rule calculator" },
-        { href: "/topstep", label: "Zentrade for TopStep" },
-        { href: "/apex-trader-funding", label: "Zentrade for Apex Trader Funding" },
+        { href: "/topstep", label: "ZenTrade for TopStep" },
+        { href: "/apex-trader-funding", label: "ZenTrade for Apex Trader Funding" },
       ]}
       jsonLd={jsonLd}
     />

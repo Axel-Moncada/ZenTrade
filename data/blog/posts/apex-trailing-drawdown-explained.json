@@ -1,0 +1,179 @@
+{
+  "slug": "apex-trailing-drawdown-explained",
+  "title": "Apex Trader Funding Trailing Drawdown Explained: How the Floor Moves (With Examples)",
+  "excerpt": "The Apex trailing drawdown follows your highest balance up and never comes back down. A step-by-step $50K example, the mistake that closes profitable accounts, and how to size around it.",
+  "seoTitle": "Apex Trailing Drawdown Explained: How It Works + $50K Example (2026)",
+  "seoDescription": "How the Apex Trader Funding trailing drawdown works: on a 50K evaluation the floor starts at $48,000 and rises with your highest balance. Step-by-step example and sizing tips.",
+  "keywords": [
+    "apex trailing drawdown",
+    "apex trader funding drawdown rules",
+    "how does apex trailing drawdown work",
+    "apex 50k drawdown",
+    "apex liquidation threshold",
+    "trailing drawdown futures"
+  ],
+  "author": "ZenTrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "fondeo",
+  "tags": [
+    "apex trader funding",
+    "trailing drawdown",
+    "risk management",
+    "prop firm",
+    "futures"
+  ],
+  "readingTime": 7,
+  "featured": false,
+  "thumbnail": "/blog/trader-concentrado-analisis-graficas-futuros.jpg",
+  "thumbnailAlt": "Futures trader tracking the Apex trailing drawdown floor on a chart",
+  "relatedSlugs": [
+    "how-to-pass-apex-trader-funding",
+    "apex-consistency-rule-explained-2026",
+    "trailing-drawdown-ftmo-vs-apex-vs-topstep"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>On an Apex Trader Funding 50K evaluation, the trailing drawdown is $2,000: your floor starts at $48,000 and moves up with your highest balance, but never moves down.</strong> If your balance peaks at $51,000, the floor rises to $49,000. Touch the floor and the account is closed, even if you're still in profit overall."
+    },
+    {
+      "type": "p",
+      "text": "Apex offers intraday and end-of-day versions of its evaluations, and the point where the drawdown stops trailing differs between evaluations and Performance Accounts. Figures here are for the 50K account, as listed in Apex's help center when we last checked (November 22, 2026). Rules change, so confirm your plan's numbers in the <a href=\"https://support.apextraderfunding.com/hc/en-us\" target=\"_blank\" rel=\"noopener nofollow\">Apex help center</a> before you trade."
+    },
+    {
+      "type": "h2",
+      "text": "How the Floor Moves: Step by Step"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Moment",
+        "Balance",
+        "Highest balance",
+        "Floor",
+        "Room left"
+      ],
+      "rows": [
+        [
+          "Start",
+          "$50,000",
+          "$50,000",
+          "$48,000",
+          "$2,000"
+        ],
+        [
+          "Win $1,000",
+          "$51,000",
+          "$51,000",
+          "$49,000",
+          "$2,000"
+        ],
+        [
+          "Win $1,500 more",
+          "$52,500",
+          "$52,500",
+          "$50,500",
+          "$2,000"
+        ],
+        [
+          "Lose $1,200",
+          "$51,300",
+          "$52,500",
+          "$50,500",
+          "$800"
+        ],
+        [
+          "Lose $800 more",
+          "$50,500",
+          "$52,500",
+          "$50,500",
+          "$0: account closed"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Look at the last row. The trader is still $500 above the starting balance, and the account is closed. That's the part of the trailing drawdown that surprises people: profits raise the floor, so a winning streak followed by a normal pullback can end an evaluation."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Measure your room from your highest balance, not from $50,000. At $51,300 after peaking at $52,500, you don't have $3,300 of room. You have $800."
+    },
+    {
+      "type": "h2",
+      "text": "Intraday vs End-of-Day Trailing"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Intraday trailing:</strong> the highest balance includes unrealized profit during the session. A trade that runs $600 in your favor and comes back to breakeven can still raise your floor.",
+        "<strong>End-of-day trailing:</strong> the floor updates from your balance at the close. Intraday swings don't move it, but Apex's 50K EOD evaluation adds a $1,000 daily loss limit.",
+        "Which one suits you depends on how you manage open trades. If you often let winners retrace, intraday trailing will hurt more."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "When Does It Stop Trailing?"
+    },
+    {
+      "type": "p",
+      "text": "On many prop firm accounts, the trailing drawdown stops moving once the floor reaches a set level, often the starting balance or a little above it. From that point the floor is fixed and every extra dollar of profit becomes extra room. Apex describes different stopping points for evaluations and Performance Accounts, so check your account type in the help center. Until it stops, treat every new high as a new, higher floor."
+    },
+    {
+      "type": "h2",
+      "text": "How to Trade Around the Trailing Drawdown"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "<strong>Size from your current room, not the account size.</strong> With $2,000 of room, risking $200 to $300 per trade leaves space for a losing streak. Convert that dollar risk into contracts using your stop and the contract's value per point.",
+        "<strong>Set a personal daily limit below the firm's.</strong> Half your remaining room is a common starting point.",
+        "<strong>Recalculate after every new high.</strong> The floor just moved. Your room didn't grow.",
+        "<strong>Don't let big open winners fully retrace</strong> if you're on an intraday-trailing account.",
+        "<strong>Shrink size after a drawdown.</strong> $800 of room is not the same account as $2,000 of room."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Use our free <a href=\"/tools/trailing-drawdown-calculator\">trailing drawdown calculator</a> to see where your floor sits after each new high."
+    },
+    {
+      "type": "h2",
+      "text": "Tracking It in ZenTrade"
+    },
+    {
+      "type": "p",
+      "text": "When you create an Apex account in ZenTrade, you set the drawdown type and amount. The journal then tracks your floor and your remaining room after each logged trade, next to your profit target progress and, on Performance Accounts, the 50% consistency ratio. On ZenMode, the live Discipline Copilot warns you when your remaining drawdown gets low. More on Apex-specific tracking on our <a href=\"/apex-trader-funding\">Apex Trader Funding page</a>."
+    },
+    {
+      "type": "cta",
+      "text": "See your real Apex floor and remaining room after every trade, not just your balance.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "How much is the Apex 50K trailing drawdown?",
+          "a": "$2,000 on the 50K evaluation, per Apex's help center as of November 2026. The floor starts at $48,000 and rises with your highest balance."
+        },
+        {
+          "q": "Does the Apex trailing drawdown ever stop moving?",
+          "a": "It stops trailing at a level defined by Apex, and that level differs between evaluations and Performance Accounts. Check your account type in Apex's help center."
+        },
+        {
+          "q": "Can I fail Apex while I'm in profit?",
+          "a": "Yes. Because the floor rises with your highest balance, a pullback from a new high can reach the floor even when your balance is still above the starting amount."
+        },
+        {
+          "q": "What's the difference between intraday and end-of-day trailing?",
+          "a": "Intraday trailing updates the floor from your highest balance during the session, including open profit. End-of-day trailing updates it from your balance at the close."
+        }
+      ]
+    }
+  ]
+}

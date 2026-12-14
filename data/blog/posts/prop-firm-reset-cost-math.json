@@ -12,7 +12,7 @@
     "prop firm budget",
     "evaluation reset"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-24",
   "updatedAt": "2026-11-22",
@@ -122,7 +122,7 @@
     },
     {
       "type": "p",
-      "text": "A journal doesn't make you profitable. What it does is show you how each attempt ended, so you can fix the cause before paying for the next one. Zentrade tracks each evaluation as its own account, with status (active, passed, failed), drawdown floor, profit target progress and consistency. ZenMode adds revenge-trading detection and the live Discipline Copilot, which warns you before you reach your daily loss limit."
+      "text": "A journal doesn't make you profitable. What it does is show you how each attempt ended, so you can fix the cause before paying for the next one. ZenTrade tracks each evaluation as its own account, with status (active, passed, failed), drawdown floor, profit target progress and consistency. ZenMode adds revenge-trading detection and the live Discipline Copilot, which warns you before you reach your daily loss limit."
     },
     {
       "type": "cta",

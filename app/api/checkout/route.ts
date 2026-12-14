@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
 import { createSubscription } from '@/lib/paypal/client';
+import { supabaseAdmin } from '@/lib/supabase/admin';
+import { GA_SESSION_COOKIE, parseGaClientId, parseGaSessionId } from '@/lib/analytics/ga-cookies';
 
 const CheckoutSchema = z.object({
   plan:     z.enum(['starter', 'pro', 'zenmode']),
@@ -11,7 +13,7 @@ const CheckoutSchema = z.object({
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
+  if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
   const body = await req.json() as unknown;
   const parsed = CheckoutSchema.safeParse(body);
@@ -24,6 +26,19 @@ export async function POST(req: NextRequest) {
   const origin = allowedOrigins.includes(rawOrigin)
     ? rawOrigin
     : (process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.zen-trader.com');
+
+  // client_id y session_id de GA4: el purchase del servidor (webhook) se atribuye a esta sesión
+  const gaClientId = parseGaClientId(req.cookies.get('_ga')?.value);
+  if (gaClientId) {
+    const { error: gaError } = await supabaseAdmin
+      .from('profiles')
+      .update({
+        ga_client_id: gaClientId,
+        ga_session_id: parseGaSessionId(req.cookies.get(GA_SESSION_COOKIE)?.value),
+      })
+      .eq('id', user.id);
+    if (gaError) console.error('[checkout] no se pudo guardar el client_id de GA:', gaError.message);
+  }
 
   try {
     const { approvalUrl } = await createSubscription({
