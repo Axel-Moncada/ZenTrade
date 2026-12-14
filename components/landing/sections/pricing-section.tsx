@@ -226,7 +226,7 @@ export default function PricingSection() {
 
         {/* Trust strip */}
         <div className="mt-14 rounded-2xl px-8 py-6" style={{ background: 'rgba(0,46,33,0.35)', border: '1px solid rgba(0,193,124,0.12)' }}>
-          <TrustBadges locale={locale} />
+          <TrustBadges />
         </div>
       </div>
     </section>

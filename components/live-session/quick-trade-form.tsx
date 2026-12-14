@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getZonedClock } from "@/lib/live-session/discipline-rules";
 import type { LiveInstrument, LiveLocale } from "@/lib/live-session/types";
+import { reportMilestone } from "@/lib/analytics/report-milestone";
 
 interface QuickTradeFormProps {
   accountId: string;
@@ -91,6 +92,7 @@ export function QuickTradeForm({
         setError(body?.error ?? t.error);
         return;
       }
+      void reportMilestone("first_trade", "manual");
       setAmount("");
       setFollowedPlan(true);
       onCreated();

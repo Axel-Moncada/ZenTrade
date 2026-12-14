@@ -2,11 +2,14 @@ import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
+import { CAPTCHA_ERROR_MESSAGE, captchaTokenField, isCaptchaError } from "@/lib/auth/captcha";
 
 const registerSchema = z.object({
   email: z.string().email("Invalid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  locale: z.enum(["en", "es"]).optional(),
+  // Producto solo en inglés: se acepta por compatibilidad y se ignora
+  locale: z.string().optional(),
+  captchaToken: captchaTokenField,
 });
 
 export async function POST(request: Request) {
@@ -21,7 +24,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, password, locale } = validation.data;
+    const { email, password, captchaToken } = validation.data;
     // Respaldo de la atribución por si el email se confirma en otro dispositivo (sin la cookie)
     const cookieHeader = request.headers.get("cookie") ?? "";
     const rawAttr = cookieHeader
@@ -36,8 +39,9 @@ export async function POST(request: Request) {
       password,
       options: {
         emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api/auth/callback`,
+        captchaToken,
         data: {
-          signup_locale: locale ?? "en",
+          signup_locale: "en",
           ...(attribution ? { attribution } : {}),
         },
       },
@@ -45,7 +49,7 @@ export async function POST(request: Request) {
 
     if (error) {
       return NextResponse.json(
-        { error: error.message },
+        { error: isCaptchaError(error.message) ? CAPTCHA_ERROR_MESSAGE : error.message, captcha: isCaptchaError(error.message) },
         { status: 400 }
       );
     }

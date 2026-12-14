@@ -82,6 +82,7 @@ export default async function DrawdownToolPage() {
 
   return (
     <ToolPage
+      toolName="trailing_drawdown_calculator"
       isAuthenticated={!!user}
       badge="Free tool"
       title="Trailing Drawdown Calculator"

@@ -25,7 +25,9 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [x] H1: ocultar el campo "Have a discount code?" de billing (2026-12-14, mismo PR)
 - [ ] Pasar a inglés las herramientas internas que solo ve el fundador (admin, agentes de marketing, n8n, emails internos de aviso)
 - [ ] Fundador: aprobar el merge y desplegar el Bloque 1; verificar el sitio en Bing Webmaster Tools y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo `supabase/templates/*` en Supabase
-- [ ] Bloque 2 — registro limpio y medición (Turnstile, Web Analytics, UTM, eventos de embudo)
+- [x] Bloque 2 — registro limpio y medición (2026-12-14, rama `feat/bloque-2-registro`): confirmación de email con botón (los escáneres quemaban el token), Turnstile vía Captcha de Supabase, bots fuera de métricas, Vercel Analytics, referrer e idioma, eventos de embudo una vez por usuario
+- [ ] 👤 Activar Bloque 2: migraciones 028 y 029, plantillas de email, Turnstile (Cloudflare → Vercel → Supabase, en ese orden) y Web Analytics. Pasos en `PROYECTO GENERAL/REPORTES/bloque-2.md`
+- [ ] Limpiar restos de Wompi (carpeta vacía `app/api/webhooks/wompi/` y enlace en métricas del admin)
 - [ ] Bloque 3 — activación (dashboard vacío en inglés, presets de firma); T3.3 espera decisión del fundador
 - [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
 - [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado

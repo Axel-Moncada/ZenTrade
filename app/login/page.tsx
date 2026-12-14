@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { GoogleSignInButton } from "@/components/google-signin-button";
+import { TurnstileWidget, TURNSTILE_ENABLED } from "@/components/auth/turnstile";
 import { ArrowLeft, LogIn, UserPlus, CheckCircle2 } from "lucide-react";
 import logoZen from "@/data/assets/Logo-white.png";
 import { useI18n } from "@/lib/i18n/context";
@@ -51,6 +52,10 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  // Turnstile (T2.2): token de un solo uso; se pide uno nuevo después de cada envío
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
+  const captchaPending = TURNSTILE_ENABLED && !captchaToken;
   const { locale } = useI18n();
   const c = COPY.en;
 
@@ -79,12 +84,13 @@ export default function LoginPage() {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, locale }),
+        body: JSON.stringify({ email, password, locale, captchaToken: captchaToken ?? undefined }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
+        setCaptchaReset((n) => n + 1);
         setError(data.error || c.loginError);
         setLoading(false);
         return;
@@ -115,10 +121,11 @@ export default function LoginPage() {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, locale }),
+        body: JSON.stringify({ email, password, locale, captchaToken: captchaToken ?? undefined }),
       });
 
       const data = await response.json();
+      setCaptchaReset((n) => n + 1);
 
       if (!response.ok) {
         setError(data.error || c.registerError);
@@ -276,11 +283,13 @@ export default function LoginPage() {
                 />
               </div>
 
+              <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaReset} className="flex justify-center" />
+
               <Button
                 type="submit"
                 variant="zenGreen"
                 className="w-full group"
-                disabled={loading}
+                disabled={loading || captchaPending}
               >
                 {loading ? (
                   c.signingIn
@@ -350,11 +359,13 @@ export default function LoginPage() {
                 />
               </div>
 
+              <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaReset} className="flex justify-center" />
+
               <Button
                 type="submit"
                 variant="zenGreen"
                 className="w-full group"
-                disabled={loading}
+                disabled={loading || captchaPending}
               >
                 {loading ? (
                   c.creating

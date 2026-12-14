@@ -83,6 +83,7 @@ export default async function ConsistencyToolPage() {
 
   return (
     <ToolPage
+      toolName="consistency_rule_calculator"
       isAuthenticated={!!user}
       badge="Free tool"
       title="Prop Firm Consistency Rule Calculator"

@@ -33,7 +33,7 @@ export default function ResetCalculator() {
   const markUsed = () => {
     if (used.current) return;
     used.current = true;
-    track("calculator_used");
+    track("tool_used", { tool_name: "reset_cost_calculator" });
   };
 
   const lost = Math.max(0, resets * (Number.isFinite(price) ? price : 0));

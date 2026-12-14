@@ -131,6 +131,7 @@ export default async function TradingJournalTemplatePage() {
 
   return (
     <ToolPage
+      toolName="trading_journal_template"
       isAuthenticated={!!user}
       badge="Free download"
       title="Free Trading Journal Template"

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { CheckCircle2, Mail } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { TurnstileWidget, TURNSTILE_ENABLED } from "@/components/auth/turnstile";
 import { useI18n } from "@/lib/i18n/context";
 
 const COPY = {
@@ -31,6 +32,8 @@ export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,10 +43,11 @@ export default function ForgotPasswordPage() {
       const res = await fetch("/api/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, captchaToken: captchaToken ?? undefined }),
       });
       const data: { error?: string } = await res.json();
       if (!res.ok) {
+        setCaptchaReset((n) => n + 1);
         setError(data.error ?? c.error);
       } else {
         setSent(true);
@@ -84,7 +88,8 @@ export default function ForgotPasswordPage() {
               className="bg-zen-surface border-zen-border-soft text-zen-anti-flash placeholder:text-zen-text-muted focus:border-zen-caribbean-green"
             />
           </div>
-          <Button type="submit" variant="zenGreen" className="w-full" disabled={loading}>
+          <TurnstileWidget onToken={setCaptchaToken} resetKey={captchaReset} className="flex justify-center" />
+          <Button type="submit" variant="zenGreen" className="w-full" disabled={loading || (TURNSTILE_ENABLED && !captchaToken)}>
             <Mail className="mr-2 h-4 w-4" />
             {loading ? c.sending : c.send}
           </Button>
