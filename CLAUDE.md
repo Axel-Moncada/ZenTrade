@@ -16,7 +16,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 ---
 
 ## Producto (estado a 2026-11-22)
-- SaaS **en producción**: https://www.zen-trader.com. Trading journal para traders de futuros que quieren **pasar evaluaciones de prop firms** (Apex, TopStep, FTMO, Tradoverse, Uprofit).
+- SaaS **en producción**: https://www.zen-trader.com. Trading journal para traders de futuros que quieren **pasar evaluaciones de prop firms** (lista pública desde 2026-12-14: **Apex, Topstep, Lucid, Tradeify, MyFundedFutures y FTMO**; Uprofit y Tradoverse ya no se mencionan en marketing).
 - **Mercado: EE.UU.** (desde 2026-05-28). **Desde 2026-12-14 el producto es 100 % en inglés**: se eliminaron `/es/*`, los posts en español (301 a su par en inglés) y el hreflang.
 - Cobro con **PayPal Subscriptions** (`lib/paypal/`). Hay clientes de pago reales.
 - Planes: Free · Starter $9 · Professional $29 · ZenMode $59. La fuente de verdad de features es `components/shared/plan-features.tsx`; el gating está en `lib/lemonsqueezy/get-user-plan.ts` (`getUserPlan`, el nombre es histórico) y en `lib/hooks/usePlan.ts`.

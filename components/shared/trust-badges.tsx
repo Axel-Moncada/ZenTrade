@@ -8,7 +8,7 @@ import { ShieldCheck, Lock } from 'lucide-react';
  * ZenTrade no tiene plantillas por firma: el usuario configura drawdown, consistencia
  * y objetivo de cada cuenta, así que el copy dice "track your rules", no "built for".
  */
-const PROP_FIRMS = ['Apex', 'Topstep', 'Lucid', 'Tradeify', 'FTMO'] as const;
+const PROP_FIRMS = ['Apex', 'Topstep', 'Lucid', 'Tradeify', 'MyFundedFutures', 'FTMO'] as const;
 
 function PayPalBadge({ height = 28 }: { height?: number }) {
   return (

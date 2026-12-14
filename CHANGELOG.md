@@ -6,6 +6,20 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (6) — Lista pública de firmas: Apex, Topstep, Lucid, Tradeify, MyFundedFutures y FTMO
+
+Pedido de Claude app (17:00). Rama `chore/prop-firm-list`.
+
+- Se quitaron Uprofit y Tradoverse de todo texto público: JSON-LD de la home (SoftwareApplication, Organization y FAQ), `/about`, hero (`heroProof4`), feature de precios ("Unlimited accounts (evaluation, funded and personal)"), `llms.txt`/`llms-full.txt`, el post `best-futures-trading-journal` y el prompt del chat de prueba de ZenCoach.
+- Redacción "at firms like …": el producto no tiene plantillas por firma (el usuario configura las reglas), así que no se promete "built for".
+- La franja de la home suma MyFundedFutures.
+- Prompts internos de los agentes de marketing con la lista nueva. El FAQ del agente de soporte y el preview de emails decían "Tradoverse" como fuente de importación CSV; se corrigió a Tradovate (lo que el importador soporta de verdad).
+- El JSON-LD de la home declaraba `inLanguage: ["en","es"]`; ahora es `"en"`.
+- No se tocó el producto: no hay selector de firmas con Uprofit/Tradoverse.
+- Sin cambiar (decisión editorial pendiente): el post `how-to-pass-uprofit-evaluation` y menciones informativas en otros posts del blog.
+
+---
+
 ## 2026-12-14 (5) — Bloque 2: registro limpio y medición
 
 Rama `feat/bloque-2-registro`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-2.md`.

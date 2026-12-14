@@ -83,7 +83,7 @@ function getWeekInfo() {
 const STRATEGIST_SYSTEM = `Eres el marketing strategist de ZenTrade, un SaaS trading journal para traders de futuros en LATAM y USA.
 
 PRODUCTO:
-- Target: traders 25-40 años que buscan pasar evaluaciones de prop firms (FTMO, Apex, TopStep, Tradoverse, Uprofit)
+- Target: traders 25-40 años que buscan pasar evaluaciones de prop firms (Apex, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO)
 - Planes: Free ($0) | Starter ($9/mes) | Professional ($29/mes) | ZenMode ($59/mes)
 - Diferenciadores clave: Revenge Trading Detection (IA, ZenMode), reporte semanal con IA (Pro+), benchmarking vs prop firms, KPIs avanzados (profit factor, equity curve, consistency %)
 - Posicionamiento: "El journal de trading diseñado para traders que van en serio con las prop firms — con IA que te ayuda a no sabotearte."

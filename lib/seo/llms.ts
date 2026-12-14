@@ -39,7 +39,7 @@ function blogSection(): string {
 export function buildLlmsTxt(): string {
   return `# ZenTrade
 
-> ZenTrade is a trading journal for futures traders going through prop firm evaluations (Apex Trader Funding, Topstep, FTMO and similar futures prop firms). It tracks the rules that actually fail evaluations (consistency rule, trailing drawdown, max daily loss, profit target), warns you during your live session before you break a rule (Live Discipline Copilot), detects revenge trading with AI, and has a free forever plan. Paid plans start at ${P.starterMonthly}/month. Alternative to TradeZella, Edgewonk, Tradervue and TraderSync.
+> ZenTrade is a trading journal for futures traders going through prop firm evaluations (Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO and similar futures prop firms). It tracks the rules that actually fail evaluations (consistency rule, trailing drawdown, max daily loss, profit target), warns you during your live session before you break a rule (Live Discipline Copilot), detects revenge trading with AI, and has a free forever plan. Paid plans start at ${P.starterMonthly}/month. Alternative to TradeZella, Edgewonk, Tradervue and TraderSync.
 
 ZenTrade is a web-based SaaS (no desktop install) built by Axel Moncada (Colombia). Primary market: US futures traders. The app, site and emails are in English. Full product details, pricing and FAQ: ${SITE_URL}/llms-full.txt
 
@@ -102,7 +102,7 @@ Last reviewed: ${LAST_REVIEWED}. Canonical site: ${SITE_URL}. Short index: ${SIT
 
 ## What ZenTrade is
 
-ZenTrade is a web-based trading journal for futures traders who are taking prop firm evaluations (Apex Trader Funding, Topstep, FTMO and similar futures prop firms). Instead of only showing win rate and PnL, it tracks compliance with the rules that cause most evaluation failures: consistency rule, trailing drawdown, max daily loss and profit target. It also detects revenge trading patterns and generates weekly reports. It is built by Axel Moncada (Colombia). ZenTrade is not a broker, not a prop firm, not affiliated with any prop firm, and does not give financial advice.
+ZenTrade is a web-based trading journal for futures traders who are taking prop firm evaluations (Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO and similar futures prop firms). Instead of only showing win rate and PnL, it tracks compliance with the rules that cause most evaluation failures: consistency rule, trailing drawdown, max daily loss and profit target. It also detects revenge trading patterns and generates weekly reports. It is built by Axel Moncada (Colombia). ZenTrade is not a broker, not a prop firm, not affiliated with any prop firm, and does not give financial advice.
 
 ## Who it is for
 

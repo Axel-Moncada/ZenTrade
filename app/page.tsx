@@ -57,11 +57,11 @@ const softwareAppSchema = {
   name: "ZenTrade",
   alternateName: ["ZenTrade", "Zen Trade"],
   description:
-    "AI trading journal for futures traders working to pass prop firm evaluations (Apex Trader Funding, TopStep, FTMO, Uprofit, Tradoverse). Live discipline copilot, revenge trading detection, weekly AI report and prop firm metrics in real time.",
+    "AI trading journal for futures traders working to pass prop firm evaluations at firms like Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO. Live discipline copilot, revenge trading detection, weekly AI report and prop firm metrics in real time.",
   url: SITE_URL,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web",
-  inLanguage: ["en", "es"],
+  inLanguage: "en",
   offers: [
     {
       "@type": "Offer",
@@ -118,7 +118,7 @@ const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/assets/Logo hori-white.png`,
   description:
-    "ZenTrade is the AI trading journal for futures traders working to pass prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+    "ZenTrade is the AI trading journal for futures traders working to pass prop firm evaluations at firms like Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO.",
   foundingDate: "2024",
   foundingLocation: {
     "@type": "Place",
@@ -206,7 +206,7 @@ const websiteSchema = {
   name: "ZenTrade",
   url: SITE_URL,
   description: "AI trading journal for futures traders passing prop firm evaluations",
-  inLanguage: ["en", "es"],
+  inLanguage: "en",
 };
 
 const faqSchema = {
@@ -218,7 +218,7 @@ const faqSchema = {
       name: "What is ZenTrade?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "ZenTrade is an AI trading journal built for futures traders. You can log or import trades, analyze performance metrics, get alerted when you break your own rules during a live session, detect revenge trading automatically and receive a weekly AI report. It is designed for traders working through prop firm evaluations such as Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+        text: "ZenTrade is an AI trading journal built for futures traders. You can log or import trades, analyze performance metrics, get alerted when you break your own rules during a live session, detect revenge trading automatically and receive a weekly AI report. It is designed for traders working through prop firm evaluations at firms like Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO.",
       },
     },
     {
