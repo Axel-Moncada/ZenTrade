@@ -6,6 +6,15 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (4) — Firmas de la home sin la imagen de logos (Pedido 5)
+
+- `components/shared/trust-badges.tsx`: la imagen `/assets/prop-firm-logos.webp` (FTMO, Apex, Topstep, Tradoverse, Uprofit) se reemplazó por texto **Apex · Topstep · Lucid · Tradeify · FTMO**. No hay logos oficiales en el repo y no se inventan. Imagen borrada.
+- Copy honesto: "Track your evaluation rules at firms like" (antes "Built for the rules of"), porque ZenTrade no tiene plantillas por firma: el usuario configura drawdown, consistencia y objetivo de cada cuenta. Se ve en `/pricing`, en la home y en billing (versión compacta).
+- Se quitó la prop `locale` que sobraba en `TrustBadges`.
+- **Pendiente para Claude app:** Uprofit y Tradoverse siguen en la metadata y el JSON-LD de la home, en `/about`, en `llms*.txt` y en `CLAUDE.md`. Hay que decidir si la lista oficial pasa a Apex/Topstep/Lucid/Tradeify/MyFundedFutures/FTMO en todo el sitio.
+
+---
+
 ## 2026-12-14 (3) — Dashboard 100 % en inglés (se quita todo el español)
 
 Rama `chore/english-only-dashboard`. Decisión del fundador: un solo idioma para no confundir a los usuarios de EE.UU. ni a los buscadores.

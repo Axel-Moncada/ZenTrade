@@ -505,7 +505,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
         className="mt-6 rounded-xl px-6 py-4"
         style={{ background: 'rgba(0,46,33,0.3)', border: '1px solid rgba(0,193,124,0.1)' }}
       >
-        <TrustBadgesCompact locale={locale} />
+        <TrustBadgesCompact />
       </div>
       </div>{/* /plans */}
     </div>

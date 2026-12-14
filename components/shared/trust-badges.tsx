@@ -3,13 +3,12 @@
 import Image from 'next/image';
 import { ShieldCheck, Lock } from 'lucide-react';
 
-const PROP_FIRMS = [
-  { name: 'FTMO',       color: '#FF6B00' },
-  { name: 'Apex',       color: '#5B8DEF' },
-  { name: 'TopStep',    color: '#00B86B' },
-  { name: 'Tradoverse', color: '#7C6FCD' },
-  { name: 'Uprofit',    color: '#3B82F6' },
-];
+/**
+ * Firmas que se muestran como texto (sin logos: no hay logos oficiales en el repo).
+ * ZenTrade no tiene plantillas por firma: el usuario configura drawdown, consistencia
+ * y objetivo de cada cuenta, así que el copy dice "track your rules", no "built for".
+ */
+const PROP_FIRMS = ['Apex', 'Topstep', 'Lucid', 'Tradeify', 'FTMO'] as const;
 
 function PayPalBadge({ height = 28 }: { height?: number }) {
   return (
@@ -25,17 +24,16 @@ function PayPalBadge({ height = 28 }: { height?: number }) {
 
 interface TrustBadgesProps {
   className?: string;
-  locale?: 'es' | 'en';
 }
 
-export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps) {
+export function TrustBadges({ className = '' }: TrustBadgesProps) {
   const copy = {
     en: {
       guarantee: '7-day refund window',
       guaranteeSub: 'Request it by email',
       payment: 'Secure payment',
       paymentSub: 'Powered by PayPal',
-      compatible: 'Built for the rules of',
+      compatible: 'Track your evaluation rules at firms like',
       disclaimer: 'Trademarks belong to their owners. ZenTrade is not affiliated with or endorsed by these firms.',
     },
   }.en;
@@ -72,13 +70,9 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
       {/* Prop firms */}
       <div className="flex flex-col items-center gap-1.5">
         <p className="text-xs" style={{ color: 'rgba(255,255,255,0.38)' }}>{copy.compatible}</p>
-        <Image
-          src="/assets/prop-firm-logos.webp"
-          alt="FTMO, Apex Trader Funding, Topstep, Tradoverse and Uprofit"
-          width={992}
-          height={88}
-          className="h-auto w-[300px] sm:w-[400px]"
-        />
+        <p className="text-sm font-semibold tracking-wide text-zen-anti-flash/70">
+          {PROP_FIRMS.join(" · ")}
+        </p>
         <p className="max-w-[400px] text-center text-[10px] leading-tight" style={{ color: 'rgba(255,255,255,0.3)' }}>
           {copy.disclaimer}
         </p>
@@ -87,9 +81,9 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
   );
 }
 
-export function TrustBadgesCompact({ className = '', locale = 'es' }: TrustBadgesProps) {
+export function TrustBadgesCompact({ className = '' }: TrustBadgesProps) {
   const copy = {
-    en: { guarantee: '7-day refund window', compatible: 'Built for' },
+    en: { guarantee: '7-day refund window', compatible: 'Track rules at' },
   }.en;
 
   return (
@@ -115,11 +109,11 @@ export function TrustBadgesCompact({ className = '', locale = 'es' }: TrustBadge
         <span className="text-xs mr-0.5" style={{ color: 'rgba(255,255,255,0.35)' }}>{copy.compatible}:</span>
         {PROP_FIRMS.map((firm) => (
           <span
-            key={firm.name}
-            className="text-xs font-bold px-1.5 py-0.5 rounded"
-            style={{ color: firm.color, background: `${firm.color}18`, border: `1px solid ${firm.color}30` }}
+            key={firm}
+            className="text-xs font-bold px-1.5 py-0.5 rounded text-zen-anti-flash/70"
+            style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
           >
-            {firm.name}
+            {firm}
           </span>
         ))}
       </div>
