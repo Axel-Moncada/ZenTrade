@@ -1,0 +1,187 @@
+{
+  "slug": "prop-firm-evaluation-mistakes",
+  "title": "7 Prop Firm Evaluation Mistakes That End Accounts (and the Fix for Each)",
+  "excerpt": "Most failed evaluations come down to a handful of behaviors you can measure: no emotion log, ignoring consistency, revenge trades, no daily limit, no weekly review, uneven size and no written plan.",
+  "seoTitle": "7 Prop Firm Evaluation Mistakes (and How to Fix Each One) | 2026",
+  "seoDescription": "The 7 most common prop firm evaluation mistakes: revenge trading, ignoring consistency rules, no daily limit, uneven position size and more, with a concrete fix for each.",
+  "keywords": [
+    "prop firm evaluation mistakes",
+    "why did I fail my prop firm evaluation",
+    "prop firm challenge tips",
+    "common funded trader mistakes",
+    "how to pass prop firm evaluation",
+    "evaluation failed reasons"
+  ],
+  "author": "Zentrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "psicologia",
+  "tags": [
+    "evaluation",
+    "mistakes",
+    "discipline",
+    "prop firm",
+    "trading journal"
+  ],
+  "readingTime": 8,
+  "featured": false,
+  "thumbnail": "/blog/trader-journal-dual-monitor-analisis.jpg",
+  "thumbnailAlt": "Trader reviewing a failed evaluation in a trading journal on two monitors",
+  "relatedSlugs": [
+    "why-most-traders-fail-prop-firm-evaluations",
+    "how-to-avoid-revenge-trading-prop-firms",
+    "consistency-rule-prop-firm-explained",
+    "weekly-trading-review-template"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>The seven mistakes that end most prop firm evaluations are: not logging your emotional state, ignoring the consistency rule, revenge trading after a loss, having no personal daily limit, skipping the weekly review, changing position size without a plan, and trading without a written plan.</strong> None of them is about strategy. All of them show up in your trade data if you record it."
+    },
+    {
+      "type": "p",
+      "text": "Here's each mistake, what it looks like in practice, and the specific fix."
+    },
+    {
+      "type": "h2",
+      "text": "1. Not Logging How You Felt Before the Trade"
+    },
+    {
+      "type": "p",
+      "text": "Most traders log entry, exit and P&L. Few log whether they were focused, rushed or frustrated. Without that, you can't see that your worst trades happen when you're tired or right after a loss. <strong>Fix:</strong> add one emotion tag to every trade. After two weeks, group your results by tag."
+    },
+    {
+      "type": "h2",
+      "text": "2. Ignoring the Consistency Rule"
+    },
+    {
+      "type": "p",
+      "text": "Some firms limit how much of your profit one day can represent. Topstep lists a 55% target in the Combine; Apex applies 50% on Performance Accounts for payouts. A trader who hits the target with one huge day can find the target raised or the payout locked. <strong>Fix:</strong> after each session, check your best day as a share of total profit. Our <a href=\"/tools/consistency-rule-calculator\">consistency calculator</a> does it in seconds."
+    },
+    {
+      "type": "h2",
+      "text": "3. Revenge Trading After a Loss"
+    },
+    {
+      "type": "p",
+      "text": "Loss, then a quick re-entry to win it back, then a bigger loss. It's the most common way a normal red day becomes a closed account. <strong>Fix:</strong> a mandatory pause after every loss (15 minutes is a good start) and a hard stop after two or three losses in a row. More in <a href=\"/blog/how-to-avoid-revenge-trading-prop-firms\">how to avoid revenge trading</a>."
+    },
+    {
+      "type": "h2",
+      "text": "4. No Personal Daily Limit"
+    },
+    {
+      "type": "p",
+      "text": "The firm's limit is the last line of defense. On FTMO's 2-Step it's 5% per day; on Apex's 50K end-of-day evaluation it's $1,000; some accounts don't have one at all, and the trailing drawdown is the only limit. <strong>Fix:</strong> set your own stop-for-the-day at about half your remaining drawdown room and decide it before the open."
+    },
+    {
+      "type": "h2",
+      "text": "5. Skipping the Weekly Review"
+    },
+    {
+      "type": "p",
+      "text": "Closing Friday and opening Monday with no review means repeating the same week. <strong>Fix:</strong> 30 minutes every weekend: numbers, rule compliance, setups, behavior and one change for next week. Our free <a href=\"/trading-journal-template\">trading journal template</a> gives you the numbers to start from."
+    },
+    {
+      "type": "h2",
+      "text": "6. Inconsistent Position Size"
+    },
+    {
+      "type": "p",
+      "text": "Doubling size on \"high-confidence\" days means your largest losses come from your largest positions. A strategy with a real edge can still fail an evaluation this way. <strong>Fix:</strong> size from the drawdown with a fixed formula and log contracts on every trade so deviations are visible. Our <a href=\"/tools/trailing-drawdown-calculator\">trailing drawdown calculator</a> shows your real room."
+    },
+    {
+      "type": "h2",
+      "text": "7. No Written Trading Plan"
+    },
+    {
+      "type": "p",
+      "text": "A plan that lives in your head changes with your mood. <strong>Fix:</strong> one or two pages with limits, max trades, instruments, hours, setups and a pre-trade checklist, read before every session."
+    },
+    {
+      "type": "h2",
+      "text": "Summary"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Mistake",
+        "What it costs",
+        "Fix"
+      ],
+      "rows": [
+        [
+          "No emotion log",
+          "Same mistakes, no pattern visible",
+          "One emotion tag per trade"
+        ],
+        [
+          "Ignoring consistency",
+          "Target raised or payout locked",
+          "Check best day % daily"
+        ],
+        [
+          "Revenge trading",
+          "Small red day becomes a closed account",
+          "Pause after every loss"
+        ],
+        [
+          "No personal daily limit",
+          "Firm's limit becomes your plan",
+          "Stop at ~50% of your room"
+        ],
+        [
+          "No weekly review",
+          "Repeating the same week",
+          "30-minute weekend review"
+        ],
+        [
+          "Inconsistent size",
+          "Biggest losses on biggest positions",
+          "Size from the drawdown"
+        ],
+        [
+          "No written plan",
+          "Rules change with mood",
+          "1–2 page plan, read before trading"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "How Zentrade Helps"
+    },
+    {
+      "type": "p",
+      "text": "Zentrade tracks each evaluation as its own account with its drawdown, profit target and consistency rule. Your Trading Plan holds your limits, max trades and hours. ZenMode adds revenge-trading detection (re-entries within 30 minutes of a loss, or three losses in a row) and the live Discipline Copilot, which alerts you during the session when you're near your daily limit, past your trade cap or inside the 15-minute pause after a loss."
+    },
+    {
+      "type": "cta",
+      "text": "Find out which of these seven mistakes is costing you evaluations.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "What is the most common reason traders fail prop firm evaluations?",
+          "a": "Behavioral mistakes, especially revenge trading after a loss and oversizing to reach the target. Both lead to hitting the daily limit or the drawdown."
+        },
+        {
+          "q": "How do I stop failing prop firm challenges?",
+          "a": "Find out how your last attempts ended, then fix that specific cause first: a personal daily limit, a pause after losses, sizing from the drawdown, or tracking your best day for consistency rules."
+        },
+        {
+          "q": "Does a trading journal help pass evaluations?",
+          "a": "A journal doesn't improve a strategy by itself, but it shows the behavior behind failed attempts, which is what most traders need to change."
+        },
+        {
+          "q": "Should I change my strategy after failing an evaluation?",
+          "a": "Usually not first. Check whether you followed your rules. If the attempt ended on a rule break, fixing the behavior matters more than changing the strategy."
+        }
+      ]
+    }
+  ]
+}

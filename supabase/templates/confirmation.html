@@ -56,7 +56,7 @@
 <!--
   Zentrade — Confirm signup
   Subject: Confirm your Zentrade account
-  Variable Supabase: {{ .ConfirmationURL }}
+  Variable Supabase: {{ .SiteURL }}/api/auth/confirm?token_hash={{ .TokenHash }}&type=email
 -->
 
 <body style="margin: 0; padding: 0; background-color: #000F12; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;" class="force-bg">
@@ -132,11 +132,11 @@
                       <tr>
                         <td style="border-radius: 10px; background-color: #00C17C;" class="cta-btn">
                           <!--[if mso]>
-                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ .ConfirmationURL }}" style="height:54px;v-text-anchor:middle;width:252px;" arcsize="18%" stroke="f" fillcolor="#00C17C">
+                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ .SiteURL }}/api/auth/confirm?token_hash={{ .TokenHash }}&type=email" style="height:54px;v-text-anchor:middle;width:252px;" arcsize="18%" stroke="f" fillcolor="#00C17C">
                             <w:anchorlock/>
                             <center>
                           <![endif]-->
-                          <a href="{{ .ConfirmationURL }}"
+                          <a href="{{ .SiteURL }}/api/auth/confirm?token_hash={{ .TokenHash }}&type=email"
                              style="display: inline-block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; color: #001B1F; text-decoration: none; padding: 17px 44px; border-radius: 10px; background-color: #00C17C; letter-spacing: 0.5px; text-transform: uppercase; min-width: 210px; text-align: center;">
                             Confirm my account &rarr;
                           </a>
@@ -254,7 +254,7 @@
                 If the button doesn't work, copy this link into your browser:
               </p>
               <p style="margin: 8px 0 0; font-family: 'Courier New', Courier, monospace; font-size: 10.5px; color: rgba(0, 193, 124, 0.52); word-break: break-all; line-height: 16px;">
-                {{ .ConfirmationURL }}
+                {{ .SiteURL }}/api/auth/confirm?token_hash={{ .TokenHash }}&type=email
               </p>
             </td>
           </tr>

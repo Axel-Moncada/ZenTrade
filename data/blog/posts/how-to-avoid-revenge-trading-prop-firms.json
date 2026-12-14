@@ -31,7 +31,6 @@
   "thumbnailAlt": "Focused futures trader maintaining discipline at trading desk to avoid revenge trading during prop firm evaluation",
   "lang": "en",
   "relatedSlugs": [
-    "que-es-revenge-trading",
     "trading-psychology-futures-traders",
     "how-to-pass-ftmo-evaluation",
     "how-to-track-emotions-trading"
@@ -236,7 +235,6 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/que-es-revenge-trading\">¿Qué es el revenge trading?</a>",
         "<a href=\"/blog/trading-psychology-futures-traders\">Trading psychology for futures traders</a>",
         "<a href=\"/blog/how-to-pass-ftmo-evaluation\">How to pass the FTMO evaluation</a>",
         "<a href=\"/blog/how-to-track-emotions-trading\">How to track emotions in trading</a>"

@@ -6,6 +6,27 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-13 — Indexación en Google: consolidación de duplicados y enlazado interno
+
+**Search Console (13 dic):** 5 indexadas y 80 sin indexar. De esas 80, **66 están en "Descubierta: actualmente sin indexar"**, 4 en "Rastreada: actualmente sin indexar", 6 son redirecciones (normales), 1 es noindex (`/login`) y 3 son 404 (ya validados). Revisé las 76 URLs del sitemap en producción: todas dan 200, tienen canonical propio, `index, follow` y hreflang. **No hay bloqueo técnico.** El problema es de autoridad, contenido duplicado y enlazado interno.
+
+- **Consolidación (un tema = una URL por idioma), con 301 en `next.config.mjs`:**
+  - `/blog/zentrade-vs-edgewonk` → `/es/vs/edgewonk`; `/blog/zentrade-vs-tradezella-es` → `/es/vs/tradezella`.
+  - `trailing-vs-static-drawdown-prop-firms` → `trailing-drawdown-ftmo-vs-apex-vs-topstep` (su par ES `drawdown-trailing-vs-estatico-prop-firms` ahora apunta ahí).
+  - `pasos-evaluacion-ftmo` y `reglas-riesgo-ftmo-futuros-drawdown-consistency` → `como-pasar-evaluacion-ftmo-journal-trading` (Google ya había rastreado y descartado `pasos-evaluacion-ftmo`).
+  - `regla-consistencia-ftmo-explicada` → `consistency-rule-fondeo-explicada`.
+  - `reglas-riesgo-diario-fondeo` → `max-daily-loss-como-respetar`.
+  - Slugs renombrados (con el contenido intacto): `max-daily-loss-fondeo-how-to-manage` → `max-daily-loss-prop-firms`, `mejor-journal-trading-futuros-2025` → `mejor-journal-trading-futuros` (rankeaba en la posición 2.8: el 301 conserva la autoridad) y `mejores-empresas-fondeo-futuros-2025` → `mejores-empresas-fondeo-futuros`. Se quitó "2025" de sus titles.
+  - Se borraron 7 JSON de posts. Se reescribieron `relatedSlugs`, los enlaces dentro del contenido, `HREFLANG_PAIRS` (`lib/blog.ts`), las listas de los hubs (`app/{ftmo,topstep,apex-trader-funding}` y `/es/*`), `/es/vs/*` y `public/llms*.txt`. No queda ningún enlace interno a URLs que redirigen.
+- **Enlazado interno:**
+  - Nueva sección **"Prop firm guides"** en el home (`components/landing/sections/guides-section.tsx`), entre el FAQ y el CTA final, con 3 hubs y 5 posts pilares. Antes el home no enlazaba a ningún post.
+  - Bloque **"Tools and guides"** al final de cada post (`lib/blog-topic-links.ts`): enlaza por tema al hub de la firma, las calculadoras, la plantilla y `/vs/*`.
+- **English-first:** el breadcrumb de los posts en inglés decía "Inicio" (también en el JSON-LD). Ahora dice "Home" en inglés, y en los posts en español apunta a `/es/blog`.
+- Validado con `tsc`, `build` y `next start` en local: los 10 redirects llegan a 200 en un solo salto, el hreflang de los pares renombrados está bien y el sitemap tiene 79 URLs sin ninguna redirigida.
+- **Pendiente (fundador, en GSC):** después del deploy, reenviar `https://www.zen-trader.com/sitemap.xml`, solicitar indexación de 10 URLs prioritarias (ver ROADMAP) y validar la corrección de "Rastreada/Descubierta sin indexar". Conseguir los primeros backlinks. **Congelar posts nuevos** hasta que más del 50 % del sitemap esté indexado (los programados de diciembre siguen saliendo: decidir si se pausan).
+
+---
+
 ## 2026-11-22 (cierre, 2) — Lote de contenido SEO/GEO de diciembre
 
 - **7 posts en inglés programados por `publishedAt`** (el blog revalida cada hora): `ninjatrader-trading-journal` (jue 10), `position-sizing-prop-firm-evaluation` (dom 13), `how-to-stop-overtrading-futures` (jue 17), `weekly-trading-review-template` (dom 20), `prop-firm-reset-cost-math` (jue 24), `trading-plan-template-prop-firm` (dom 27) y `trading-goals-2027-funded-traders` (jue 31).

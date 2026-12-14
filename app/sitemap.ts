@@ -54,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticEntries,
     { url: `${SITE_URL}/blog`, lastModified: new Date(latestPost) },
+    { url: `${SITE_URL}/es/blog`, lastModified: new Date(latestPost) },
     ...blogEntries,
   ];
 }

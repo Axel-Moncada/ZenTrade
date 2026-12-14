@@ -1,13 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
+import { trackSignupCompletion, type SignupMethod } from "@/lib/analytics/save-signup-attribution";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
@@ -34,10 +36,22 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ user: data.user }, { status: 200 });
+    // Si el email se confirmó en otro navegador y el callback no llegó a contar el registro,
+    // el primer login lo completa (atribución + sign_up una sola vez).
+    let signup: SignupMethod | null = null;
+    try {
+      signup = await trackSignupCompletion(
+        data.user,
+        parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value)
+      );
+    } catch (e) {
+      console.error("[auth/login] signup tracking failed:", e);
+    }
+
+    return NextResponse.json({ user: data.user, signup }, { status: 200 });
   } catch (error) {
     return NextResponse.json(
-      { error: "Error del servidor" },
+      { error: "Server error. Please try again." },
       { status: 500 }
     );
   }

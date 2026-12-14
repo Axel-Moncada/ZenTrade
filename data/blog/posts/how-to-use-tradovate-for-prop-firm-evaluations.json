@@ -1,0 +1,143 @@
+{
+  "slug": "how-to-use-tradovate-for-prop-firm-evaluations",
+  "title": "How to Use Tradovate for a Prop Firm Evaluation: A Practical Setup",
+  "excerpt": "Tradovate is one of the most common platforms for futures evaluations. How to set it up so the platform helps you follow your rules: default size, bracket orders, a pre-session check and a daily export for your journal.",
+  "seoTitle": "How to Use Tradovate for a Prop Firm Evaluation (2026 Setup Guide)",
+  "seoDescription": "A practical Tradovate setup for prop firm evaluations: default order size, bracket orders with stop and target, a pre-session checklist, and exporting your trades to a journal.",
+  "keywords": [
+    "tradovate prop firm",
+    "how to use tradovate",
+    "tradovate evaluation setup",
+    "tradovate bracket order",
+    "tradovate funded account",
+    "tradovate tips"
+  ],
+  "author": "Zentrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "herramientas",
+  "tags": [
+    "tradovate",
+    "platform",
+    "prop firm",
+    "setup",
+    "futures"
+  ],
+  "readingTime": 7,
+  "featured": false,
+  "thumbnail": "/blog/trader-laptop-movil-analisis-mercados.jpg",
+  "thumbnailAlt": "Trader using a futures trading platform on a laptop and phone",
+  "relatedSlugs": [
+    "best-trading-journal-for-tradovate-users",
+    "topstepx-trading-journal-track-topstep-combine",
+    "what-is-a-prop-firm",
+    "max-daily-loss-prop-firms"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>To use Tradovate well in a prop firm evaluation, set a small default order size, place every trade as a bracket order with a stop and a target attached, check your firm's limits before each session, and export your trades to a journal every day.</strong> The goal is a setup where the platform makes the disciplined action the easy one."
+    },
+    {
+      "type": "p",
+      "text": "Tradovate runs in the browser, on desktop and on mobile, and several futures prop firms offer it as a platform. Menu names change between versions; if something looks different, check Tradovate's own help pages. Your firm's rules always override anything here."
+    },
+    {
+      "type": "h2",
+      "text": "1. Set a Safe Default Order Size"
+    },
+    {
+      "type": "p",
+      "text": "The default quantity in the order ticket is the size you'll trade when you're in a hurry, which is exactly when mistakes happen. Set it to your normal size from your position sizing math, not to the firm's maximum. If you trade micros, a default of 1 to 3 MNQ is common for a $50K evaluation with a $2,000 drawdown."
+    },
+    {
+      "type": "h2",
+      "text": "2. Always Trade With a Bracket"
+    },
+    {
+      "type": "p",
+      "text": "A bracket order attaches a stop-loss and a profit target to your entry, so the stop exists the moment you're filled. Create a bracket strategy with your usual stop and target distances and make it the default for the instruments you trade. Then the only decision left during the trade is whether to manage it according to your plan."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "text": "Never remove or widen the stop after entry. If a setup needs a wider stop, trade fewer contracts so the dollar risk stays the same."
+    },
+    {
+      "type": "h2",
+      "text": "3. Pre-Session Check (2 Minutes)"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Open your firm's dashboard and write down your current balance, highest balance and drawdown floor.",
+        "Calculate your remaining room and your personal daily limit (about half of the room).",
+        "Confirm the account selected in Tradovate is the evaluation, not a sim or another account.",
+        "Check the economic calendar and your firm's news rules.",
+        "Confirm the default size and bracket are loaded."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "4. Know What Tradovate Shows vs What Your Firm Measures"
+    },
+    {
+      "type": "p",
+      "text": "Tradovate shows your positions, P&L and balance. Your firm calculates the rules: trailing drawdown, daily limit, consistency. These can differ from what you see in the platform, especially trailing drawdowns that use your highest balance. Treat the firm's dashboard as the source of truth for rules and Tradovate as the source of truth for executions."
+    },
+    {
+      "type": "h2",
+      "text": "5. Export Your Trades Daily"
+    },
+    {
+      "type": "p",
+      "text": "After the close, export your trades from Tradovate's reports as a CSV and log them in your journal with the setup, your emotion at entry and whether the trade was in your plan. We walk through the export in <a href=\"/blog/best-trading-journal-for-tradovate-users\">best trading journal for Tradovate users</a>."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "text": "Honest note: Zentrade's import has a Tradovate CSV preset on the Professional and ZenMode plans, but we haven't verified it against every Tradovate export format yet. If a file doesn't import cleanly, the custom column mapping or manual entry (available on every plan) works. A direct Tradovate connection is coming soon, with no date yet."
+    },
+    {
+      "type": "h2",
+      "text": "Common Tradovate Mistakes in Evaluations"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Trading the wrong account</strong> because several are linked. Check before every session.",
+        "<strong>Market orders without a bracket</strong> in a fast move, then placing the stop late.",
+        "<strong>Default size left at a previous, larger value.</strong>",
+        "<strong>Reading the platform balance as your buffer</strong> instead of the firm's drawdown floor."
+      ]
+    },
+    {
+      "type": "cta",
+      "text": "Log your Tradovate trades next to your prop firm rules and see your real buffer after each session.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "Can I use Tradovate for a prop firm evaluation?",
+          "a": "Several futures prop firms offer Tradovate as a platform. Check your firm's list of supported platforms when you buy the evaluation."
+        },
+        {
+          "q": "What is a bracket order in Tradovate?",
+          "a": "An entry order with a stop-loss and a profit target attached, so both exist as soon as you're filled. It's the simplest way to make sure every trade has a stop."
+        },
+        {
+          "q": "Does Tradovate show my prop firm drawdown?",
+          "a": "Tradovate shows your balance and P&L. Rules like trailing drawdown are calculated by your firm, so use the firm's dashboard or a journal that tracks the rule."
+        },
+        {
+          "q": "How do I journal Tradovate trades?",
+          "a": "Export your trades from Tradovate's reports as a CSV after the session and import or log them in your journal with setup and emotion tags."
+        }
+      ]
+    }
+  ]
+}

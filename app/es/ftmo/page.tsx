@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getBlogPostLang } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
@@ -111,15 +111,12 @@ const ZENTRADE_FEATURES = [
 const FTMO_SLUGS = [
   "como-pasar-evaluacion-ftmo-journal-trading",
   "how-to-pass-ftmo-evaluation",
-  "regla-consistencia-ftmo-explicada",
   "consistency-rule-prop-firm-explained",
   "max-daily-loss-como-respetar",
-  "max-daily-loss-fondeo-how-to-manage",
+  "max-daily-loss-prop-firms",
   "que-es-drawdown-trading",
-  "pasos-evaluacion-ftmo",
   "ftmo-payout-reparto-ganancias",
   "ftmo-swing-account-vs-regular-cuando-elegir",
-  "reglas-riesgo-ftmo-futuros-drawdown-consistency",
 ];
 
 export default async function FtmoEsPage() {
@@ -127,7 +124,7 @@ export default async function FtmoEsPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  const posts = allPosts.filter((p) => FTMO_SLUGS.includes(p.slug));
+  const posts = allPosts.filter((p) => FTMO_SLUGS.includes(p.slug) && getBlogPostLang(p) === "es");
 
   return (
     <div lang="es" className="min-h-screen bg-zen-rich-black">

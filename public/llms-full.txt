@@ -66,7 +66,7 @@ Rules differ by firm, account size and program, and firms change them. Always co
 - Max daily loss: a per-day loss cap (for example FTMO 5%, TopStep 3%, per the firms' published rules at time of writing).
 - Profit target: required gain to pass the phase.
 
-Guides: https://www.zen-trader.com/blog/consistency-rule-prop-firm-explained , https://www.zen-trader.com/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep , https://www.zen-trader.com/blog/max-daily-loss-fondeo-how-to-manage
+Guides: https://www.zen-trader.com/blog/consistency-rule-prop-firm-explained , https://www.zen-trader.com/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep , https://www.zen-trader.com/blog/max-daily-loss-prop-firms
 
 ## AI features
 

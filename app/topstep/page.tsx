@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getBlogPostLang } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
@@ -105,15 +105,16 @@ const ZENTRADE_FEATURES = [
 ];
 
 const TOPSTEP_SLUGS = [
+  "topstepx-trading-journal-track-topstep-combine",
   "how-to-pass-topstep-evaluation",
   "como-pasar-topstep-evaluacion",
-  "max-daily-loss-fondeo-how-to-manage",
+  "max-daily-loss-prop-firms",
   "max-daily-loss-como-respetar",
   "trailing-drawdown-ftmo-vs-apex-vs-topstep",
   "what-is-drawdown-trading",
   "que-es-drawdown-trading",
   "best-prop-firms-futures-traders",
-  "mejores-empresas-fondeo-futuros-2025",
+  "mejores-empresas-fondeo-futuros",
 ];
 
 export default async function TopStepPage() {
@@ -121,7 +122,7 @@ export default async function TopStepPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  const posts = allPosts.filter((p) => TOPSTEP_SLUGS.includes(p.slug));
+  const posts = allPosts.filter((p) => TOPSTEP_SLUGS.includes(p.slug) && getBlogPostLang(p) === "en");
 
   return (
     <div className="min-h-screen bg-zen-rich-black">

@@ -34,7 +34,6 @@
   "lang": "en",
   "relatedSlugs": [
     "what-is-drawdown-trading",
-    "drawdown-trailing-vs-estatico-prop-firms",
     "how-to-pass-apex-trader-funding",
     "how-to-pass-ftmo-evaluation"
   ],
@@ -371,7 +370,7 @@
       "type": "ul",
       "items": [
         "<a href=\"/blog/what-is-drawdown-trading\">What is drawdown in trading — explained with examples</a>",
-        "<a href=\"/blog/drawdown-trailing-vs-estatico-prop-firms\">Trailing vs static drawdown in prop firms</a>",
+        "<a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">Trailing vs Static Drawdown in Prop Firms: Which One Fits Your Trading?</a>",
         "<a href=\"/blog/how-to-pass-apex-trader-funding\">How to pass Apex Trader Funding evaluation</a>",
         "<a href=\"/blog/how-to-pass-ftmo-evaluation\">How to pass the FTMO evaluation — complete guide</a>"
       ]

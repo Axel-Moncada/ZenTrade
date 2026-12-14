@@ -1,6 +1,9 @@
 'use client';
 
 import { track } from '@/lib/analytics/track';
+import { PAYPAL_PRICES_USD } from '@/lib/paypal/prices';
+import type { PlanKey } from '@/lib/lemonsqueezy/client';
+
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/context';
@@ -22,6 +25,9 @@ import { enUS, es } from 'date-fns/locale';
 import { CheckoutSuccessModal } from '@/components/billing/checkout-success-modal';
 import type { PlanConfig, ActiveSubscription } from '@/app/dashboard/billing/page';
 import { TrustBadgesCompact } from '@/components/shared/trust-badges';
+
+const isPaidPlan = (slug: string): slug is PlanKey =>
+  slug === 'starter' || slug === 'pro' || slug === 'zenmode';
 
 interface Props {
   plans: PlanConfig[];
@@ -236,7 +242,13 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
   async function handleCheckout(plan: PlanConfig) {
     const apiInterval = interval === 'month' ? 'monthly' : 'annual';
     setLoadingSlug(plan.slug);
-    track('begin_checkout', { plan: plan.slug, interval: apiInterval, currency: 'USD' });
+    const listPrice = isPaidPlan(plan.slug) ? PAYPAL_PRICES_USD[plan.slug][apiInterval] : undefined;
+    track('begin_checkout', {
+      plan: plan.slug,
+      interval: apiInterval,
+      currency: 'USD',
+      value: listPrice ? Number(listPrice) : undefined,
+    });
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',

@@ -50,11 +50,24 @@ export const HREFLANG_PAIRS: Record<string, string> = {
   "como-pasar-evaluacion-ftmo-journal-trading": "how-to-pass-ftmo-evaluation",
   "consistency-rule-fondeo-explicada":       "consistency-rule-prop-firm-explained",
   "que-es-un-trading-journal":               "what-is-a-trading-journal",
-  "mejor-journal-trading-futuros-2025":      "best-trading-journal-prop-firms",
-  "mejores-empresas-fondeo-futuros-2025":    "best-prop-firms-futures-traders",
+  "mejor-journal-trading-futuros":           "best-trading-journal-prop-firms",
+  "mejores-empresas-fondeo-futuros":         "best-prop-firms-futures-traders",
   "que-es-drawdown-trading":                "what-is-drawdown-trading",
-  "max-daily-loss-como-respetar":           "max-daily-loss-fondeo-how-to-manage",
+  "max-daily-loss-como-respetar":           "max-daily-loss-prop-firms",
   "ninjatrader-journal-trading-futuros":     "ninjatrader-trading-journal",
+  "apex-trader-funding-trailing-drawdown-guia":     "apex-trailing-drawdown-explained",
+  "drawdown-trailing-vs-estatico-prop-firms":       "trailing-drawdown-ftmo-vs-apex-vs-topstep",
+  "que-es-una-empresa-de-fondeo":                   "what-is-a-prop-firm",
+  "mejores-instrumentos-futuros-principiantes":     "best-futures-contracts-for-beginners",
+  "errores-comunes-evaluaciones-fondeo":            "prop-firm-evaluation-mistakes",
+  "como-operar-nq-maximos-historicos-volatilidad":  "how-to-trade-nq-at-all-time-highs",
+  "como-operar-tradovate-prop-firm":                "how-to-use-tradovate-for-prop-firm-evaluations",
+  "como-pasar-uprofit-evaluacion":                  "how-to-pass-uprofit-evaluation",
+  "ftmo-payout-reparto-ganancias":                  "ftmo-payout-profit-split",
+  "profit-factor-trading-que-es":                   "profit-factor-trading-explained",
+  "psicologia-trading-futuros":                     "trading-psychology-futures-traders",
+  "que-es-revenge-trading":                         "how-to-avoid-revenge-trading-prop-firms",
+  "como-llevar-journal-trading-futuros":            "futures-trading-journal-template",
 };
 
 /** Índice inverso EN → ES generado automáticamente desde HREFLANG_PAIRS */
@@ -64,7 +77,9 @@ const HREFLANG_REVERSE: Record<string, string> = Object.fromEntries(
 
 /** Devuelve el slug del post alternativo en el otro idioma, o null */
 export function getHreflangAlternate(slug: string): string | null {
-  return HREFLANG_PAIRS[slug] ?? HREFLANG_REVERSE[slug] ?? null;
+  const alt = HREFLANG_PAIRS[slug] ?? HREFLANG_REVERSE[slug] ?? null;
+  // Solo si la versión alternativa ya está publicada (los posts programados darían 404)
+  return alt && getPostBySlug(alt) ? alt : null;
 }
 
 /** Detecta el idioma del post: prioriza campo `lang`, luego infiere desde el autor */
@@ -190,7 +205,7 @@ export function getRelatedPosts(post: BlogPost): BlogPost[] {
   if (!post.relatedSlugs?.length) return [];
   return post.relatedSlugs
     .map((slug) => getPostBySlug(slug))
-    .filter((p): p is BlogPost => p !== null);
+    .filter((p): p is BlogPost => p !== null && isPublished(p) && getBlogPostLang(p) === getBlogPostLang(post));
 }
 
 /** Formats a date string as "March 29, 2026" (en) o "29 de marzo de 2026" (es) */

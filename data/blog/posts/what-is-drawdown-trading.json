@@ -257,10 +257,9 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/drawdown-trailing-vs-estatico-prop-firms\">Trailing drawdown vs drawdown estático en prop firms</a>",
-        "<a href=\"/blog/max-daily-loss-fondeo-how-to-manage\">Max daily loss in funded accounts: how to manage it</a>",
-        "<a href=\"/blog/apex-trader-funding-trailing-drawdown-guia\">Guía del trailing drawdown de Apex Trader Funding</a>",
-        "<a href=\"/blog/que-es-drawdown-trading\">Qué es el drawdown en trading</a>"
+        "<a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">Trailing vs Static Drawdown in Prop Firms: Which One Fits Your Trading?</a>",
+        "<a href=\"/blog/max-daily-loss-prop-firms\">Max daily loss in funded accounts: how to manage it</a>",
+        "<a href=\"/blog/apex-trailing-drawdown-explained\">Apex Trader Funding Trailing Drawdown Explained: How the Floor Moves (With Examples)</a>"
       ]
     },
     {
@@ -314,10 +313,9 @@
     }
   ],
   "relatedSlugs": [
-    "drawdown-trailing-vs-estatico-prop-firms",
-    "max-daily-loss-fondeo-how-to-manage",
-    "apex-trader-funding-trailing-drawdown-guia",
-    "que-es-drawdown-trading"
+    "trailing-drawdown-ftmo-vs-apex-vs-topstep",
+    "max-daily-loss-prop-firms",
+    "apex-trailing-drawdown-explained"
   ],
   "authorJobTitle": "Founder, Zentrade",
   "lang": "en"

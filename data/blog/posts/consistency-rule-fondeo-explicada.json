@@ -255,7 +255,7 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/regla-consistencia-ftmo-explicada\">La consistency rule de FTMO explicada</a>",
+        "<a href=\"/blog/consistency-rule-fondeo-explicada\">La consistency rule de FTMO explicada</a>",
         "<a href=\"/blog/como-pasar-evaluacion-ftmo-journal-trading\">Cómo pasar la evaluación de FTMO con un journal de trading</a>",
         "<a href=\"/blog/errores-comunes-evaluaciones-fondeo\">Errores comunes en evaluaciones de fondeo</a>",
         "<a href=\"/blog/consistency-rule-prop-firm-explained\">Consistency rule prop firm explained</a>"
@@ -284,7 +284,6 @@
     }
   ],
   "relatedSlugs": [
-    "regla-consistencia-ftmo-explicada",
     "como-pasar-evaluacion-ftmo-journal-trading",
     "errores-comunes-evaluaciones-fondeo",
     "consistency-rule-prop-firm-explained"

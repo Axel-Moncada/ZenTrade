@@ -10,6 +10,7 @@ import ResetCalculator from "@/components/landing/sections/reset-calculator";
 import AdVideo from "@/components/landing/sections/ad-video";
 import RulesShowcase from "@/components/landing/sections/rules-showcase";
 import FinalCta from "@/components/landing/sections/final-cta";
+import GuidesSection from "@/components/landing/sections/guides-section";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import NewsletterPopup from "@/components/landing/newsletter-popup";
@@ -334,6 +335,7 @@ export default async function Home() {
         <section id="faq">
           <FaqSection />
         </section>
+        <GuidesSection />
         <FinalCta />
       </main>
       <PublicFooter />

@@ -1,5 +1,7 @@
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { cancelSubscription, getSubscription } from '@/lib/paypal/client';
+import { PAYPAL_PRICES_USD } from '@/lib/paypal/prices';
+import { sendServerPurchase } from '@/lib/analytics/measurement-protocol';
 import type { PlanKey, BillingInterval } from '@/lib/lemonsqueezy/client';
 
 /**
@@ -153,6 +155,19 @@ export async function activatePayPalSubscription(input: ActivationInput): Promis
   }
 
   console.log(`[paypal] ✓ activada ${userId} → ${finalPlan} (${interval}) hasta ${periodEnd.toISOString()}`);
+
+  // Conversión desde el servidor: llega aunque el usuario no vuelva a Billing
+  try {
+    await sendServerPurchase({
+      userId,
+      transactionId: input.subscriptionId,
+      value: Number(PAYPAL_PRICES_USD[plan][interval]),
+      plan,
+      interval,
+    });
+  } catch (err) {
+    console.error('[paypal] purchase GA4 (servidor) falló:', err);
+  }
   return { ok: true, userId, plan: finalPlan, interval, periodEnd: periodEnd.toISOString(), alreadyActive: false };
 }
 

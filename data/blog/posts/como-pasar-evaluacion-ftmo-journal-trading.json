@@ -319,10 +319,10 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/blog/regla-consistencia-ftmo-explicada\">La consistency rule de FTMO explicada</a>",
+        "<a href=\"/blog/consistency-rule-fondeo-explicada\">La consistency rule de FTMO explicada</a>",
         "<a href=\"/blog/max-daily-loss-como-respetar\">Max daily loss en prop firms: cómo respetarlo</a>",
-        "<a href=\"/blog/pasos-evaluacion-ftmo\">Los pasos de la evaluación de FTMO explicados</a>",
-        "<a href=\"/blog/reglas-riesgo-ftmo-futuros-drawdown-consistency\">Reglas de riesgo de FTMO: drawdown y consistency</a>"
+        "<a href=\"/blog/como-pasar-evaluacion-ftmo-journal-trading\">Los pasos de la evaluación de FTMO explicados</a>",
+        "<a href=\"/blog/como-pasar-evaluacion-ftmo-journal-trading\">Reglas de riesgo de FTMO: drawdown y consistency</a>"
       ]
     },
     {
@@ -348,10 +348,8 @@
     }
   ],
   "relatedSlugs": [
-    "regla-consistencia-ftmo-explicada",
-    "max-daily-loss-como-respetar",
-    "pasos-evaluacion-ftmo",
-    "reglas-riesgo-ftmo-futuros-drawdown-consistency"
+    "consistency-rule-fondeo-explicada",
+    "max-daily-loss-como-respetar"
   ],
   "authorJobTitle": "Fundador, Zentrade"
 }

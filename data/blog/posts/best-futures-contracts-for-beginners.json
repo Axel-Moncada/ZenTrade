@@ -1,0 +1,183 @@
+{
+  "slug": "best-futures-contracts-for-beginners",
+  "title": "Best Futures Contracts for Beginners: Micros First, Then the Minis",
+  "excerpt": "MNQ, MES, MGC and the rest: what each contract is worth per point, which ones suit a small prop firm account, when to move up to NQ or ES, and why crude oil can wait.",
+  "seoTitle": "Best Futures Contracts for Beginners: MNQ vs MES vs MGC (2026)",
+  "seoDescription": "The best futures contracts to start with: micro contracts like MNQ, MES and MGC, their dollar value per point, when to move to NQ or ES, and which markets beginners should skip.",
+  "keywords": [
+    "best futures for beginners",
+    "micro futures for beginners",
+    "mnq vs mes",
+    "best futures contract to day trade",
+    "micro e-mini futures",
+    "what futures to trade in a prop firm"
+  ],
+  "author": "Zentrade Team",
+  "lang": "en",
+  "publishedAt": "2026-11-22",
+  "updatedAt": "2026-11-22",
+  "category": "educacion",
+  "tags": [
+    "micro futures",
+    "MNQ",
+    "MES",
+    "beginners",
+    "futures"
+  ],
+  "readingTime": 7,
+  "featured": false,
+  "thumbnail": "/blog/velas-japonesas-futuros-precio-accion.jpg",
+  "thumbnailAlt": "Candlestick chart of an equity index futures contract",
+  "relatedSlugs": [
+    "position-sizing-prop-firm-evaluation",
+    "nq-futures-trading-beginners-guide",
+    "what-is-a-prop-firm",
+    "how-to-trade-nq-at-all-time-highs"
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "<strong>For most beginners, the best futures contracts to start with are the CME micros: MES (Micro E-mini S&P 500) and MNQ (Micro E-mini Nasdaq-100), with MGC (Micro Gold) as a third option.</strong> Each micro is one tenth of its full-size contract, so you can trade the same market with a tenth of the dollar risk and size up in small steps."
+    },
+    {
+      "type": "p",
+      "text": "That matters even more in a prop firm evaluation, where a $2,000 drawdown is the whole account. This guide is educational, not financial advice. Futures trading involves substantial risk of loss."
+    },
+    {
+      "type": "h2",
+      "text": "The Micro Contracts at a Glance"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Contract",
+        "Tracks",
+        "Value per point",
+        "Value per tick",
+        "Good for"
+      ],
+      "rows": [
+        [
+          "MES",
+          "S&P 500",
+          "$5",
+          "$1.25 (0.25 pt)",
+          "Smoother index, first contract for most"
+        ],
+        [
+          "MNQ",
+          "Nasdaq-100",
+          "$2",
+          "$0.50 (0.25 pt)",
+          "More movement per day; popular in evaluations"
+        ],
+        [
+          "MYM",
+          "Dow Jones",
+          "$0.50",
+          "$0.50 (1 pt)",
+          "Slower, point-based pricing"
+        ],
+        [
+          "M2K",
+          "Russell 2000",
+          "$5",
+          "$0.50 (0.10 pt)",
+          "Small caps; choppier"
+        ],
+        [
+          "MGC",
+          "Gold (10 oz)",
+          "$10",
+          "$1.00 (0.10 pt)",
+          "Diversifying away from indices"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Source: CME Group contract specifications. Check margin requirements with your broker or prop firm, since they set their own."
+    },
+    {
+      "type": "h2",
+      "text": "MES or MNQ First?"
+    },
+    {
+      "type": "p",
+      "text": "The Nasdaq-100 usually moves more points per day than the S&P 500. One MNQ moving 50 points is $100. One MES moving 15 points is $75. MNQ gives more movement, which can mean more opportunity and more noise. If you're still learning to hold a stop, MES tends to be calmer. If your strategy needs range, MNQ fits better. Whichever you choose, stick with one market until you have a sample of at least 50 trades."
+    },
+    {
+      "type": "h2",
+      "text": "When to Move Up to NQ or ES"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "Your results on micros are positive over a meaningful sample (dozens of trades, not one good week).",
+        "You're consistently trading 5 or more micros and want simpler order management.",
+        "Your drawdown room can absorb one full-size contract's normal stop: a 20-point NQ stop is $400.",
+        "You've passed at least one evaluation trading micros."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "text": "You don't have to jump from micros to minis at once. 10 MNQ equal 1 NQ in risk, so you can go 4 → 6 → 8 → 10 MNQ and only switch when the size and your results justify it."
+    },
+    {
+      "type": "h2",
+      "text": "Markets Beginners Can Skip for Now"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "<strong>Crude oil (CL):</strong> $1,000 per point ($10 per tick) and sharp moves around inventory reports and headlines. The micro (MCL, $100 per point) is easier but still volatile.",
+        "<strong>Full-size gold (GC):</strong> $100 per point. Start with MGC.",
+        "<strong>Thin overnight sessions:</strong> lower liquidity and wider spreads. Most beginners do better during regular US hours."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "When to Trade"
+    },
+    {
+      "type": "p",
+      "text": "CME equity index futures trade nearly 24 hours a day on weekdays, but liquidity is highest around the US cash session, which opens at 9:30 AM ET. Many intraday traders focus on the first one to two hours after the open. Log the time of every trade so you can find your own best window."
+    },
+    {
+      "type": "h2",
+      "text": "Track Which Contract Actually Works for You"
+    },
+    {
+      "type": "p",
+      "text": "In Zentrade you log the instrument on every trade, list your allowed instruments in your Trading Plan, and the dashboard breaks your results down by instrument. On Professional and ZenMode, the weekly AI report also looks at your results by trading hour. That's how you find out whether MNQ or MES actually suits your setups, instead of guessing."
+    },
+    {
+      "type": "cta",
+      "text": "Log every trade by contract and see which market really pays you.",
+      "href": "https://www.zen-trader.com/register",
+      "buttonText": "Start Free"
+    },
+    {
+      "type": "faq",
+      "faqItems": [
+        {
+          "q": "What is the best futures contract for beginners?",
+          "a": "Most beginners start with a micro index contract like MES or MNQ. They track the S&P 500 and Nasdaq-100 at one tenth of the full-size contract's dollar risk."
+        },
+        {
+          "q": "How much is one point on MNQ and MES?",
+          "a": "Per CME Group specifications, one point is $2 on MNQ and $5 on MES. The minimum tick is 0.25 points: $0.50 on MNQ and $1.25 on MES."
+        },
+        {
+          "q": "Can I trade micros in a prop firm evaluation?",
+          "a": "Most futures prop firms allow micro contracts. Check your firm's contract limits, since some count micros differently from minis."
+        },
+        {
+          "q": "Should beginners trade crude oil futures?",
+          "a": "It's usually better to wait. CL moves $1,000 per point and reacts sharply to news. If you want exposure, the micro (MCL) is a smaller step."
+        }
+      ]
+    }
+  ]
+}

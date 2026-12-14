@@ -39,9 +39,8 @@ export default async function BlogPage() {
   } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  // English-first: el índice muestra los posts en inglés; los de español van en su propia sección
+  // English-first: /blog solo muestra posts en inglés. Los de español están en /es/blog.
   const posts = allPosts.filter((p) => getBlogPostLang(p) === "en");
-  const spanishPosts = allPosts.filter((p) => getBlogPostLang(p) === "es");
   const featured = posts.filter((p) => p.featured);
   const rest = posts.filter((p) => !p.featured);
   const categories = Array.from(new Set(posts.map((p) => p.category)));
@@ -145,22 +144,6 @@ export default async function BlogPage() {
           </div>
         )}
 
-        {/* ── Artículos en español (LATAM, idioma secundario) ── */}
-        {spanishPosts.length > 0 && (
-          <section className="mt-20" lang="es">
-            <div className="flex items-center gap-3 mb-7">
-              <span className="w-1 h-5 rounded-full bg-zen-border-soft shrink-0" />
-              <h2 className="text-xs uppercase tracking-[0.15em] text-zen-anti-flash/60 font-semibold">
-                Artículos en español
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {spanishPosts.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       <PublicFooter />

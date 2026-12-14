@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getBlogPostLang } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
@@ -106,21 +106,19 @@ const ZENTRADE_FEATURES = [
 ];
 
 const FTMO_SLUGS = [
+  "ftmo-payout-profit-split",
   "how-to-pass-ftmo-evaluation",
   "como-pasar-evaluacion-ftmo-journal-trading",
   "consistency-rule-prop-firm-explained",
-  "regla-consistencia-ftmo-explicada",
-  "max-daily-loss-fondeo-how-to-manage",
+  "max-daily-loss-prop-firms",
   "max-daily-loss-como-respetar",
   "what-is-drawdown-trading",
   "que-es-drawdown-trading",
   "trailing-drawdown-ftmo-vs-apex-vs-topstep",
   "how-to-avoid-revenge-trading-prop-firms",
   "best-futures-trading-journal-2025",
-  "pasos-evaluacion-ftmo",
   "ftmo-payout-reparto-ganancias",
   "ftmo-swing-account-vs-regular-cuando-elegir",
-  "reglas-riesgo-ftmo-futuros-drawdown-consistency",
 ];
 
 export default async function FtmoPage() {
@@ -128,7 +126,7 @@ export default async function FtmoPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  const posts = allPosts.filter((p) => FTMO_SLUGS.includes(p.slug));
+  const posts = allPosts.filter((p) => FTMO_SLUGS.includes(p.slug) && getBlogPostLang(p) === "en");
 
   return (
     <div className="min-h-screen bg-zen-rich-black">

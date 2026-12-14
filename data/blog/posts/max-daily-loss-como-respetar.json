@@ -298,8 +298,8 @@
       "type": "ul",
       "items": [
         "<a href=\"/blog/que-es-drawdown-trading\">Qué es el drawdown en trading</a>",
-        "<a href=\"/blog/reglas-riesgo-diario-fondeo\">Reglas de riesgo diario en empresas de fondeo</a>",
-        "<a href=\"/blog/regla-consistencia-ftmo-explicada\">La consistency rule de FTMO explicada</a>",
+        "<a href=\"/blog/max-daily-loss-como-respetar\">Reglas de riesgo diario en empresas de fondeo</a>",
+        "<a href=\"/blog/consistency-rule-fondeo-explicada\">La consistency rule de FTMO explicada</a>",
         "<a href=\"/blog/errores-comunes-evaluaciones-fondeo\">Errores comunes en evaluaciones de fondeo</a>"
       ]
     },
@@ -355,8 +355,7 @@
   ],
   "relatedSlugs": [
     "que-es-drawdown-trading",
-    "reglas-riesgo-diario-fondeo",
-    "regla-consistencia-ftmo-explicada",
+    "consistency-rule-fondeo-explicada",
     "errores-comunes-evaluaciones-fondeo"
   ],
   "authorJobTitle": "Fundador, Zentrade"

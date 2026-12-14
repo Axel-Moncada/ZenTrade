@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getBlogPostLang } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
@@ -116,7 +116,7 @@ const APEX_SLUGS = [
   "drawdown-trailing-vs-estatico-prop-firms",
   "que-es-drawdown-trading",
   "what-is-drawdown-trading",
-  "mejores-empresas-fondeo-futuros-2025",
+  "mejores-empresas-fondeo-futuros",
   "best-prop-firms-futures-traders",
 ];
 
@@ -125,7 +125,7 @@ export default async function ApexEsPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  const posts = allPosts.filter((p) => APEX_SLUGS.includes(p.slug));
+  const posts = allPosts.filter((p) => APEX_SLUGS.includes(p.slug) && getBlogPostLang(p) === "es");
 
   return (
     <div lang="es" className="min-h-screen bg-zen-rich-black">

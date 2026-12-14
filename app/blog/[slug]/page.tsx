@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronRight, ArrowLeft } from "lucide-react";
+import { ChevronRight, ArrowLeft, ArrowRight } from "lucide-react";
 import {
   getAllSlugs,
   getPostBySlug,
@@ -15,6 +15,7 @@ import PostCard from "@/components/blog/post-card";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
+import { getTopicLinks } from "@/lib/blog-topic-links";
 
 // Revalida cada hora — artículos programados aparecen sin redeploy
 export const revalidate = 3600;
@@ -131,8 +132,8 @@ function buildJsonLd(post: ReturnType<typeof getPostBySlug>) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 1, name: lang === "es" ? "Inicio" : "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: lang === "es" ? `${SITE_URL}/es/blog` : `${SITE_URL}/blog` },
       { "@type": "ListItem", position: 3, name: post.title, item: canonical },
     ],
   };
@@ -200,6 +201,8 @@ export default async function BlogPostPage({ params }: Props) {
   const related = getRelatedPosts(post);
   const lang = getBlogPostLang(post);
   const schemas = buildJsonLd(post);
+  const topicLinks = getTopicLinks(post, lang);
+  const blogHref = lang === "es" ? "/es/blog" : "/blog";
 
   return (
     <div className="min-h-screen bg-zen-rich-black">
@@ -221,10 +224,10 @@ export default async function BlogPostPage({ params }: Props) {
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-zen-caribbean-green transition-colors duration-200">
-              Inicio
+              {lang === "es" ? "Inicio" : "Home"}
             </Link>
             <ChevronRight className="w-3 h-3 text-zen-anti-flash/30" />
-            <Link href="/blog" className="hover:text-zen-caribbean-green transition-colors duration-200">
+            <Link href={blogHref} className="hover:text-zen-caribbean-green transition-colors duration-200">
               Blog
             </Link>
             <ChevronRight className="w-3 h-3 text-zen-anti-flash/30" />
@@ -259,6 +262,35 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </div>
 
+        {/* ── Hubs, calculadoras y comparativas (enlazado interno) ── */}
+        {topicLinks.length > 0 && (
+          <section className="max-w-3xl mx-auto mt-16 pt-12 border-t border-zen-border-soft">
+            <div className="flex items-center gap-3 mb-7">
+              <span className="w-1 h-5 rounded-full bg-zen-caribbean-green shrink-0" />
+              <h2 className="text-xs uppercase tracking-[0.15em] text-zen-anti-flash font-semibold">
+                {lang === "es" ? "Herramientas y guías" : "Tools and guides"}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {topicLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="group flex items-start justify-between gap-4 rounded-xl border border-zen-border-soft bg-zen-surface p-5 hover:border-zen-caribbean-green/40 transition-colors duration-200"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors duration-200">
+                      {link.label}
+                    </span>
+                    <span className="block mt-1 text-xs text-zen-anti-flash/60">{link.description}</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-zen-anti-flash/40 group-hover:text-zen-caribbean-green transition-colors duration-200" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ── Related posts ── */}
         {related.length > 0 && (
           <section className="max-w-3xl mx-auto mt-16 pt-12 border-t border-zen-border-soft">
@@ -279,7 +311,7 @@ export default async function BlogPostPage({ params }: Props) {
         {/* ── Back to blog ── */}
         <div className="max-w-3xl mx-auto mt-12">
           <Link
-            href="/blog"
+            href={blogHref}
             className="inline-flex items-center gap-2 text-sm text-zen-anti-flash/60 hover:text-zen-caribbean-green transition-colors duration-200 group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />

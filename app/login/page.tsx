@@ -34,6 +34,11 @@ const COPY = {
     footerLogin: "Your professional trading journal",
     footerRegister: "No credit card required · Set up in 2 minutes",
     emailPlaceholder: "you@email.com",
+    forgot: "Forgot password?",
+    linkExpired: "That link has expired or was already used. Log in, or request a new one.",
+    invalidLink: "That link isn't valid. Log in, or request a new one.",
+    authFailed: "We couldn't confirm your sign-in. If you just confirmed your email, log in with your password.",
+    passwordUpdated: "Password updated. Log in with your new password.",
   },
   es: {
     loginError: "Error al iniciar sesión",
@@ -55,6 +60,11 @@ const COPY = {
     footerLogin: "Tu trading journal profesional",
     footerRegister: "Sin tarjeta de crédito · Setup en 2 minutos",
     emailPlaceholder: "tu@email.com",
+    forgot: "¿Olvidaste tu contraseña?",
+    linkExpired: "Ese enlace expiró o ya se usó. Inicia sesión o pide uno nuevo.",
+    invalidLink: "Ese enlace no es válido. Inicia sesión o pide uno nuevo.",
+    authFailed: "No pudimos confirmar tu acceso. Si acabas de confirmar tu email, inicia sesión con tu contraseña.",
+    passwordUpdated: "Contraseña actualizada. Inicia sesión con la nueva.",
   },
 } as const;
 
@@ -72,9 +82,17 @@ export default function LoginPage() {
 
   // /register y los CTAs de "Sign up" llegan con ?mode=register
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("mode") === "register") {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "register") {
       setMode("register");
     }
+    // Errores que llegan desde /api/auth/confirm y /api/auth/callback
+    const err = params.get("error");
+    if (err === "link_expired") setError(c.linkExpired);
+    else if (err === "invalid_link") setError(c.invalidLink);
+    else if (err === "auth_exchange" || err === "no_code") setError(c.authFailed);
+    if (params.get("password_updated") === "1") setSuccess(c.passwordUpdated);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -98,7 +116,8 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/dashboard");
+      // Registro que no se contó en el callback (email confirmado en otro navegador)
+      router.push(data.signup ? `/dashboard?signup=${data.signup}` : "/dashboard");
       router.refresh();
     } catch (err) {
       setError(c.connectionError);
@@ -260,9 +279,17 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-zen-anti-flash">
-                  {c.password}
-                </Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password" className="text-zen-anti-flash">
+                    {c.password}
+                  </Label>
+                  <Link
+                    href="/forgot-password"
+                    className="text-xs text-zen-text-muted hover:text-zen-caribbean-green transition-colors"
+                  >
+                    {c.forgot}
+                  </Link>
+                </div>
                 <Input
                   id="password"
                   type="password"
