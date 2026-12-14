@@ -12,7 +12,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "Best Trading Journal for TopStep Evaluations",
   description:
-    "ZenTrade tracks the TopStep Maximum Loss Limit, daily loss limit, profit target and 55% consistency target. The trading journal built for TopStep futures traders.",
+    "Track the Topstep Maximum Loss Limit, daily loss limit, profit target and 55% consistency target. A trading journal built for Topstep futures traders.",
   keywords: [
     "TopStep trading journal",
     "best journal for TopStep",

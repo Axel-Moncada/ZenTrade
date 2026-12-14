@@ -3,7 +3,7 @@
   "title": "NinjaTrader Trading Journal: How to Export Your Trades and Review Them Properly",
   "excerpt": "NinjaTrader 8 records every fill, but it doesn't tell you why you lose. Here's how to export the Trades grid to CSV, what the file includes and misses, and a review routine built for prop firm rules.",
   "seoTitle": "NinjaTrader Trading Journal: Export Trades to CSV + Review Routine (2026)",
-  "seoDescription": "How to journal NinjaTrader 8 trades: export the Trade Performance grid to CSV, what columns you get, what's missing, and a 10-minute review routine for prop firm traders.",
+  "seoDescription": "How to journal NinjaTrader 8 trades: export the Trade Performance grid to CSV, which columns you get, what's missing and a 10-minute review routine.",
   "keywords": [
     "ninjatrader trading journal",
     "ninjatrader 8 export trades csv",

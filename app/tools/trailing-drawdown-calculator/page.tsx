@@ -9,7 +9,7 @@ const URL = `${SITE_URL}/tools/trailing-drawdown-calculator`;
 export const metadata: Metadata = {
   title: "Trailing Drawdown Calculator (Free) — Apex, TopStep and Prop Firms",
   description:
-    "Free trailing drawdown calculator for prop firm accounts. Enter your starting balance, max drawdown and highest balance to see your liquidation floor and how much room you have left.",
+    "Free trailing drawdown calculator for prop firm accounts. Enter your starting balance, max drawdown and highest balance to see your liquidation floor.",
   keywords: [
     "trailing drawdown calculator",
     "Apex trailing drawdown calculator",

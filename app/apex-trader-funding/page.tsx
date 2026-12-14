@@ -12,7 +12,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "Best Trading Journal for Apex Trader Funding",
   description:
-    "ZenTrade tracks the Apex Trader Funding trailing drawdown, daily loss limit and profit target in real time. The trading journal built for Apex futures evaluations.",
+    "Track the Apex Trader Funding trailing drawdown, daily loss limit and profit target as you trade. A trading journal built for Apex futures evaluations.",
   keywords: [
     "Apex Trader Funding journal",
     "best journal for Apex Trader Funding",

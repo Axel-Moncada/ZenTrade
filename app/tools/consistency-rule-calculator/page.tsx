@@ -9,7 +9,7 @@ const URL = `${SITE_URL}/tools/consistency-rule-calculator`;
 export const metadata: Metadata = {
   title: "Prop Firm Consistency Rule Calculator (Free) — Apex, TopStep, FTMO",
   description:
-    "Free consistency rule calculator for prop firm traders. Paste your daily P&L to see if your best day is under the limit and exactly how much more profit you need before a payout.",
+    "Free consistency rule calculator for prop firm traders. Paste your daily P&L to see if your best day is under the limit and how much more profit you need.",
   keywords: [
     "consistency rule calculator",
     "Apex consistency rule calculator",
