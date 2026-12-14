@@ -21,22 +21,11 @@ const COPY = {
     zero: "Zero resets? Keep it that way.",
     cta: "Start free. Protect the next account.",
   },
-  es: {
-    title: "¿Cuánto te han costado los resets este año?",
-    sub: "La mayoría de las evaluaciones perdidas no vienen de una mala estrategia. Vienen de una mala hora.",
-    sub2: "El precio de los resets cambia según la firma y el tamaño de la cuenta. Pon lo que pagaste de verdad.",
-    resets: "Resets que pagaste",
-    price: "Precio por reset (USD)",
-    lost: "Perdido en resets",
-    months: (n: number) => `Eso son ${n} ${n === 1 ? "mes" : "meses"} de ZenMode, el plan con el Copiloto en vivo.`,
-    zero: "¿Cero resets? Que siga así.",
-    cta: "Empieza gratis. Protege la próxima cuenta.",
-  },
 } as const;
 
 export default function ResetCalculator() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const [resets, setResets] = useState(3);
   const [price, setPrice] = useState(99);
   const used = useRef(false);
@@ -74,7 +63,7 @@ export default function ResetCalculator() {
               max={15}
               step={1}
               value={resets}
-              onChange={(e) => {
+              onChange={e => {
                 setResets(Number(e.target.value));
                 markUsed();
               }}
@@ -93,7 +82,7 @@ export default function ResetCalculator() {
               max={10000}
               step={1}
               value={Number.isFinite(price) ? price : ""}
-              onChange={(e) => {
+              onChange={e => {
                 const v = e.target.value === "" ? 0 : Number(e.target.value);
                 setPrice(Math.min(10000, Math.max(0, v)));
                 markUsed();

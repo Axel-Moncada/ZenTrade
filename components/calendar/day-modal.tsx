@@ -7,7 +7,6 @@ import {
   DialogContent,
 } from "@/components/ui/dialog";
 import tradingQuotes from "@/data/trading-quotes.json";
-import { useTr } from "@/lib/i18n/use-tr";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -60,11 +59,11 @@ export function DayModal({
   const [account, setAccount] = useState<Account | null>(null);
   const [dailyQuote, setDailyQuote] = useState("");
   const [userId, setUserId] = useState<string>("");
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
 
   // Cargar quote aleatoria solo en el cliente para evitar hydration error
   useEffect(() => {
-    const pool = locale === "es" ? tradingQuotes.quotes : tradingQuotes.quotes_en;
+    const pool = tradingQuotes.quotes_en;
     const randomIndex = Math.floor(Math.random() * pool.length);
     setDailyQuote(pool[randomIndex]);
   }, [locale]);
@@ -159,11 +158,11 @@ export function DayModal({
       } else {
         const error = await response.json();
         console.error("Error creating trade:", error);
-        alert(error.error || tr("Error al crear trade", "Could not create the trade"));
+        alert(error.error || "Could not create the trade");
       }
     } catch (error) {
       console.error("Error creating trade:", error);
-      alert(tr("Error al crear trade", "Could not create the trade"));
+      alert("Could not create the trade");
     }
   };
 
@@ -185,11 +184,11 @@ export function DayModal({
       } else {
         const error = await response.json();
         console.error("Error updating trade:", error);
-        alert(error.error || tr("Error al actualizar trade", "Could not update the trade"));
+        alert(error.error || "Could not update the trade");
       }
     } catch (error) {
       console.error("Error updating trade:", error);
-      alert(tr("Error al actualizar trade", "Could not update the trade"));
+      alert("Could not update the trade");
     }
   };
 
@@ -217,11 +216,11 @@ export function DayModal({
       } else {
         const error = await response.json();
         console.error("Error deleting trade:", error);
-        alert(error.error || tr("Error al eliminar trade", "Could not delete the trade"));
+        alert(error.error || "Could not delete the trade");
       }
     } catch (error) {
       console.error("Error deleting trade:", error);
-      alert(tr("Error al eliminar trade", "Could not delete the trade"));
+      alert("Could not delete the trade");
     }
   };
 
@@ -240,7 +239,7 @@ export function DayModal({
             </h2>
             {isReadOnly && (
               <span className="inline-flex items-center gap-1 text-xs bg-red-500/20 border border-red-500/40 text-red-400 rounded-full px-2.5 py-0.5 font-medium">
-                <Lock className="h-3 w-3" /> {tr("Evaluación Fallida · Solo lectura", "Failed evaluation · Read only")}
+                <Lock className="h-3 w-3" /> {"Failed evaluation · Read only"}
               </span>
             )}
           </div>
@@ -280,21 +279,21 @@ export function DayModal({
                 <div className="p-2 bg-zen-caribbean-green/20 rounded-lg">
                   <BarChart3 className="h-4 w-4 text-zen-caribbean-green" />
                 </div>
-                <h3 className="font-bold text-zen-anti-flash">{tr("Resumen del Día", "Day Summary")}</h3>
+                <h3 className="font-bold text-zen-anti-flash">{"Day Summary"}</h3>
               </div>
 
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {/* Total Trades */}
                 <div className="bg-zen-surface/60 rounded-lg p-3 border border-zen-forest/30">
-                  <p className="text-xs text-zen-anti-flash/60 mb-1">{tr("Operaciones", "Trades")}</p>
+                  <p className="text-xs text-zen-anti-flash/60 mb-1">{"Trades"}</p>
                   <p className="text-xl font-bold text-zen-anti-flash">{summary.total_trades}</p>
                 </div>
 
                 {/* W/L */}
                 <div className="bg-zen-surface/60 rounded-lg p-3 border border-zen-forest/30">
                   <p className="text-xs text-zen-anti-flash/60 mb-1 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3 text-zen-caribbean-green" /> {tr("Ganadores/Perdedores", "Winners/Losers")}
+                    <TrendingUp className="h-3 w-3 text-zen-caribbean-green" /> {"Winners/Losers"}
                   </p>
                   <p className="text-xl font-bold">
                     <span className="text-zen-caribbean-green">{summary.winning_trades}</span>
@@ -316,7 +315,7 @@ export function DayModal({
                   "bg-zen-surface/60 rounded-lg p-3 border col-span-1 md:col-span-2",
                   summary.net_pnl >= 0 ? "border-zen-caribbean-green/40 bg-zen-caribbean-green/30" : "border-zen-danger/40 border-2 bg-zen-danger/20"
                 )}>
-                  <p className="text-xs text-zen-anti-flash/60 mb-1">{tr("PNL Neto", "Net P&L")}</p>
+                  <p className="text-xs text-zen-anti-flash/60 mb-1">{"Net P&L"}</p>
                   <p className={cn(
                     "text-2xl font-bold",
                     summary.net_pnl >= 0 ? "text-zen-caribbean-green" : "text-zen-danger"
@@ -333,7 +332,7 @@ export function DayModal({
                   "bg-zen-surface/60 rounded-lg p-3 border",
                   accountPercentage >= 0 ? "border-zen-caribbean-green/40 bg-zen-caribbean-green/30" : "border-zen-danger/40 border-2 bg-zen-danger/20"
                 )}>
-                  <p className="text-xs text-zen-anti-flash/60 mb-1">{tr("% Cuenta", "% of Account")}</p>
+                  <p className="text-xs text-zen-anti-flash/60 mb-1">{"% of Account"}</p>
                   <p className={cn(
                     "text-lg font-bold",
                     accountPercentage >= 0 ? "text-zen-caribbean-green" : "text-zen-danger"
@@ -349,7 +348,7 @@ export function DayModal({
               animate={{ opacity: 1 }}
               className="bg-zen-forest/10 border border-zen-forest/40 rounded-xl p-8 text-center"
             >
-              <p className="text-zen-anti-flash/60">{tr("No hay operaciones registradas para este día", "No trades logged for this day")}</p>
+              <p className="text-zen-anti-flash/60">{"No trades logged for this day"}</p>
             </motion.div>
           )}
 
@@ -362,13 +361,13 @@ export function DayModal({
           >
             <label className="text-sm font-bold bg text-zen-anti-flash flex items-center gap-2">
               <div className="w-1 h-1 rounded-full bg-zen-caribbean-green" />
-              {tr("Notas del Día", "Day Notes")}
+              {"Day Notes"}
             </label>
             <Textarea
-              placeholder={tr("Agrega notas sobre este día de trading...", "Add notes about this trading day...")}
+              placeholder={"Add notes about this trading day..."}
               rows={8}
               value={notes}
-              onChange={(e) => setNotes(e.target.value)}
+              onChange={e => setNotes(e.target.value)}
               disabled={saving || isReadOnly}
               readOnly={isReadOnly}
               className="bg-zen-caribbean-green/20 border-zen-forest/40 text-zen-anti-flash placeholder:text-zen-anti-flash/40 rounded-lg resize-none hover:border-zen-caribbean-green/60 focus:border-zen-caribbean-green/60 focus:ring-0 focus-visible:ring-0 transition-colors disabled:opacity-60 disabled:cursor-default"
@@ -377,7 +376,7 @@ export function DayModal({
               <div className="flex items-center justify-between text-xs text-zen-anti-flash/60">
                 <span>{notes.length} / 2000</span>
                 {notes !== (summary?.notes || "") && (
-                  <span className="text-zen-pistachio">✦ {tr("Sin guardar", "Unsaved")}</span>
+                  <span className="text-zen-pistachio">✦ {"Unsaved"}</span>
                 )}
               </div>
             )}
@@ -393,12 +392,12 @@ export function DayModal({
             >
               <p className="text-sm font-bold text-zen-anti-flash flex items-center gap-2">
                 <div className="w-1 h-1 rounded-full bg-zen-caribbean-green" />
-                {tr("Fotos del Día", "Day Photos")}
+                {"Day Photos"}
               </p>
               <div className="grid grid-cols-2 gap-3">
                 <DailyPhotoUpload
-                  label={tr("Foto Micro", "Micro Chart")}
-                  description={tr("Gráfico del trade / entrada", "Trade chart / entry")}
+                  label={"Micro Chart"}
+                  description={"Trade chart / entry"}
                   path={summary?.micro_photo_path ?? null}
                   userId={userId}
                   accountId={accountId}
@@ -407,8 +406,8 @@ export function DayModal({
                   readOnly={isReadOnly}
                 />
                 <DailyPhotoUpload
-                  label={tr("Foto Macro", "Macro Chart")}
-                  description={tr("Contexto de mercado / TF mayor", "Market context / higher timeframe")}
+                  label={"Macro Chart"}
+                  description={"Market context / higher timeframe"}
                   path={summary?.macro_photo_path ?? null}
                   userId={userId}
                   accountId={accountId}
@@ -433,7 +432,7 @@ export function DayModal({
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-zen-anti-flash flex items-center gap-2">
                 <div className="w-1 h-1 rounded-full bg-zen-caribbean-green" />
-                {tr("Trades del Día", "Day Trades")}
+                {"Day Trades"}
               </h3>
               {!showTradeForm && !isReadOnly && (
                 <Button
@@ -444,7 +443,7 @@ export function DayModal({
                   className="h-8 px-3 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black gap-2 text-xs font-semibold rounded-lg"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  {tr("Nuevo", "New")}
+                  {"New"}
                 </Button>
               )}
             </div>
@@ -463,7 +462,7 @@ export function DayModal({
               />
             ) : loadingTrades ? (
               <div className="text-center py-6 text-zen-anti-flash/60 text-sm">
-                {tr("Cargando trades...", "Loading trades...")}
+                {"Loading trades..."}
               </div>
             ) : (
               <TradesList
@@ -487,7 +486,7 @@ export function DayModal({
                 disabled={saving}
                 className="h-9 px-4 bg-zen-surface hover:bg-zen-forest/30 text-zen-anti-flash border border-zen-forest/40 rounded-lg font-semibold transition-colors"
               >
-                {tr("Cerrar", "Close")}
+                {"Close"}
               </Button>
               {!isReadOnly && (
                 <Button
@@ -495,7 +494,7 @@ export function DayModal({
                   disabled={saving || notes === (summary?.notes || "")}
                   className="h-9 px-4 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black rounded-lg font-semibold transition-colors"
                 >
-                  {saving ? tr("Guardando...", "Saving...") : tr("Guardar", "Save")}
+                  {saving ? "Saving..." : "Save"}
                 </Button>
               )}
             </motion.div>
@@ -508,23 +507,20 @@ export function DayModal({
       <AlertDialog open={!!tradeToDelete} onOpenChange={() => setTradeToDelete(null)}>
         <AlertDialogContent className="bg-zen-surface/80 backdrop-blur-sm border-zen-forest/40">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-zen-anti-flash">{tr("¿Eliminar esta operación?", "Delete this trade?")}</AlertDialogTitle>
+            <AlertDialogTitle className="text-zen-anti-flash">{"Delete this trade?"}</AlertDialogTitle>
             <AlertDialogDescription className="text-zen-anti-flash/70">
-              {tr(
-                "Esta acción no se puede deshacer. La operación será eliminada permanentemente y las métricas se actualizarán automáticamente.",
-                "This cannot be undone. The trade will be permanently deleted and your metrics will update automatically."
-              )}
+              {"This cannot be undone. The trade will be permanently deleted and your metrics will update automatically."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="bg-zen-surface hover:bg-zen-forest/30 text-zen-anti-flash border-zen-forest/40">
-              {tr("Cancelar", "Cancel")}
+              {"Cancel"}
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDeleteTrade}
               className="bg-zen-danger hover:bg-zen-danger/90 text-white"
             >
-              {tr("Eliminar", "Delete")}
+              {"Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

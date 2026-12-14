@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
  * GSC 2026-12-13: 66 URLs "descubiertas sin indexar"; la home no enlazaba a ningún post.
  * Si cambias un slug aquí, verifica que el post exista (data/blog/posts) y que no redirija.
  */
-type Locale = "en" | "es";
+type Locale = "en";
 
 interface Guide {
   href: string;
@@ -22,59 +22,53 @@ const COPY = {
     subtitle: "Plain-English breakdowns of the rules that end most evaluations.",
     all: "Browse all guides",
   },
-  es: {
-    eyebrow: "Guías de prop firms",
-    title: "Conoce las reglas antes de que te cuesten una cuenta",
-    subtitle: "Las reglas que terminan la mayoría de las evaluaciones, explicadas sin rodeos.",
-    all: "Ver todas las guías",
-  },
 } as const;
 
 const GUIDES: Guide[] = [
   {
     href: "/apex-trader-funding",
-    tag: { en: "Apex", es: "Apex" },
-    title: { en: "Apex Trader Funding rules: drawdown, consistency and payouts", es: "Reglas de Apex Trader Funding: drawdown, consistencia y payouts" },
+    tag: { en: "Apex", },
+    title: { en: "Apex Trader Funding rules: drawdown, consistency and payouts", },
   },
   {
     href: "/topstep",
-    tag: { en: "Topstep", es: "Topstep" },
-    title: { en: "Topstep Combine rules and how to track them", es: "Reglas del Combine de Topstep y cómo seguirlas" },
+    tag: { en: "Topstep", },
+    title: { en: "Topstep Combine rules and how to track them", },
   },
   {
     href: "/ftmo",
-    tag: { en: "FTMO", es: "FTMO" },
-    title: { en: "FTMO rules: max daily loss, max loss and profit target", es: "Reglas de FTMO: pérdida diaria, pérdida máxima y objetivo" },
+    tag: { en: "FTMO", },
+    title: { en: "FTMO rules: max daily loss, max loss and profit target", },
   },
   {
     href: "/blog/consistency-rule-prop-firm-explained",
-    tag: { en: "Consistency", es: "Consistencia" },
-    title: { en: "The consistency rule explained, with examples", es: "La regla de consistencia explicada con ejemplos" },
+    tag: { en: "Consistency", },
+    title: { en: "The consistency rule explained, with examples", },
   },
   {
     href: "/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep",
-    tag: { en: "Drawdown", es: "Drawdown" },
-    title: { en: "Trailing drawdown: FTMO vs Apex vs Topstep", es: "Drawdown trailing: FTMO vs Apex vs Topstep" },
+    tag: { en: "Drawdown", },
+    title: { en: "Trailing drawdown: FTMO vs Apex vs Topstep", },
   },
   {
     href: "/blog/max-daily-loss-prop-firms",
-    tag: { en: "Daily loss", es: "Pérdida diaria" },
-    title: { en: "Max daily loss: how to calculate it and never break it", es: "Pérdida diaria máxima: cómo calcularla y no romperla" },
+    tag: { en: "Daily loss", },
+    title: { en: "Max daily loss: how to calculate it and never break it", },
   },
   {
     href: "/blog/how-to-avoid-revenge-trading-prop-firms",
-    tag: { en: "Psychology", es: "Psicología" },
-    title: { en: "How to avoid revenge trading during an evaluation", es: "Cómo evitar el revenge trading en una evaluación" },
+    tag: { en: "Psychology", },
+    title: { en: "How to avoid revenge trading during an evaluation", },
   },
   {
     href: "/blog/best-prop-firms-futures-traders",
-    tag: { en: "Comparison", es: "Comparativa" },
-    title: { en: "Best prop firms for futures traders, compared", es: "Las mejores prop firms de futuros, comparadas" },
+    tag: { en: "Comparison", },
+    title: { en: "Best prop firms for futures traders, compared", },
   },
 ];
 
 export default function GuidesSection({ locale = "en" }: { locale?: Locale }) {
-  const l = COPY[locale];
+  const l = COPY.en;
 
   return (
     <section id="guides" className="relative py-24">
@@ -96,10 +90,10 @@ export default function GuidesSection({ locale = "en" }: { locale?: Locale }) {
             >
               <span>
                 <span className="block text-[11px] font-semibold uppercase tracking-wider text-zen-caribbean-green mb-2">
-                  {guide.tag[locale]}
+                  {guide.tag.en}
                 </span>
                 <span className="block text-sm font-semibold leading-snug text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors duration-200">
-                  {guide.title[locale]}
+                  {guide.title.en}
                 </span>
               </span>
               <ArrowRight className="w-4 h-4 text-zen-anti-flash/40 group-hover:text-zen-caribbean-green transition-colors duration-200" />

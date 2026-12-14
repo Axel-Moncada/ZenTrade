@@ -13,14 +13,6 @@ interface CopilotPanelProps {
 }
 
 const TEXT = {
-  es: {
-    status: { ok: "EN CONTROL", caution: "PRECAUCIÓN", stop: "PARA DE OPERAR" },
-    pnl: "P&L hoy",
-    trades: "Trades",
-    dd: "DD restante",
-    streak: "Racha −",
-    cooldown: "Cooldown",
-  },
   en: {
     status: { ok: "IN CONTROL", caution: "CAUTION", stop: "STOP TRADING" },
     pnl: "Today P&L",
@@ -46,7 +38,7 @@ const ALERT_STYLES: Record<AlertLevel, { box: string; icon: string; Icon: typeof
 
 function money(value: number, currency: string, locale: LiveLocale) {
   try {
-    return new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", {
+    return new Intl.NumberFormat(("en-US"), {
       style: "currency",
       currency,
       maximumFractionDigits: 0,
@@ -57,7 +49,7 @@ function money(value: number, currency: string, locale: LiveLocale) {
 }
 
 export function CopilotPanel({ summary, accountName, currency, locale, compact, children }: CopilotPanelProps) {
-  const t = TEXT[locale];
+  const t = TEXT.en;
   const pnlColor = summary.todayPnl > 0 ? "text-emerald-400" : summary.todayPnl < 0 ? "text-red-400" : "text-zen-anti-flash";
 
   return (

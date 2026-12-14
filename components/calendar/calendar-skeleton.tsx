@@ -1,12 +1,8 @@
 "use client";
 
-import { useTr } from "@/lib/i18n/use-tr";
 
 export function CalendarSkeleton() {
-  const { locale } = useTr();
-  const weekDays = locale === "es"
-    ? ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
-    : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const weekDays = (["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
   const skeletonDays = Array.from({ length: 35 }, (_, i) => i);
 
   return (

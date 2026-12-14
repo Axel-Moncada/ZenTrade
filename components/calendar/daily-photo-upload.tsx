@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Upload, X, Loader2, ImageIcon } from "lucide-react";
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface DailyPhotoUploadProps {
   label: string;
@@ -29,7 +28,6 @@ export function DailyPhotoUpload({
   photoType,
   readOnly = false,
 }: DailyPhotoUploadProps) {
-  const { tr } = useTr();
   const [signedUrl, setSignedUrl] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -72,7 +70,7 @@ export function DailyPhotoUpload({
       return;
     }
     if (file.size > MAX_SIZE) {
-      setError("Máximo 5MB");
+      setError("Max 5MB");
       return;
     }
 
@@ -100,7 +98,7 @@ export function DailyPhotoUpload({
       setSignedUrl(signedData?.signedUrl ?? null);
       await savePath(newPath);
     } catch (err) {
-      setError(tr("Error al subir. Intenta de nuevo.", "Upload failed. Please try again."));
+      setError("Upload failed. Please try again.");
       console.error(err);
     } finally {
       setUploading(false);
@@ -157,7 +155,7 @@ export function DailyPhotoUpload({
           />
           <div className="absolute inset-0 bg-zen-rich-black/0 group-hover:bg-zen-rich-black/20 transition-colors flex items-center justify-center">
             <span className="opacity-0 group-hover:opacity-100 text-xs text-white font-medium bg-zen-rich-black/60 px-2 py-1 rounded transition-opacity">
-              {tr("Ver completo", "View full size")}
+              {"View full size"}
             </span>
           </div>
         </button>
@@ -169,7 +167,7 @@ export function DailyPhotoUpload({
       ) : readOnly ? (
         <div className="w-full h-40 rounded-lg border border-dashed border-zen-forest/30 flex flex-col items-center justify-center gap-2 bg-zen-surface/20">
           <ImageIcon className="h-6 w-6 text-zen-anti-flash/20" />
-          <p className="text-xs text-zen-anti-flash/30">Sin foto</p>
+          <p className="text-xs text-zen-anti-flash/30">No photo</p>
         </div>
       ) : (
         <button
@@ -184,7 +182,7 @@ export function DailyPhotoUpload({
             <>
               <Upload className="h-6 w-6 text-zen-anti-flash/30 group-hover:text-zen-caribbean-green transition-colors" />
               <span className="text-xs text-zen-anti-flash/40 group-hover:text-zen-caribbean-green/70 transition-colors">
-                {tr("Click o arrastra imagen", "Click or drag an image")}
+                {"Click or drag an image"}
               </span>
             </>
           )}
@@ -198,7 +196,7 @@ export function DailyPhotoUpload({
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif"
         className="hidden"
-        onChange={(e) => {
+        onChange={e => {
           const file = e.target.files?.[0];
           if (file) handleFileSelect(file);
           e.target.value = "";
@@ -223,7 +221,7 @@ export function DailyPhotoUpload({
             src={signedUrl}
             alt={label}
             className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
-            onClick={(e) => e.stopPropagation()}
+            onClick={e => e.stopPropagation()}
           />
           <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-zen-anti-flash/60">
             {label}

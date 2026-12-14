@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (trades.length === 0) {
-      return NextResponse.json({ error: 'No hay trades para importar' }, { status: 400 })
+      return NextResponse.json({ error: 'No trades to import' }, { status: 400 })
     }
 
     if (trades.length > MAX_TRADES_PER_IMPORT) {
@@ -200,6 +200,6 @@ export async function POST(request: NextRequest) {
     })
   } catch (error) {
     console.error('Error importing trades:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

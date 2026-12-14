@@ -33,7 +33,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(plans || [])
   } catch (error) {
     console.error('Error fetching trading plans:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
 
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(newPlan)
   } catch (error) {
     console.error('Error creating trading plan:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
 
@@ -103,7 +103,7 @@ export async function PATCH(request: NextRequest) {
     const { id, ...planData } = await request.json()
 
     if (!id) {
-      return NextResponse.json({ error: 'ID del plan requerido' }, { status: 400 })
+      return NextResponse.json({ error: 'Plan ID is required' }, { status: 400 })
     }
 
     // Actualizar plan
@@ -122,6 +122,6 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json(updatedPlan)
   } catch (error) {
     console.error('Error updating trading plan:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useTr } from "@/lib/i18n/use-tr";
 import { computeDrawdownStatus, type DrawdownType } from "@/lib/utils/drawdown";
 
 function money(v: number): string {
@@ -27,7 +26,7 @@ function Field({ id, label, value, onChange }: FieldProps) {
           id={id}
           type="number"
           value={Number.isFinite(value) ? value : 0}
-          onChange={(e) => onChange(Number(e.target.value))}
+          onChange={e => onChange(Number(e.target.value))}
           className="w-full rounded-lg border border-zen-border-soft bg-zen-rich-black py-2 pl-7 pr-3 text-sm text-zen-anti-flash focus:border-zen-caribbean-green focus:outline-none"
         />
       </div>
@@ -36,7 +35,6 @@ function Field({ id, label, value, onChange }: FieldProps) {
 }
 
 export function DrawdownCalculator() {
-  const { tr } = useTr();
   const [starting, setStarting] = useState(50000);
   const [maxDd, setMaxDd] = useState(2500);
   const [peak, setPeak] = useState(51200);
@@ -73,32 +71,29 @@ export function DrawdownCalculator() {
                   : "border-zen-border-soft text-zen-anti-flash/70"
               }`}
             >
-              {t === "trailing" ? tr("Trailing", "Trailing") : tr("Estático", "Static")}
+              {t === "trailing" ? "Trailing" : "Static"}
             </button>
           ))}
         </div>
-        <Field id="starting" label={tr("Balance inicial de la cuenta", "Account starting balance")} value={starting} onChange={setStarting} />
-        <Field id="maxdd" label={tr("Drawdown máximo", "Max drawdown")} value={maxDd} onChange={setMaxDd} />
+        <Field id="starting" label={"Account starting balance"} value={starting} onChange={setStarting} />
+        <Field id="maxdd" label={"Max drawdown"} value={maxDd} onChange={setMaxDd} />
         {type === "trailing" && (
-          <Field id="peak" label={tr("Balance más alto alcanzado (cierre de trades)", "Highest balance reached (closed trades)")} value={peak} onChange={setPeak} />
+          <Field id="peak" label={"Highest balance reached (closed trades)"} value={peak} onChange={setPeak} />
         )}
-        <Field id="current" label={tr("Balance actual", "Current balance")} value={current} onChange={setCurrent} />
+        <Field id="current" label={"Current balance"} value={current} onChange={setCurrent} />
         <p className="text-xs text-zen-anti-flash/50">
-          {tr(
-            "Modelo: el piso sube con tu balance más alto y deja de subir al llegar al balance inicial. Algunas firmas lo congelan un poco arriba (por ejemplo +$100) o miden el pico intradía con P&L flotante. Verifica los términos de tu cuenta.",
-            "Model: the floor rises with your highest balance and stops rising once it reaches your starting balance. Some firms lock it slightly higher (for example +$100) or track the intraday peak including open P&L. Always confirm your account's terms."
-          )}
+          {"Model: the floor rises with your highest balance and stops rising once it reaches your starting balance. Some firms lock it slightly higher (for example +$100) or track the intraday peak including open P&L. Always confirm your account's terms."}
         </p>
       </div>
 
       <div className="space-y-4 rounded-2xl border border-zen-border-soft bg-zen-surface p-6" aria-live="polite">
         <div className="rounded-xl bg-zen-rich-black/60 p-5">
-          <p className="text-xs text-zen-anti-flash/50">{tr("Te quedan", "You have left")}</p>
+          <p className="text-xs text-zen-anti-flash/50">{"You have left"}</p>
           <p className={`text-4xl font-bold ${danger ? "text-red-400" : warn ? "text-amber-400" : "text-zen-caribbean-green"}`}>
             {money(r.remaining)}
           </p>
           <p className="mt-1 text-sm text-zen-anti-flash/60">
-            {tr("antes de perder la cuenta", "before you lose the account")}
+            {"before you lose the account"}
           </p>
           <div className="mt-4 h-3 w-full rounded-full bg-zen-surface">
             <div
@@ -107,26 +102,23 @@ export function DrawdownCalculator() {
             />
           </div>
           <p className="mt-2 text-xs text-zen-anti-flash/50">
-            {r.usedPercent.toFixed(1)}% {tr("del drawdown usado", "of your drawdown used")}
+            {r.usedPercent.toFixed(1)}% {"of your drawdown used"}
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-3 text-sm">
           <div className="rounded-lg bg-zen-rich-black/60 p-3">
-            <dt className="text-xs text-zen-anti-flash/50">{tr("Piso (liquidación)", "Floor (liquidation level)")}</dt>
+            <dt className="text-xs text-zen-anti-flash/50">{"Floor (liquidation level)"}</dt>
             <dd className="mt-1 font-semibold text-zen-anti-flash">{money(r.floor)}</dd>
           </div>
           <div className="rounded-lg bg-zen-rich-black/60 p-3">
-            <dt className="text-xs text-zen-anti-flash/50">{tr("Tipo", "Type")}</dt>
-            <dd className="mt-1 font-semibold text-zen-anti-flash">{type === "trailing" ? "Trailing" : tr("Estático", "Static")}</dd>
+            <dt className="text-xs text-zen-anti-flash/50">{"Type"}</dt>
+            <dd className="mt-1 font-semibold text-zen-anti-flash">{type === "trailing" ? "Trailing" : "Static"}</dd>
           </div>
         </dl>
         <div className="rounded-xl border border-zen-caribbean-green/20 bg-zen-rich-black/60 p-4 text-sm text-zen-anti-flash/80">
-          {tr(
-            "ZenTrade sigue tu piso en cada cuenta con cada trade y, en ZenMode, te avisa en vivo antes de llegar a él.",
-            "ZenTrade tracks your floor on every account with every trade and, on ZenMode, warns you live before you get close."
-          )}{" "}
+          {"ZenTrade tracks your floor on every account with every trade and, on ZenMode, warns you live before you get close."}{" "}
           <Link href="/register" className="font-semibold text-zen-caribbean-green hover:underline">
-            {tr("Crea tu cuenta gratis →", "Create your free account →")}
+            {"Create your free account →"}
           </Link>
         </div>
       </div>

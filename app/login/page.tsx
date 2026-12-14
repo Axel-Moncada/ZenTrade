@@ -40,32 +40,6 @@ const COPY = {
     authFailed: "We couldn't confirm your sign-in. If you just confirmed your email, log in with your password.",
     passwordUpdated: "Password updated. Log in with your new password.",
   },
-  es: {
-    loginError: "Error al iniciar sesión",
-    registerError: "Error al registrarse",
-    connectionError: "Error de conexión",
-    passwordMismatch: "Las contraseñas no coinciden",
-    registerSuccess: "Cuenta creada exitosamente. Revisa tu email.",
-    back: "Volver al inicio",
-    login: "Iniciar Sesión",
-    register: "Registrarse",
-    orLogin: "O continúa con email",
-    orRegister: "O regístrate con email",
-    password: "Contraseña",
-    confirmPassword: "Confirmar Contraseña",
-    minChars: "Mínimo 6 caracteres",
-    signingIn: "Iniciando sesión...",
-    creating: "Creando cuenta...",
-    createFree: "Crear Cuenta Gratis",
-    footerLogin: "Tu trading journal profesional",
-    footerRegister: "Sin tarjeta de crédito · Setup en 2 minutos",
-    emailPlaceholder: "tu@email.com",
-    forgot: "¿Olvidaste tu contraseña?",
-    linkExpired: "Ese enlace expiró o ya se usó. Inicia sesión o pide uno nuevo.",
-    invalidLink: "Ese enlace no es válido. Inicia sesión o pide uno nuevo.",
-    authFailed: "No pudimos confirmar tu acceso. Si acabas de confirmar tu email, inicia sesión con tu contraseña.",
-    passwordUpdated: "Contraseña actualizada. Inicia sesión con la nueva.",
-  },
 } as const;
 
 export default function LoginPage() {
@@ -78,7 +52,7 @@ export default function LoginPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
 
   // /register y los CTAs de "Sign up" llegan con ?mode=register
   useEffect(() => {
@@ -271,7 +245,7 @@ export default function LoginPage() {
                   type="email"
                   placeholder={c.emailPlaceholder}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value)}
                   required
                   disabled={loading}
                   className="bg-zen-surface border-zen-border-soft text-zen-anti-flash placeholder:text-zen-text-muted focus:border-zen-caribbean-green"
@@ -295,7 +269,7 @@ export default function LoginPage() {
                   type="password"
                   placeholder="••••••••"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={e => setPassword(e.target.value)}
                   required
                   disabled={loading}
                   className="bg-zen-surface border-zen-border-soft text-zen-anti-flash placeholder:text-zen-text-muted focus:border-zen-caribbean-green"
@@ -332,7 +306,7 @@ export default function LoginPage() {
                   type="email"
                   placeholder={c.emailPlaceholder}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value)}
                   required
                   disabled={loading}
                   className="bg-zen-surface border-zen-border-soft text-zen-anti-flash placeholder:text-zen-text-muted focus:border-zen-caribbean-green"
@@ -348,7 +322,7 @@ export default function LoginPage() {
                   type="password"
                   placeholder="••••••••"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={e => setPassword(e.target.value)}
                   required
                   disabled={loading}
                   minLength={6}
@@ -368,7 +342,7 @@ export default function LoginPage() {
                   type="password"
                   placeholder="••••••••"
                   value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  onChange={e => setConfirmPassword(e.target.value)}
                   required
                   disabled={loading}
                   minLength={6}

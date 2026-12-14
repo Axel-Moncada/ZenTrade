@@ -20,10 +20,9 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { X, CalendarIcon, Filter } from 'lucide-react'
 import { format } from 'date-fns'
-import { enUS, es } from 'date-fns/locale'
+import { enUS } from 'date-fns/locale'
 import { EMOTION_VALUES, emotionLabel } from '@/lib/constants/trade-labels'
 import { cn } from '@/lib/utils'
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface TradesFiltersProps {
   instruments: Array<{ id: string; symbol: string; name: string }>
@@ -54,7 +53,7 @@ const EXIT_REASONS = [
 export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount }: TradesFiltersProps) {
   const [filters, setFilters] = useState<TradeFilters>({})
   const [showFilters, setShowFilters] = useState(false)
-  const { tr, locale } = useTr()
+  const locale = "en" as const
 
   const updateFilter = <K extends keyof TradeFilters>(key: K, value: TradeFilters[K]) => {
     const newFilters = { ...filters, [key]: value }
@@ -85,7 +84,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           className="gap-2 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black"
         >
           <Filter className="h-4 w-4 " />
-          {tr("Filtros", "Filters")}
+          {"Filters"}
           {activeFiltersCount > 0 && (
             <Badge variant="secondary" className="ml-1 text-zen-anti-flash">
               {activeFiltersCount}
@@ -95,7 +94,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
         {activeFiltersCount > 0 && (
           <Button className='bg-zen-caribbean-green text-zen-rich-black' variant="ghost" size="sm" onClick={clearFilters}>
-            {tr("Limpiar filtros", "Clear filters")}
+            {"Clear filters"}
           </Button>
         )}
       </div>
@@ -105,7 +104,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
         <div className="flex flex-wrap gap-2 text-zen-anti-flash">
           {filters.instrument && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Instrumento", "Instrument")}: {instruments.find(i => i.id === filters.instrument)?.symbol}
+              {"Instrument"}: {instruments.find(i => i.id === filters.instrument)?.symbol}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('instrument')}
@@ -114,7 +113,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.side && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Lado", "Side")}: {filters.side === 'long' ? 'Long' : 'Short'}
+              {"Side"}: {filters.side === 'long' ? 'Long' : 'Short'}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('side')}
@@ -123,7 +122,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.exitReason && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Salida", "Exit")}: {EXIT_REASONS.find(e => e.value === filters.exitReason)?.label}
+              {"Exit"}: {EXIT_REASONS.find(e => e.value === filters.exitReason)?.label}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('exitReason')}
@@ -132,7 +131,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.followedPlan !== undefined && (
             <Badge variant="secondary" className="gap-1">
-              Plan: {filters.followedPlan ? tr("Seguido", "Followed") : tr("No seguido", "Not followed")}
+              Plan: {filters.followedPlan ? "Followed" : "Not followed"}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('followedPlan')}
@@ -141,7 +140,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.emotion && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Emoción", "Emotion")}: {emotionLabel(filters.emotion, locale)}
+              {"Emotion"}: {emotionLabel(filters.emotion, locale)}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('emotion')}
@@ -150,7 +149,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.winnersOnly && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Solo ganadores", "Winners only")}
+              {"Winners only"}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('winnersOnly')}
@@ -159,7 +158,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.losersOnly && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Solo perdedores", "Losers only")}
+              {"Losers only"}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('losersOnly')}
@@ -168,7 +167,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.startDate && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Desde", "From")}: {format(filters.startDate, locale === 'es' ? 'dd/MM/yyyy' : 'MM/dd/yyyy')}
+              {"From"}: {format(filters.startDate, ('MM/dd/yyyy'))}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('startDate')}
@@ -177,7 +176,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           )}
           {filters.endDate && (
             <Badge variant="secondary" className="gap-1">
-              {tr("Hasta", "To")}: {format(filters.endDate, locale === 'es' ? 'dd/MM/yyyy' : 'MM/dd/yyyy')}
+              {"To"}: {format(filters.endDate, ('MM/dd/yyyy'))}
               <X
                 className="h-3 w-3 cursor-pointer"
                 onClick={() => removeFilter('endDate')}
@@ -192,7 +191,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4 border border-zen-caribbean-green rounded-lg bg-zen-dark-green text-zen-anti-flash">
           {/* Dates */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Fecha inicio", "Start date")}</Label>
+            <Label className="text-zen-anti-flash">{"Start date"}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -203,14 +202,14 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {filters.startDate ? format(filters.startDate, 'PPP', { locale: locale === 'es' ? es : enUS }) : tr('Seleccionar', 'Select')}
+                  {filters.startDate ? format(filters.startDate, 'PPP', { locale: enUS }) : 'Select'}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0 shadow-lg bg-zen-dark-green border border-zen-caribbean-green">
                 <Calendar
                   mode="single"
                   selected={filters.startDate}
-                  onSelect={(date) => updateFilter('startDate', date)}
+                  onSelect={date => updateFilter('startDate', date)}
                   initialFocus
                 />
               </PopoverContent>
@@ -218,7 +217,7 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
           </div>
 
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Fecha fin", "End date")}</Label>
+            <Label className="text-zen-anti-flash">{"End date"}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -229,14 +228,14 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {filters.endDate ? format(filters.endDate, 'PPP', { locale: locale === 'es' ? es : enUS }) : tr('Seleccionar', 'Select')}
+                  {filters.endDate ? format(filters.endDate, 'PPP', { locale: enUS }) : 'Select'}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0 shadow-lg bg-zen-dark-green border border-zen-caribbean-green">
                 <Calendar
                   mode="single"
                   selected={filters.endDate}
-                  onSelect={(date) => updateFilter('endDate', date)}
+                  onSelect={date => updateFilter('endDate', date)}
                   initialFocus
                 />
               </PopoverContent>
@@ -245,16 +244,16 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Instrument */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Instrumento", "Instrument")}</Label>
+            <Label className="text-zen-anti-flash">{"Instrument"}</Label>
             <Select
               value={filters.instrument || 'all'}
-              onValueChange={(value) => updateFilter('instrument', value === 'all' ? undefined : value)}
+              onValueChange={value => updateFilter('instrument', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todos", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todos", "All")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
                 {instruments.map((inst) => (
                   <SelectItem key={inst.id} value={inst.id} className="hover:bg-zen-rich-black">
                     {inst.symbol} - {inst.name}
@@ -266,16 +265,16 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Side */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Lado", "Side")}</Label>
+            <Label className="text-zen-anti-flash">{"Side"}</Label>
             <Select
               value={filters.side || 'all'}
-              onValueChange={(value) => updateFilter('side', value === 'all' ? undefined : (value as 'long' | 'short'))}
+              onValueChange={value => updateFilter('side', value === 'all' ? undefined : (value as 'long' | 'short'))}
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todos", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todos", "All")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
                 <SelectItem value="long" className="hover:bg-zen-rich-black">Long</SelectItem>
                 <SelectItem value="short" className="hover:bg-zen-rich-black">Short</SelectItem>
               </SelectContent>
@@ -284,16 +283,16 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Exit Reason */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Razón de salida", "Exit reason")}</Label>
+            <Label className="text-zen-anti-flash">{"Exit reason"}</Label>
             <Select
               value={filters.exitReason || 'all'}
-              onValueChange={(value) => updateFilter('exitReason', value === 'all' ? undefined : value)}
+              onValueChange={value => updateFilter('exitReason', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todas", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todas", "All")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
                 {EXIT_REASONS.map((reason) => (
                   <SelectItem key={reason.value} value={reason.value} className="hover:bg-zen-rich-black">
                     {reason.label}
@@ -305,19 +304,19 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Followed Plan */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Siguió el plan", "Followed plan")}</Label>
+            <Label className="text-zen-anti-flash">{"Followed plan"}</Label>
             <Select
               value={filters.followedPlan === undefined ? 'all' : filters.followedPlan.toString()}
-              onValueChange={(value) =>
+              onValueChange={value =>
                 updateFilter('followedPlan', value === 'all' ? undefined : value === 'true')
               }
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todos", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todos", "All")}</SelectItem>
-                <SelectItem value="true" className="hover:bg-zen-rich-black">{tr("Sí", "Yes")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
+                <SelectItem value="true" className="hover:bg-zen-rich-black">{"Yes"}</SelectItem>
                 <SelectItem value="false" className="hover:bg-zen-rich-black">No</SelectItem>
               </SelectContent>
             </Select>
@@ -325,16 +324,16 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Emotion */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Emoción", "Emotion")}</Label>
+            <Label className="text-zen-anti-flash">{"Emotion"}</Label>
             <Select
               value={filters.emotion || 'all'}
-              onValueChange={(value) => updateFilter('emotion', value === 'all' ? undefined : value)}
+              onValueChange={value => updateFilter('emotion', value === 'all' ? undefined : value)}
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todas", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todas", "All")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
                 {EMOTION_VALUES.map((value) => (
                   <SelectItem key={value} value={value} className="hover:bg-zen-rich-black">
                     {emotionLabel(value, locale)}
@@ -346,14 +345,14 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
 
           {/* Winners/Losers */}
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Resultado", "Result")}</Label>
+            <Label className="text-zen-anti-flash">{"Result"}</Label>
             <Select
               value={
                 filters.winnersOnly ? 'winners' :
                 filters.losersOnly ? 'losers' :
                 'all'
               }
-              onValueChange={(value) => {
+              onValueChange={value => {
                 if (value === 'winners') {
                   updateFilter('winnersOnly', true)
                   updateFilter('losersOnly', false)
@@ -367,12 +366,12 @@ export function TradesFilters({ instruments, onFiltersChange, activeFiltersCount
               }}
             >
               <SelectTrigger>
-                <SelectValue placeholder={tr("Todos", "All")} />
+                <SelectValue placeholder={"All"} />
               </SelectTrigger>
               <SelectContent className="text-zen-caribbean-green bg-zen-dark-green">
-                <SelectItem value="all" className="hover:bg-zen-rich-black">{tr("Todos", "All")}</SelectItem>
-                <SelectItem value="winners" className="hover:bg-zen-rich-black">{tr("Solo ganadores", "Winners only")}</SelectItem>
-                <SelectItem value="losers" className="hover:bg-zen-rich-black">{tr("Solo perdedores", "Losers only")}</SelectItem>
+                <SelectItem value="all" className="hover:bg-zen-rich-black">{"All"}</SelectItem>
+                <SelectItem value="winners" className="hover:bg-zen-rich-black">{"Winners only"}</SelectItem>
+                <SelectItem value="losers" className="hover:bg-zen-rich-black">{"Losers only"}</SelectItem>
               </SelectContent>
             </Select>
           </div>

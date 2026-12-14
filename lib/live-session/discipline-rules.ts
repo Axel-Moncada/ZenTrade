@@ -20,7 +20,7 @@ const LEVEL_ORDER: Record<AlertLevel, number> = {
 
 function formatMoney(value: number, currency: string, locale: LiveLocale): string {
   try {
-    return new Intl.NumberFormat(locale === "es" ? "es-CO" : "en-US", {
+    return new Intl.NumberFormat(("en-US"), {
       style: "currency",
       currency,
       maximumFractionDigits: 0,
@@ -86,26 +86,6 @@ function countTrailingLosses(sorted: LiveTrade[]): number {
 }
 
 const TEXT = {
-  es: {
-    ddBlown: ["Drawdown alcanzado", "El balance registrado llegó al límite de drawdown. No operes más esta cuenta hoy."],
-    ddCritical: (left: string) => ["Drawdown crítico", `Te quedan ${left} antes del límite de la cuenta. Un trade malo y la pierdes.`],
-    ddWarn: (left: string) => ["Cuidado con el drawdown", `Te quedan ${left} de drawdown. Reduce tamaño o para.`],
-    dailyHit: (limit: string) => ["Límite diario alcanzado — PARA", `Llegaste a tu pérdida máxima diaria de ${limit}. Cierra la plataforma. Mañana es otro día.`],
-    dailyNear: (left: string) => ["Cerca del límite diario", `Solo te quedan ${left} antes de tu pérdida máxima del día.`],
-    targetHit: (target: string) => ["Objetivo diario cumplido", `Ya hiciste ${target}. Lo profesional es cerrar y proteger el día.`],
-    consistency: (share: number, rule: number) => ["Regla de consistencia en riesgo", `Hoy representa el ${share}% de tu ganancia neta. Tu regla es ${rule}%. Ganar más hoy puede retrasar tu payout.`],
-    maxTradesHit: (max: number) => ["Máximo de trades superado", `Tu plan permite ${max} trades por día. Esto ya es sobreoperar.`],
-    maxTradesReached: (max: number) => ["Último trade del día", `Llegaste a ${max} trades, el máximo de tu plan. No abras más.`],
-    lossStreakStop: (n: number) => [`${n} pérdidas seguidas`, "Tu ejecución no está bien hoy. Para, revisa tus trades y vuelve mañana."],
-    lossStreakWarn: ["2 pérdidas seguidas", "El siguiente trade es el más peligroso. ¿Cumple 100% tu plan?"],
-    cooldown: (min: number) => ["Pausa obligatoria", `Acabas de perder. Espera ${min} min antes de volver a entrar — así se evita el revenge trading.`],
-    outsideHours: (range: string) => ["Fuera de tu horario", `Tu plan dice operar de ${range}. Fuera de ese horario tus estadísticas empeoran.`],
-    offDay: ["Hoy no es día de trading", "Tu plan no incluye este día. ¿Seguro que quieres operar?"],
-    instrument: (sym: string) => ["Instrumento fuera del plan", `${sym} no está en tus instrumentos permitidos.`],
-    notFollowed: ["Último trade fuera del plan", "Marcaste que no seguiste el plan. Anota qué pasó antes del siguiente trade."],
-    noPlan: ["Sin trading plan", "Configura tu límite diario y máximo de trades para que el copiloto pueda protegerte."],
-    allGood: ["Todo en orden", "Estás dentro de tu plan. Opera solo tus setups."],
-  },
   en: {
     ddBlown: ["Drawdown reached", "Your recorded balance hit the drawdown limit. Stop trading this account today."],
     ddCritical: (left: string) => ["Critical drawdown", `Only ${left} left before your account limit. One bad trade and it's gone.`],
@@ -137,7 +117,7 @@ export function evaluateDiscipline(
   now: Date,
   locale: LiveLocale
 ): DisciplineSummary {
-  const t = TEXT[locale];
+  const t = TEXT.en;
   const money = (v: number) => formatMoney(v, data.currency, locale);
   const alerts: DisciplineAlert[] = [];
   const push = (id: string, level: AlertLevel, [title, message]: readonly [string, string] | readonly string[]) => {

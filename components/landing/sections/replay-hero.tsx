@@ -58,45 +58,6 @@ const COPY = {
     disclaimer:
       "Illustrative replay with demo data (50K account, $2,000 trailing drawdown). The Copilot reacts to the trades you log in ZenTrade. Futures trading involves substantial risk.",
   },
-  es: {
-    pill: "Hecho para evaluaciones de Apex, Topstep y FTMO",
-    h1a: "Tu estrategia no quemó tu evaluación.",
-    h1b: "Tu siguiente trade sí.",
-    sub: "Una pérdida. Luego el trade de venganza. Luego otro reset. ZenTrade sigue las reglas de tu prop firm en cada trade y, apenas registras una pérdida, el Copiloto en vivo te dice que pares.",
-    cta: "Empieza gratis",
-    ctaNote: "Sin tarjeta",
-    planNote: "Copiloto en vivo incluido en ZenMode",
-    chips: ["Trailing drawdown", "Regla de consistencia", "Alertas de revenge"],
-    modeFail: "Sin ZenTrade · Evaluación 50K · MNQ",
-    modeSave: "Con ZenTrade · Evaluación 50K · MNQ",
-    time: "Hora",
-    dayPnl: "P&L del día",
-    toFloor: "Al piso",
-    floorLabel: "Piso del trailing drawdown",
-    sOpen: "Sesión abierta. Siguiendo el plan.",
-    sUp: "En verde. El plan funciona.",
-    sStopped: "10:22 · Stop. Pérdida normal.",
-    sRevenge: "Entradas de venganza. Más tamaño.",
-    sPaused: "El Copiloto pidió 15 min de pausa.",
-    sNoRevenge: "Sin trade de venganza.",
-    sBreached: "Trailing drawdown roto.",
-    cReplay: "Replay: un mal día muy conocido.",
-    cAfterLoss: "Una pérdida. Y luego el trade después de la pérdida.",
-    cFailed: "+$1,240 a las 10:15. Todo perdido a las 10:38.",
-    cSave: "Mismo día. Mismo trader. Ahora con ZenTrade.",
-    cSaved: "Mismo trader. Misma estrategia. Una alerta.",
-    alertTag: "Copiloto de Disciplina · 10:24",
-    alertTitle: "Pausa.",
-    alertBody: (left: string) => `Acabas de perder. Espera 15 min antes de volver a entrar. Estás a ${left} de tu piso.`,
-    failed: "EVALUACIÓN PERDIDA",
-    failedSub: "Piso roto a las 10:38 · Toca pagar el reset",
-    alive: "Cuenta viva · Día cerrado en +$1,060",
-    replayBtn: "Repetir este día con ZenTrade",
-    againBtn: "Ver otra vez el mal día",
-    chartLabel: "Replay de un día de trading: la ganancia sube y los trades de venganza rompen el trailing drawdown",
-    disclaimer:
-      "Replay ilustrativo con datos demo (cuenta 50K, trailing drawdown de $2,000). El Copiloto reacciona a los trades que registras en ZenTrade. Operar futuros implica un riesgo considerable.",
-  },
 } as const;
 
 interface Sim {
@@ -144,7 +105,7 @@ function stepSim(s: Sim): Sim {
 
 export default function ReplayHero() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const [sim, setSim] = useState<Sim>(START);
   const [reduced, setReduced] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);

@@ -35,7 +35,7 @@ export async function POST(
 
   let summary = '';
   if (transcript.length > 50) {
-    const prompt = `Resume esta sesión de coaching de trading en 3-5 frases, en el mismo idioma en que se habló la conversación (inglés si no es claro). Incluye: temas tratados, insights clave del trader, trades registrados, y una recomendación concreta para la próxima sesión. Sé directo y específico, sin saludos ni despedidas.\n\nTRANSCRIPCIÓN:\n${transcript.slice(0, 6000)}`;
+    const prompt = `Summarize this trading coaching session in 3-5 sentences, in English. Include: topics covered, key insights about the trader, trades logged, and one concrete recommendation for the next session. Be direct and specific, no greetings or sign-offs.\n\nTRANSCRIPT:\n${transcript.slice(0, 6000)}`;
     try {
       const result = await geminiFlash.generateContent(prompt);
       summary = result.response.text().trim();

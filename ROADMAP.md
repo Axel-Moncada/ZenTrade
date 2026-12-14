@@ -11,7 +11,7 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - **En producción** en https://www.zen-trader.com (Vercel + Supabase).
 - **Cobro**: PayPal Subscriptions (`lib/paypal/`, modo según `PAYPAL_MODE`). Hay clientes de pago reales: uno lleva ~4 meses pagando y subió a Pro el 2026-11-18.
 - **Mercado objetivo**: traders de futuros en **EE.UU.** que buscan pasar evaluaciones de prop firms (Apex, Topstep, FTMO, Lucid, Tradeify).
-- **Idioma**: **solo inglés** desde 2026-12-14 (decisión del fundador). Sitio público, blog y emails ya están 100 % en inglés; falta quitar el español del dashboard (PR aparte).
+- **Idioma**: **solo inglés** desde 2026-12-14 (decisión del fundador). Sitio público, blog, emails y dashboard 100 % en inglés; ya no hay selector de idioma (rama `chore/english-only-dashboard`).
 - **Planes**: Free · Starter $9 · Professional $29 · ZenMode $59 (anual: $84 / $249 / $499).
 - **Competidor de referencia**: TradeZella ($35/$59/$99 desde julio 2026). Sus quejas más comunes: sincronización con el broker rota, IA de auto-tagging poco fiable, no se puede probar gratis y renovaciones inesperadas.
 - **Posicionamiento**: *"The trading journal built to help you pass your prop firm evaluation"*. Especialista en prop firms y a 1/3 del precio de TradeZella.
@@ -21,7 +21,9 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 ## Plan SEO/GEO 2026-12-14 (`PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md`)
 
 - [x] **Bloque 1** — higiene técnica: 301 sin cadenas, sitio solo en inglés (`lang="en"`), `llms*.txt` dinámicos, revalidación cada hora, IndexNow con una clave, marca "ZenTrade" (PR `seo/bloque-1`, pendiente de merge y deploy)
-- [ ] Quitar el español del dashboard: selector de idioma del sidebar, `lib/i18n`, diccionarios `{ es, en }` (PR aparte, siguiente)
+- [x] Quitar el español del dashboard: selector de idioma, bloque `es` de `lib/i18n`, `tr()`/`<T>`, diccionarios `{ es, en }`, prompts de ZenCoach y validaciones (2026-12-14, rama `chore/english-only-dashboard`)
+- [x] H1: ocultar el campo "Have a discount code?" de billing (2026-12-14, mismo PR)
+- [ ] Pasar a inglés las herramientas internas que solo ve el fundador (admin, agentes de marketing, n8n, emails internos de aviso)
 - [ ] Fundador: aprobar el merge y desplegar el Bloque 1; verificar el sitio en Bing Webmaster Tools y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo `supabase/templates/*` en Supabase
 - [ ] Bloque 2 — registro limpio y medición (Turnstile, Web Analytics, UTM, eventos de embudo)
 - [ ] Bloque 3 — activación (dashboard vacío en inglés, presets de firma); T3.3 espera decisión del fundador
@@ -69,7 +71,7 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] Meta Pixel si se pauta en Meta
 - [ ] Capturas reales en inglés para la sección de reglas (opcional) y revisar el copy "The AI That Trades Alongside You"
 - [ ] Revisar afirmaciones sobre la competencia en `/es/vs/*`
-- [ ] Borrar código muerto `components/dashboard/zencoach/zen-coach-widget.tsx`
+- [x] Borrar código muerto `components/dashboard/zencoach/zen-coach-widget.tsx`, `lib/utils/benchmark-calculations.ts` y `lib/config/prop-firms.ts` (2026-12-14)
 
 ## GEO — que Zentrade aparezca cuando alguien busca un journal (desde 2026-11-22)
 
@@ -81,10 +83,10 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [x] Reglas 2026 verificadas en los hubs de Apex, TopStep y FTMO (PR #9)
 - [x] Guías "how to pass" en inglés (Apex, TopStep, FTMO) con las reglas 2026 verificadas y fecha real
 - [x] `pasos-evaluacion-ftmo`, `regla-consistencia-ftmo-explicada`, `reglas-riesgo-ftmo-futuros-*` y `reglas-riesgo-diario-fondeo` consolidados con 301 (2026-12-13)
-- [ ] Guías en español `como-pasar-*` con reglas viejas: corregir
+- [x] ~~Guías en español `como-pasar-*`~~: borradas con 301 (sitio solo en inglés, 2026-12-14)
 - [ ] Decidir si se fusionan las guías "how to pass" con los hubs (canibalización, ver `data/ZENTRADE-SEO-STUDY.md`)
 - [ ] Verificar el MLL de TopStep en 100K y 150K, y sus reglas para operar noticias
-- [ ] Posts en español con "2025" en el contenido (los slugs de `mejor-journal-*` y `mejores-empresas-*` ya no lo llevan, 2026-12-13)
+- [x] ~~Posts en español con "2025"~~: borrados con 301 (2026-12-14)
 - [ ] Páginas de intención: "best trading journal for Apex" y "best trading journal for TopStep"
 - [ ] **Pegar en Supabase (Auth → Email Templates) las 3 plantillas en inglés** de `supabase/templates/` (Confirm signup, Reset password, Change email address) con su asunto; revisar Magic link e Invite
 - [ ] Unificar el nombre de marca (Zentrade / ZenTrade / zen-trader.com) para que las IA reconozcan una sola entidad
@@ -96,7 +98,7 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] Fundador: "Validar corrección" en "Rastreada: actualmente sin indexar"
 - [ ] Congelar posts nuevos hasta que más del 50 % del sitemap esté indexado (decidir si se pausan los programados del 17 al 31 de diciembre)
 - [ ] Fusionar las guías "how to pass" con los hubs de cada firma si la canibalización persiste en 4 semanas
-- [ ] `<html lang="es">` en los posts en español (route groups)
+- [x] ~~`<html lang="es">` en los posts en español~~: ya no hay contenido en español (2026-12-14)
 
 ### Fuera del sitio (fundador)
 - [ ] YouTube en inglés (canal de marca, no "Latam"): demos, "how to track Apex consistency rule", "TradeZella alternative"
@@ -136,7 +138,7 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 ## Pendientes técnicos (priorizados)
 
 ### SEO (ver `docs/seo/2026-11-technical-audit.md` y `docs/seo/2026-11-geo-audit.md`)
-- [ ] **`<html lang>` por idioma**: el root layout fija `lang="en"`, así que las rutas `/es/*` y los posts en español también salen como inglés. Solución correcta: route groups `app/(en)` y `app/(es)`, cada uno con su `<html lang>`.
+- [x] ~~**`<html lang>` por idioma**~~: resuelto al quitar todo el español; todo el sitio es `lang="en"` (2026-12-14).
 - [x] `/vs/*` en inglés; versión ES en `/es/vs/*` (2026-11-22).
 - [x] Comparativas consolidadas en `/vs/*` con 301 (2026-11-22). Nuevas: `/vs/tradersync`, `/vs/tradervue`.
 - [ ] Verificar después del deploy que `/blog/og/[slug]` ya no da 500.

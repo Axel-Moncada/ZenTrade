@@ -256,7 +256,6 @@ export default function TradesPage() {
           requiredPlan="pro"
           variant="banner"
           message={{
-            es: "Import CSV automático desde Rithmic, NinjaTrader y Tradovate requiere Professional",
             en: "CSV import from Rithmic, NinjaTrader and Tradovate requires Professional",
           }}
           onDismiss={() => setShowImportUpgrade(false)}

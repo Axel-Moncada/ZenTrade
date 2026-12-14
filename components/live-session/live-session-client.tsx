@@ -18,20 +18,6 @@ interface LiveSessionClientProps {
 }
 
 const TEXT = {
-  es: {
-    title: "Sesión en Vivo",
-    subtitle: "Tu copiloto de disciplina: vigila tu plan y las reglas de tu prop firm mientras operas.",
-    account: "Cuenta",
-    float: "Abrir ventana flotante",
-    floatClose: "Cerrar ventana flotante",
-    floatHint: "Déjala encima de Tradovate, NinjaTrader o TradingView. Requiere Chrome o Edge.",
-    floatUnsupported: "Tu navegador no soporta ventana flotante. Usa Chrome o Edge de escritorio.",
-    notify: "Activar avisos",
-    notifyOn: "Avisos activos",
-    floating: "El copiloto está abierto en la ventana flotante.",
-    todayTrades: "Trades de hoy",
-    none: "Aún no registras trades hoy.",
-  },
   en: {
     title: "Live Session",
     subtitle: "Your discipline copilot: it watches your plan and your prop firm rules while you trade.",
@@ -72,9 +58,9 @@ function beep() {
 
 export function LiveSessionClient({ accounts, initialData, instruments }: LiveSessionClientProps) {
   const router = useRouter();
-  const { locale: appLocale } = useI18n();
-  const locale: LiveLocale = appLocale === "es" ? "es" : "en";
-  const t = TEXT[locale];
+
+  const locale: LiveLocale = "en";
+  const t = TEXT.en;
 
   const [data, setData] = useState<LiveSessionData>(initialData);
   const [now, setNow] = useState<Date>(() => new Date());
@@ -179,7 +165,7 @@ export function LiveSessionClient({ accounts, initialData, instruments }: LiveSe
             <select
               className="rounded-md border border-zen-forest/60 bg-zen-surface px-2 py-1.5 text-sm text-zen-anti-flash"
               value={data.account.id}
-              onChange={(e) => router.push(`/dashboard/live-session?account=${e.target.value}`)}
+              onChange={e => router.push(`/dashboard/live-session?account=${e.target.value}`)}
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -227,7 +213,7 @@ export function LiveSessionClient({ accounts, initialData, instruments }: LiveSe
               {[...data.todayTrades].reverse().map((tr) => (
                 <li key={tr.id} className="flex items-center justify-between py-2 text-sm">
                   <span className="text-zen-anti-flash/80">
-                    {new Date(tr.createdAt).toLocaleTimeString(locale === "es" ? "es-CO" : "en-US", {
+                    {new Date(tr.createdAt).toLocaleTimeString(("en-US"), {
                       hour: "2-digit",
                       minute: "2-digit",
                       timeZone: data.timezone,

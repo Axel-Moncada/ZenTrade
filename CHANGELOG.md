@@ -6,6 +6,24 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (3) — Dashboard 100 % en inglés (se quita todo el español)
+
+Rama `chore/english-only-dashboard`. Decisión del fundador: un solo idioma para no confundir a los usuarios de EE.UU. ni a los buscadores.
+
+- **Selector de idioma eliminado**: `components/dashboard/language-toggle.tsx` borrado; `LandingControls` queda solo con el switch claro/oscuro (sin bandera de Colombia).
+- **`lib/i18n`**: se borró el bloque `es` de `translations.ts` (~730 líneas); `Locale = 'en'`; el contexto ya no lee ni guarda `zentrade-locale`. Se borraron `lib/i18n/use-tr.ts` (`tr(es, en)`) y `components/shared/t.tsx` (`<T es en />`).
+- **Codemod con la API de TypeScript** en ~85 archivos: `tr(es, en)` → texto en inglés, `<T>` → texto, `locale === 'es'` → `false` con plegado de ternarios, `X[locale]` → `X.en` y sin la key `es` en los diccionarios `{ es, en }`.
+- **Textos que no pasaban por i18n, ahora en inglés**: system prompt y contexto de ZenCoach, declaración de la función `register_trade`, resumen de sesión, prompt del reporte semanal y asunto del email ("Your week on …"), errores de las API routes ("Internal server error", etc.), mensajes de validación Zod, presets de fechas, revenge trading, toasts de import, retiros y trading plan, fechas `es-ES` → `en-US`, `date-fns` sin locale `es`, citas del calendario solo en inglés.
+- Se borró el prompt de prueba de ZenCoach en español (`TRIAL_SYSTEM_ES`); la API acepta `locale` pero lo ignora.
+- **Código muerto borrado**: `components/dashboard/zencoach/zen-coach-widget.tsx`, `lib/utils/benchmark-calculations.ts`, `lib/config/prop-firms.ts`.
+- Editor de emails del admin: solo pestaña EN (el envío ya usaba la versión EN). Las columnas `*_es` de la BD no se tocan.
+- Se mantienen a propósito: keys de emociones en español guardadas en la BD (se muestran traducidas), alias de columnas en español del importador CSV (para archivos viejos) y textos internos que solo ve el fundador (admin, agentes, n8n, avisos por email).
+- **H1 (Pedido 4 de Claude app):** se quitó el campo "Have a discount code?" de `/dashboard/billing`, junto con el precio con descuento que mostraba la UI (PayPal cobraba el precio completo). Tablas y `GET /api/affiliate/validate` intactos; vuelve con el Bloque A (afiliados).
+- Incluye el pedido 3 de Claude app: `.claude/agents/zentrade-marketing-strategist.md` reemplazado y `Marketing/README.md`.
+- Validado: `tsc` y `build` sin errores ni warnings; páginas públicas 200 sin texto en español en el HTML ni en el payload RSC; los bundles del cliente no contienen strings de UI en español.
+
+---
+
 ## 2026-12-14 (2) — Meta descriptions a ≤160 caracteres (Bing Webmaster Tools)
 
 - Bing ya indexó la home, pero marcó el error "Meta Description too long or too short". 39 de las 48 URLs del sitemap tenían entre 161 y 201 caracteres.

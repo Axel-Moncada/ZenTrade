@@ -13,18 +13,11 @@ const COPY = {
     cta: "Start free",
     note: "No card required · Free plan forever · Upgrade only if it earns its keep",
   },
-  es: {
-    a: "Mismo trader. Misma estrategia.",
-    b: "Una alerta.",
-    sub: "Empieza tu próxima evaluación con las reglas en pantalla, no en un email cuando ya perdiste.",
-    cta: "Empieza gratis",
-    note: "Sin tarjeta · Plan gratis para siempre · Mejora de plan solo si te sirve",
-  },
 } as const;
 
 export default function FinalCta() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   return (
     <section className="border-t border-zen-anti-flash/[0.06]">
       <div className="mx-auto flex max-w-[880px] flex-col items-center gap-5 px-4 pb-28 pt-24 text-center sm:px-6">

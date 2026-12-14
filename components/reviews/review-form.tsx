@@ -13,23 +13,6 @@ interface ReviewFormProps {
 }
 
 const TEXT = {
-  es: {
-    question: "¿ZenTrade te está ayudando con tu trading?",
-    goodTitle: "¡Gracias! ¿Nos cuentas en una frase cómo te ayuda?",
-    goodPlaceholder: "Ej: Desde que uso el journal dejé de romper mi límite diario en Apex…",
-    badTitle: "Gracias por tu sinceridad. ¿Qué deberíamos mejorar?",
-    badPlaceholder: "Cuéntanos qué te falta o qué no funciona. Solo lo leerá el fundador.",
-    name: "Nombre a mostrar (ej: Carlos M.)",
-    role: "Tu perfil (ej: Trader de NQ · Apex 50K)",
-    allowPublic: "Acepto que publiquen mi testimonio en zen-trader.com",
-    submit: "Enviar",
-    sending: "Enviando…",
-    thanksGood: "¡Gracias! Lo revisaremos antes de publicarlo.",
-    thanksBad: "Gracias. Lo vamos a leer con atención.",
-    trustpilot: "¿Nos dejas también tu opinión en Trustpilot?",
-    trustpilotCta: "Escribir en Trustpilot",
-    error: "No se pudo enviar. Intenta de nuevo.",
-  },
   en: {
     question: "Is ZenTrade helping your trading?",
     goodTitle: "Thank you! Can you tell us in one sentence how it helps?",
@@ -56,7 +39,7 @@ const inputClass =
 
 export function ReviewForm({ initialReview, suggestedName, source, onDone }: ReviewFormProps) {
   const { locale } = useI18n();
-  const t = TEXT[locale === "es" ? "es" : "en"];
+  const t = TEXT.en;
 
   const [rating, setRating] = useState<number>(initialReview?.rating ?? 0);
   const [hover, setHover] = useState(0);
@@ -146,7 +129,7 @@ export function ReviewForm({ initialReview, suggestedName, source, onDone }: Rev
             maxLength={600}
             placeholder={positive ? t.goodPlaceholder : t.badPlaceholder}
             value={testimonial}
-            onChange={(e) => setTestimonial(e.target.value)}
+            onChange={e => setTestimonial(e.target.value)}
           />
           {positive && (
             <>
@@ -156,14 +139,14 @@ export function ReviewForm({ initialReview, suggestedName, source, onDone }: Rev
                   maxLength={60}
                   placeholder={t.name}
                   value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
+                  onChange={e => setDisplayName(e.target.value)}
                 />
                 <input
                   className={inputClass}
                   maxLength={80}
                   placeholder={t.role}
                   value={roleLabel}
-                  onChange={(e) => setRoleLabel(e.target.value)}
+                  onChange={e => setRoleLabel(e.target.value)}
                 />
               </div>
               <label className="flex items-start gap-2 text-xs text-zen-anti-flash/70">
@@ -171,7 +154,7 @@ export function ReviewForm({ initialReview, suggestedName, source, onDone }: Rev
                   type="checkbox"
                   className="mt-0.5"
                   checked={allowPublic}
-                  onChange={(e) => setAllowPublic(e.target.checked)}
+                  onChange={e => setAllowPublic(e.target.checked)}
                 />
                 {t.allowPublic}
               </label>

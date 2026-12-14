@@ -4,12 +4,10 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, CheckCircle, Loader2, ChevronDown } from "lucide-react";
-import { useTr } from "@/lib/i18n/use-tr";
 
 type FormState = "idle" | "sending" | "success" | "error";
 
 export function SupportChat() {
-  const { tr } = useTr();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
@@ -83,8 +81,8 @@ export function SupportChat() {
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-zen-caribbean-green border-2 border-[#070d07]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-zen-anti-flash leading-tight">{tr("Soporte ZenTrade", "ZenTrade Support")}</p>
-                  <p className="text-[11px] text-zen-caribbean-green/80 leading-tight">{tr("En línea · Respuesta rápida", "Online · Fast replies")}</p>
+                  <p className="text-sm font-bold text-zen-anti-flash leading-tight">{"ZenTrade Support"}</p>
+                  <p className="text-[11px] text-zen-caribbean-green/80 leading-tight">{"Online · Fast replies"}</p>
                 </div>
               </div>
               <button
@@ -108,9 +106,9 @@ export function SupportChat() {
                     <div className="h-14 w-14 rounded-full bg-zen-caribbean-green/15 border border-zen-caribbean-green/30 flex items-center justify-center">
                       <CheckCircle className="h-7 w-7 text-zen-caribbean-green" />
                     </div>
-                    <p className="text-zen-anti-flash font-semibold text-center">{tr("¡Mensaje enviado!", "Message sent!")}</p>
+                    <p className="text-zen-anti-flash font-semibold text-center">{"Message sent!"}</p>
                     <p className="text-zen-anti-flash/50 text-xs text-center">
-                      {tr("Te responderemos en support@zen-trader.com pronto.", "We'll reply from support@zen-trader.com soon.")}
+                      {"We'll reply from support@zen-trader.com soon."}
                     </p>
                   </motion.div>
                 ) : (
@@ -126,14 +124,14 @@ export function SupportChat() {
                       className="px-3.5 py-3 rounded-xl text-xs text-zen-anti-flash/70 leading-relaxed"
                       style={{ background: "rgba(0,193,124,0.06)", border: "1px solid rgba(0,193,124,0.1)" }}
                     >
-                      {tr("¿Tienes alguna duda sobre ZenTrade? Escríbenos y te respondemos lo antes posible.", "Questions about ZenTrade? Send us a message and we will get back to you fast.")}
+                      {"Questions about ZenTrade? Send us a message and we will get back to you fast."}
                     </div>
 
                     {/* Honeypot */}
                     <input
                       type="text"
                       value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
+                      onChange={e => setWebsite(e.target.value)}
                       tabIndex={-1}
                       aria-hidden="true"
                       className="hidden"
@@ -144,9 +142,9 @@ export function SupportChat() {
                     <div>
                       <input
                         type="text"
-                        placeholder={tr("Tu nombre", "Your name")}
+                        placeholder={"Your name"}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={e => setName(e.target.value)}
                         required
                         maxLength={100}
                         className="w-full px-3.5 py-2.5 rounded-xl text-sm text-zen-anti-flash placeholder:text-zen-anti-flash/30 outline-none transition-all"
@@ -154,11 +152,11 @@ export function SupportChat() {
                           background: "rgba(255,255,255,0.04)",
                           border: "1px solid rgba(255,255,255,0.08)",
                         }}
-                        onFocus={(e) => {
+                        onFocus={e => {
                           e.currentTarget.style.border = "1px solid rgba(0,193,124,0.4)";
                           e.currentTarget.style.background = "rgba(0,193,124,0.04)";
                         }}
-                        onBlur={(e) => {
+                        onBlur={e => {
                           e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)";
                           e.currentTarget.style.background = "rgba(255,255,255,0.04)";
                         }}
@@ -169,9 +167,9 @@ export function SupportChat() {
                     <div>
                       <input
                         type="email"
-                        placeholder={tr("Tu email (para responderte)", "Your email (so we can reply)")}
+                        placeholder={"Your email (so we can reply)"}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={e => setEmail(e.target.value)}
                         required
                         maxLength={200}
                         className="w-full px-3.5 py-2.5 rounded-xl text-sm text-zen-anti-flash placeholder:text-zen-anti-flash/30 outline-none transition-all"
@@ -179,11 +177,11 @@ export function SupportChat() {
                           background: "rgba(255,255,255,0.04)",
                           border: "1px solid rgba(255,255,255,0.08)",
                         }}
-                        onFocus={(e) => {
+                        onFocus={e => {
                           e.currentTarget.style.border = "1px solid rgba(0,193,124,0.4)";
                           e.currentTarget.style.background = "rgba(0,193,124,0.04)";
                         }}
-                        onBlur={(e) => {
+                        onBlur={e => {
                           e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)";
                           e.currentTarget.style.background = "rgba(255,255,255,0.04)";
                         }}
@@ -193,9 +191,9 @@ export function SupportChat() {
                     {/* Message */}
                     <div>
                       <textarea
-                        placeholder={tr("¿En qué te podemos ayudar?", "How can we help?")}
+                        placeholder={"How can we help?"}
                         value={message}
-                        onChange={(e) => setMessage(e.target.value)}
+                        onChange={e => setMessage(e.target.value)}
                         required
                         minLength={10}
                         maxLength={2000}
@@ -205,11 +203,11 @@ export function SupportChat() {
                           background: "rgba(255,255,255,0.04)",
                           border: "1px solid rgba(255,255,255,0.08)",
                         }}
-                        onFocus={(e) => {
+                        onFocus={e => {
                           e.currentTarget.style.border = "1px solid rgba(0,193,124,0.4)";
                           e.currentTarget.style.background = "rgba(0,193,124,0.04)";
                         }}
-                        onBlur={(e) => {
+                        onBlur={e => {
                           e.currentTarget.style.border = "1px solid rgba(255,255,255,0.08)";
                           e.currentTarget.style.background = "rgba(255,255,255,0.04)";
                         }}
@@ -218,7 +216,7 @@ export function SupportChat() {
 
                     {formState === "error" && (
                       <p className="text-xs text-red-400">
-                        {tr("Error al enviar. Intenta de nuevo o escríbenos directamente a support@zen-trader.com", "Could not send. Try again or email us at support@zen-trader.com")}
+                        {"Could not send. Try again or email us at support@zen-trader.com"}
                       </p>
                     )}
 
@@ -232,9 +230,9 @@ export function SupportChat() {
                       }}
                     >
                       {formState === "sending" ? (
-                        <><Loader2 className="h-4 w-4 animate-spin" /> {tr("Enviando...", "Sending...")}</>
+                        <><Loader2 className="h-4 w-4 animate-spin" /> {"Sending..."}</>
                       ) : (
-                        <><Send className="h-4 w-4" /> {tr("Enviar mensaje", "Send message")}</>
+                        <><Send className="h-4 w-4" /> {"Send message"}</>
                       )}
                     </button>
                   </motion.form>

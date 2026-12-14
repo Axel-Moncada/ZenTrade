@@ -6,7 +6,6 @@ import { Smile } from 'lucide-react';
 import { emotionLabel } from '@/lib/constants/trade-labels';
 import { Label } from '@/components/ui/label';
 import { Tooltip as UITooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface EmotionsChartProps {
   data: EmotionDistribution[];
@@ -27,16 +26,16 @@ const EMOTION_COLORS: Record<string, string> = {
 
 
 export function EmotionsChart({ data }: EmotionsChartProps) {
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
   if (data.length === 0) {
     return (
       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm border-none shadow-none p-4">
         <div className="flex items-center gap-2 mb-2">
           <Smile className="h-4 w-4 text-purple-400" />
-          <h3 className="text-sm font-bold text-white">{tr("Emociones", "Emotions")}</h3>
+          <h3 className="text-sm font-bold text-white">{"Emotions"}</h3>
         </div>
         <div className="h-[200px] flex items-center justify-center text-slate-500 text-xs">
-          {tr("No hay datos", "No data yet")}
+          {"No data yet"}
         </div>
       </div>
     );
@@ -57,7 +56,7 @@ export function EmotionsChart({ data }: EmotionsChartProps) {
               <div className="p-1 bg-zen-caribbean-green/20 rounded">
                 <Smile className="h-3.5 w-3.5 text-zen-caribbean-green" />
               </div>
-              <h3 className="text-xs font-bold text-white">{tr("Emociones", "Emotions")}</h3>
+              <h3 className="text-xs font-bold text-white">{"Emotions"}</h3>
             </div>
 
             <ResponsiveContainer width="100%" height={200}>
@@ -92,8 +91,8 @@ export function EmotionsChart({ data }: EmotionsChartProps) {
           </div>
         </TooltipTrigger>
         <TooltipContent side="top" className="max-w-xs">
-          <p className="font-semibold mb-1">{tr("Estado Emocional", "Emotional State")}</p>
-          <p className="text-slate-300">{tr("Distribución de tus estados emocionales al operar. Identifica patrones emocionales que afectan tu trading.", "How your emotional states are distributed while trading. Spot the emotional patterns that hurt your results.")}</p>
+          <p className="font-semibold mb-1">{"Emotional State"}</p>
+          <p className="text-slate-300">{"How your emotional states are distributed while trading. Spot the emotional patterns that hurt your results."}</p>
         </TooltipContent>
       </UITooltip>
     </TooltipProvider>

@@ -177,7 +177,7 @@ export default function WithdrawalsPage() {
               <p className="text-xs text-zen-anti-flash/50 mb-0.5">{t.withdrawals.lastWithdrawal}</p>
               <p className="text-xl font-bold text-zen-anti-flash">
                 {withdrawals.length > 0
-                  ? new Date(withdrawals[0].withdrawal_date).toLocaleDateString('es-ES')
+                  ? new Date(withdrawals[0].withdrawal_date).toLocaleDateString('en-US')
                   : 'N/A'
                 }
               </p>
@@ -242,7 +242,7 @@ export default function WithdrawalsPage() {
                           {(withdrawal as { account?: { name?: string } }).account?.name || 'Cuenta'}
                         </p>
                         <p className="text-xs text-zen-anti-flash/50">
-                          {new Date(withdrawal.withdrawal_date).toLocaleDateString('es-ES')}
+                          {new Date(withdrawal.withdrawal_date).toLocaleDateString('en-US')}
                         </p>
                         {withdrawal.notes && (
                           <p className="text-xs text-zen-anti-flash/40 mt-0.5 truncate">{withdrawal.notes}</p>

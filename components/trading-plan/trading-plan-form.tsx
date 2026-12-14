@@ -21,7 +21,6 @@ import {
 } from 'lucide-react'
 import { TradingPlanFormData, WEEK_DAYS } from '@/types/trading-plan'
 import { cn } from '@/lib/utils'
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface TradingPlanFormProps {
   accountId: string
@@ -30,7 +29,7 @@ interface TradingPlanFormProps {
 }
 
 export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: TradingPlanFormProps) {
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
   const [formData, setFormData] = useState<TradingPlanFormData>({
     account_id: accountId,
     allowed_instruments: [],
@@ -120,13 +119,13 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || 'Error al guardar el plan')
+        throw new Error(data.error || 'Could not save the plan')
       }
 
       setSuccess('Plan de trading guardado exitosamente')
       onSaveSuccess()
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : tr('Error al guardar el plan', 'Could not save the plan'))
+      setError(err instanceof Error ? err.message : 'Could not save the plan')
     } finally {
       setIsSaving(false)
     }
@@ -155,77 +154,77 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
         <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
           <div className="flex items-center gap-2 mb-4">
             <Target className="h-5 w-5 text-zen-caribbean-green" />
-            <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Objetivos y Límites", "Targets and Limits")}</h3>
+            <h3 className="text-lg font-semibold text-zen-anti-flash">{"Targets and Limits"}</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Objetivo de ganancia diario ($)", "Daily profit target ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Daily profit target ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.daily_profit_target || ''}
-                onChange={(e) => updateField('daily_profit_target', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('daily_profit_target', parseFloat(e.target.value) || undefined)}
                 placeholder="500"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Límite de pérdida diario ($)", "Daily loss limit ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Daily loss limit ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.daily_loss_limit || ''}
-                onChange={(e) => updateField('daily_loss_limit', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('daily_loss_limit', parseFloat(e.target.value) || undefined)}
                 placeholder="200"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Objetivo de ganancia semanal ($)", "Weekly profit target ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Weekly profit target ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.weekly_profit_target || ''}
-                onChange={(e) => updateField('weekly_profit_target', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('weekly_profit_target', parseFloat(e.target.value) || undefined)}
                 placeholder="2500"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Límite de pérdida semanal ($)", "Weekly loss limit ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Weekly loss limit ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.weekly_loss_limit || ''}
-                onChange={(e) => updateField('weekly_loss_limit', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('weekly_loss_limit', parseFloat(e.target.value) || undefined)}
                 placeholder="1000"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Objetivo de ganancia mensual ($)", "Monthly profit target ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Monthly profit target ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.monthly_profit_target || ''}
-                onChange={(e) => updateField('monthly_profit_target', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('monthly_profit_target', parseFloat(e.target.value) || undefined)}
                 placeholder="10000"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Límite de pérdida mensual ($)", "Monthly loss limit ($)")}</Label>
+              <Label className="text-zen-anti-flash">{"Monthly loss limit ($)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.monthly_loss_limit || ''}
-                onChange={(e) => updateField('monthly_loss_limit', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('monthly_loss_limit', parseFloat(e.target.value) || undefined)}
                 placeholder="4000"
                 className={inputCls}
               />
@@ -237,51 +236,51 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
         <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
           <div className="flex items-center gap-2 mb-4">
             <Shield className="h-5 w-5 text-zen-danger" />
-            <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Gestión de Riesgo", "Risk Management")}</h3>
+            <h3 className="text-lg font-semibold text-zen-anti-flash">{"Risk Management"}</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Riesgo máximo por trade (%)", "Max risk per trade (%)")}</Label>
+              <Label className="text-zen-anti-flash">{"Max risk per trade (%)"}</Label>
               <Input
                 type="number"
                 step="0.01"
                 value={formData.max_risk_per_trade || ''}
-                onChange={(e) => updateField('max_risk_per_trade', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('max_risk_per_trade', parseFloat(e.target.value) || undefined)}
                 placeholder="1"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Máximo de trades diarios", "Max trades per day")}</Label>
+              <Label className="text-zen-anti-flash">{"Max trades per day"}</Label>
               <Input
                 type="number"
                 value={formData.max_daily_trades || ''}
-                onChange={(e) => updateField('max_daily_trades', parseInt(e.target.value) || undefined)}
+                onChange={e => updateField('max_daily_trades', parseInt(e.target.value) || undefined)}
                 placeholder="5"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Máximo de posiciones concurrentes", "Max open positions")}</Label>
+              <Label className="text-zen-anti-flash">{"Max open positions"}</Label>
               <Input
                 type="number"
                 value={formData.max_concurrent_positions || ''}
-                onChange={(e) => updateField('max_concurrent_positions', parseInt(e.target.value) || undefined)}
+                onChange={e => updateField('max_concurrent_positions', parseInt(e.target.value) || undefined)}
                 placeholder="3"
                 className={inputCls}
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Ratio mínimo riesgo/recompensa", "Min risk/reward ratio")}</Label>
+              <Label className="text-zen-anti-flash">{"Min risk/reward ratio"}</Label>
               <Input
                 type="number"
                 step="0.1"
                 value={formData.min_risk_reward_ratio || ''}
-                onChange={(e) => updateField('min_risk_reward_ratio', parseFloat(e.target.value) || undefined)}
+                onChange={e => updateField('min_risk_reward_ratio', parseFloat(e.target.value) || undefined)}
                 placeholder="2"
                 className={inputCls}
               />
@@ -294,27 +293,27 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
       <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
         <div className="flex items-center gap-2 mb-4">
           <TrendingUp className="h-5 w-5 text-zen-caribbean-green" />
-          <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Reglas de Entrada y Salida", "Entry and Exit Rules")}</h3>
+          <h3 className="text-lg font-semibold text-zen-anti-flash">{"Entry and Exit Rules"}</h3>
         </div>
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Reglas de entrada", "Entry rules")}</Label>
+            <Label className="text-zen-anti-flash">{"Entry rules"}</Label>
             <Textarea
               value={formData.entry_rules || ''}
-              onChange={(e) => updateField('entry_rules', e.target.value)}
-              placeholder={tr("Ej: Entrar solo en pullback a EMA 21, con confirmación de volumen...", "e.g. Only enter on a pullback to the 21 EMA with volume confirmation...")}
+              onChange={e => updateField('entry_rules', e.target.value)}
+              placeholder={"e.g. Only enter on a pullback to the 21 EMA with volume confirmation..."}
               rows={4}
               className={textareaCls}
             />
           </div>
 
           <div className="space-y-2">
-            <Label className="text-zen-anti-flash">{tr("Reglas de salida", "Exit rules")}</Label>
+            <Label className="text-zen-anti-flash">{"Exit rules"}</Label>
             <Textarea
               value={formData.exit_rules || ''}
-              onChange={(e) => updateField('exit_rules', e.target.value)}
-              placeholder={tr("Ej: Salir al alcanzar 2R, o cuando se rompe soporte...", "e.g. Exit at 2R, or when support breaks...")}
+              onChange={e => updateField('exit_rules', e.target.value)}
+              placeholder={"e.g. Exit at 2R, or when support breaks..."}
               rows={4}
               className={textareaCls}
             />
@@ -327,15 +326,15 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
         <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
           <div className="flex items-center gap-2 mb-4">
             <Target className="h-5 w-5 text-zen-caribbean-green" />
-            <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Instrumentos Permitidos", "Allowed Instruments")}</h3>
+            <h3 className="text-lg font-semibold text-zen-anti-flash">{"Allowed Instruments"}</h3>
           </div>
 
           <div className="space-y-4">
             <div className="flex gap-2">
               <Input
                 value={newInstrument}
-                onChange={(e) => setNewInstrument(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && addInstrument()}
+                onChange={e => setNewInstrument(e.target.value)}
+                onKeyPress={e => e.key === 'Enter' && addInstrument()}
                 placeholder="ES, NQ, CL..."
                 className={inputCls}
               />
@@ -371,34 +370,34 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
         <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
           <div className="flex items-center gap-2 mb-4">
             <Clock className="h-5 w-5 text-zen-caribbean-green" />
-            <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Horarios de Trading", "Trading Hours")}</h3>
+            <h3 className="text-lg font-semibold text-zen-anti-flash">{"Trading Hours"}</h3>
           </div>
 
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label className="text-zen-anti-flash">{tr("Hora de inicio", "Start time")}</Label>
+                <Label className="text-zen-anti-flash">{"Start time"}</Label>
                 <Input
                   type="time"
                   value={formData.trading_start_time || ''}
-                  onChange={(e) => updateField('trading_start_time', e.target.value)}
+                  onChange={e => updateField('trading_start_time', e.target.value)}
                   className={inputCls}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label className="text-zen-anti-flash">{tr("Hora de fin", "End time")}</Label>
+                <Label className="text-zen-anti-flash">{"End time"}</Label>
                 <Input
                   type="time"
                   value={formData.trading_end_time || ''}
-                  onChange={(e) => updateField('trading_end_time', e.target.value)}
+                  onChange={e => updateField('trading_end_time', e.target.value)}
                   className={inputCls}
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-zen-anti-flash">{tr("Días permitidos", "Allowed days")}</Label>
+              <Label className="text-zen-anti-flash">{"Allowed days"}</Label>
               <div className="flex flex-wrap gap-2">
                 {WEEK_DAYS.map((day) => {
                   const isActive = (formData.trading_days || []).includes(day.value)
@@ -410,7 +409,7 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
                       onClick={() => toggleTradingDay(day.value)}
                       className={cn(!isActive && 'border-zen-forest/40 text-zen-anti-flash hover:bg-zen-caribbean-green/10')}
                     >
-                      {day.label[locale]}
+                      {day.label.en}
                     </Button>
                   )
                 })}
@@ -423,16 +422,16 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
         <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
           <div className="flex items-center gap-2 mb-4">
             <CheckSquare className="h-5 w-5 text-zen-caribbean-green" />
-            <h3 className="text-lg font-semibold text-zen-anti-flash">{tr("Checklist Pre-Trade", "Pre-Trade Checklist")}</h3>
+            <h3 className="text-lg font-semibold text-zen-anti-flash">{"Pre-Trade Checklist"}</h3>
           </div>
 
           <div className="space-y-4">
             <div className="flex gap-2">
               <Input
                 value={newChecklistItem}
-                onChange={(e) => setNewChecklistItem(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && addChecklistItem()}
-                placeholder={tr("Ej: ¿Revisé el calendario económico?", "e.g. Did I check the economic calendar?")}
+                onChange={e => setNewChecklistItem(e.target.value)}
+                onKeyPress={e => e.key === 'Enter' && addChecklistItem()}
+                placeholder={"e.g. Did I check the economic calendar?"}
                 className={inputCls}
               />
               <Button
@@ -470,11 +469,11 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
       {/* Notas de estrategia */}
       <Card className="p-6 border-zen-forest/40 bg-zen-dark-green">
         <div className="space-y-2">
-          <Label className="text-zen-anti-flash">{tr("Notas y estrategia general", "Notes and overall strategy")}</Label>
+          <Label className="text-zen-anti-flash">{"Notes and overall strategy"}</Label>
           <Textarea
             value={formData.strategy_notes || ''}
-            onChange={(e) => updateField('strategy_notes', e.target.value)}
-            placeholder={tr("Describe tu estrategia general, setups favoritos, condiciones de mercado...", "Describe your overall strategy, favorite setups, market conditions...")}
+            onChange={e => updateField('strategy_notes', e.target.value)}
+            placeholder={"Describe your overall strategy, favorite setups, market conditions..."}
             rows={6}
             className={textareaCls}
           />
@@ -487,12 +486,12 @@ export function TradingPlanForm({ accountId, existingPlan, onSaveSuccess }: Trad
           {isSaving ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              {tr("Guardando...", "Saving...")}
+              {"Saving..."}
             </>
           ) : (
             <>
               <Save className="h-4 w-4" />
-              {tr("Guardar plan", "Save plan")}
+              {"Save plan"}
             </>
           )}
         </Button>
