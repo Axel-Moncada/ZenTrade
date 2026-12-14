@@ -152,7 +152,7 @@ export async function cancelSubscription(subscriptionId: string): Promise<void> 
       'Content-Type': 'application/json',
       Authorization:  `Bearer ${token}`,
     },
-    body: JSON.stringify({ reason: 'Cancelado por el usuario desde ZenTrade' }),
+    body: JSON.stringify({ reason: 'Canceled by the user from ZenTrade' }),
   });
   // 422 = ya estaba cancelada — no es error
   if (!res.ok && res.status !== 422) {

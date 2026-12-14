@@ -11,14 +11,13 @@ import { useI18n } from "@/lib/i18n/context";
 
 const PLAN_META: Record<
   Exclude<PlanKey, "free">,
-  { name: string; monthlyPrice: number; annualPrice: number; highlight: { es: string[]; en: string[] } }
+  { name: string; monthlyPrice: number; annualPrice: number; highlight: { en: string[] } }
 > = {
   starter: {
     name: "Starter",
     monthlyPrice: 9,
     annualPrice: 84,
     highlight: {
-      es: ["2 cuentas de trading", "Historial ilimitado de trades", "Export CSV"],
       en: ["2 trading accounts", "Unlimited trade history", "CSV export"],
     },
   },
@@ -27,7 +26,6 @@ const PLAN_META: Record<
     monthlyPrice: 29,
     annualPrice: 249,
     highlight: {
-      es: ["Cuentas ilimitadas", "Dashboard analítico completo", "Import CSV + export PDF/Excel", "Soporte prioritario"],
       en: ["Unlimited accounts", "Full analytics dashboard", "CSV import + PDF/Excel export", "Priority support"],
     },
   },
@@ -36,33 +34,12 @@ const PLAN_META: Record<
     monthlyPrice: 59,
     annualPrice: 499,
     highlight: {
-      es: ["Todo lo de Professional", "Copiloto de Disciplina en vivo", "ZenCoach y detección de revenge trading", "Reporte semanal con IA"],
       en: ["Everything in Professional", "Live Discipline Copilot", "ZenCoach and revenge trading detection", "Weekly AI report"],
     },
   },
 };
 
 const COPY = {
-  es: {
-    processingError: "Error al procesar",
-    checkoutError: "Error al iniciar el pago",
-    tryAgain: "Intenta de nuevo",
-    unlockFeature: (plan: string) => `Actualiza a ${plan} para desbloquear esta función`,
-    processing: "Procesando...",
-    upgrade: "Actualizar plan",
-    close: "Cerrar",
-    planRequired: (plan: string) => `Plan ${plan} requerido`,
-    upgradeTo: (plan: string) => `Actualizar a ${plan}`,
-    unlock: (plan: string) => `Desbloquea ${plan}`,
-    fullAccess: (plan: string) => `Obtén acceso completo con el plan ${plan}.`,
-    monthly: "Mensual",
-    annual: "Anual",
-    perMonth: "USD/mes",
-    billedAnnually: " · facturado anualmente",
-    redirecting: "Redirigiendo...",
-    startWith: (plan: string) => `Comenzar con ${plan}`,
-    securePayment: "Pago seguro con PayPal · Cancela cuando quieras",
-  },
   en: {
     processingError: "Could not process the request",
     checkoutError: "Could not start checkout",
@@ -95,7 +72,7 @@ interface UpgradePromptProps {
   /** Plan mínimo requerido para desbloquear la feature */
   requiredPlan?: Exclude<PlanKey, "free">;
   /** Mensaje contextual que explica por qué aparece el prompt (texto o { es, en }) */
-  message?: string | { es: string; en: string };
+  message?: string | { en: string };
   /** Estilo de presentación */
   variant?: "inline" | "card" | "banner";
   /** Ciclo de facturación preseleccionado en el checkout */
@@ -118,8 +95,8 @@ export function UpgradePrompt({
 
   const plan = PLAN_META[requiredPlan];
   const { locale } = useI18n();
-  const c = COPY[locale];
-  const message = typeof rawMessage === "string" ? rawMessage : rawMessage?.[locale];
+  const c = COPY.en;
+  const message = typeof rawMessage === "string" ? rawMessage : rawMessage?.en;
   const annualMonthly = Math.round((plan.annualPrice / 12) * 100) / 100;
   const annualSavingsPct = Math.round((1 - plan.annualPrice / (plan.monthlyPrice * 12)) * 100);
 
@@ -296,7 +273,7 @@ export function UpgradePrompt({
 
       {/* Features */}
       <ul className="space-y-2">
-        {plan.highlight[locale].map((feature) => (
+        {plan.highlight.en.map((feature) => (
           <li key={feature} className="flex items-center gap-2 text-sm" style={{ color: "rgba(255,255,255,0.7)" }}>
             <div
               className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"

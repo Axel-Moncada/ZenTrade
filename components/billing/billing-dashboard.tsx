@@ -7,7 +7,7 @@ import type { PlanKey } from '@/lib/lemonsqueezy/client';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/context';
-import { Check, ExternalLink, AlertTriangle, CheckCircle2, Clock, XCircle, Tag, X } from 'lucide-react';
+import { Check, ExternalLink, AlertTriangle, CheckCircle2, Clock, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
@@ -21,7 +21,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { enUS, es } from 'date-fns/locale';
+import { enUS } from 'date-fns/locale'
 import { CheckoutSuccessModal } from '@/components/billing/checkout-success-modal';
 import type { PlanConfig, ActiveSubscription } from '@/app/dashboard/billing/page';
 import { TrustBadgesCompact } from '@/components/shared/trust-badges';
@@ -44,64 +44,17 @@ const PLAN_NAME_MAP: Record<string, string> = {
   zenmode: 'ZenMode',
 };
 
-const STATUS_MAP: Record<string, { label: { es: string; en: string }; className: string }> = {
-  active:    { label: { es: 'Activa',         en: 'Active' },          className: 'text-zen-caribbean-green' },
-  on_trial:  { label: { es: 'En prueba',      en: 'On trial' },        className: 'text-zen-caribbean-green' },
-  past_due:  { label: { es: 'Pago pendiente', en: 'Payment past due' }, className: 'text-zen-danger' },
-  cancelled: { label: { es: 'Cancelada',      en: 'Cancelled' },       className: 'text-stone-400' },
+const STATUS_MAP: Record<string, { label: { en: string }; className: string }> = {
+  active:    { label: {         en: 'Active' },          className: 'text-zen-caribbean-green' },
+  on_trial:  { label: {      en: 'On trial' },        className: 'text-zen-caribbean-green' },
+  past_due:  { label: { en: 'Payment past due' }, className: 'text-zen-danger' },
+  cancelled: { label: {      en: 'Cancelled' },       className: 'text-stone-400' },
 };
 
 const COPY = {
-  es: {
-    title: 'Facturación',
-    subtitle: 'Administra tu suscripción y método de pago',
-    codeApplied: (pct: number) => `Código aplicado: ${pct}% de descuento`,
-    codeInvalid: 'Código inválido',
-    codeInvalidDesc: 'El código no existe o está inactivo',
-    unknownError: 'Error desconocido',
-    paymentError: 'Error al procesar pago',
-    tryAgain: 'Intenta de nuevo',
-    portalUnavailable: 'Portal no disponible',
-    portalUnavailableDesc: 'Contacta a soporte para gestionar tu suscripción.',
-    cancelledToast: 'Suscripción cancelada',
-    cancelledToastDesc: 'Tu plan seguirá activo hasta el fin del período de facturación.',
-    cancelError: 'Error al cancelar',
-    cancelErrorDesc: 'Intenta de nuevo o contacta soporte.',
-    cancelTitle: '¿Cancelar suscripción?',
-    cancelBody: 'Tu plan seguirá activo hasta el fin del período actual de facturación. Después pasarás al plan gratuito y perderás acceso a las funciones premium.',
-    keep: 'Mantener suscripción',
-    cancelling: 'Cancelando...',
-    confirmCancel: 'Sí, cancelar',
-    checkoutCanceled: 'Pago cancelado — puedes suscribirte cuando quieras.',
-    cycle: 'Ciclo',
-    monthly: 'Mensual',
-    annual: 'Anual',
-    nextCharge: 'Próximo cobro',
-    dateFormat: "d 'de' MMMM yyyy",
-    pastDue: 'Pago fallido. Actualiza tu método de pago para evitar la suspensión.',
-    manageBilling: 'Administrar facturación',
-    cancelPlan: 'Cancelar plan',
-    availablePlans: 'Planes disponibles',
-    choosePlan: 'Elige tu plan',
-    codeLabel: 'Código',
-    codeAppliedInline: 'aplicado',
-    off: 'de descuento',
-    codePlaceholder: '¿Tienes un código de descuento?',
-    apply: 'Aplicar',
-    perMonth: 'USD/mes',
-    billedAnnually: (price: number) => `Facturado $${price} USD al año`,
-    currentPlan: 'Plan actual',
-    comingSoon: 'Próximamente',
-    processing: 'Procesando...',
-    switchPlan: 'Cambiar a este plan',
-    startNow: 'Comenzar ahora',
-  },
   en: {
     title: 'Billing',
     subtitle: 'Manage your subscription and payment method',
-    codeApplied: (pct: number) => `Code applied: ${pct}% off`,
-    codeInvalid: 'Invalid code',
-    codeInvalidDesc: 'This code does not exist or is inactive',
     unknownError: 'Unknown error',
     paymentError: 'Could not process the payment',
     tryAgain: 'Please try again',
@@ -127,11 +80,6 @@ const COPY = {
     cancelPlan: 'Cancel plan',
     availablePlans: 'Available plans',
     choosePlan: 'Choose your plan',
-    codeLabel: 'Code',
-    codeAppliedInline: 'applied',
-    off: 'off',
-    codePlaceholder: 'Have a discount code?',
-    apply: 'Apply',
     perMonth: 'USD/mo',
     billedAnnually: (price: number) => `Billed $${price} USD per year`,
     currentPlan: 'Current plan',
@@ -145,17 +93,13 @@ const COPY = {
 export default function BillingDashboard({ plans, subscription, successParam, canceledParam, paypalSubscriptionId }: Props) {
   const router = useRouter();
   const { locale } = useI18n();
-  const isEs = locale === 'es';
-  const c = COPY[locale];
+  const c = COPY.en;
   const [interval, setInterval] = useState<'month' | 'year'>('month');
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState(successParam === 'true');
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [cancelled, setCancelled] = useState(false);
-  const [affiliateInput, setAffiliateInput] = useState('');
-  const [appliedCode, setAppliedCode] = useState<{ code: string; discount_percent: number } | null>(null);
-  const [validatingCode, setValidatingCode] = useState(false);
 
   const [confirmingPayment, setConfirmingPayment] = useState(false);
   const confirmStarted = useRef(false);
@@ -187,16 +131,16 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
         const data = await res.json().catch(() => ({})) as { reason?: string };
         if (data.reason === 'NOT_ACTIVE') {
           // PayPal aún está procesando: el webhook la activará en unos minutos
-          toast.info(isEs ? 'Tu pago se está procesando. Tu plan se activará en unos minutos.' : 'Your payment is processing. Your plan will be active in a few minutes.');
+          toast.info(('Your payment is processing. Your plan will be active in a few minutes.'));
         } else {
-          toast.error(isEs ? 'No pudimos confirmar tu pago automáticamente. Escríbenos y lo activamos de inmediato.' : "We couldn't confirm your payment automatically. Contact us and we'll activate it right away.");
+          toast.error(("We couldn't confirm your payment automatically. Contact us and we'll activate it right away."));
         }
       })
       .catch(() => {
-        toast.error(isEs ? 'No pudimos confirmar tu pago automáticamente. Escríbenos y lo activamos de inmediato.' : "We couldn't confirm your payment automatically. Contact us and we'll activate it right away.");
+        toast.error(("We couldn't confirm your payment automatically. Contact us and we'll activate it right away."));
       })
       .finally(() => setConfirmingPayment(false));
-  }, [successParam, paypalSubscriptionId, router, isEs]);
+  }, [successParam, paypalSubscriptionId, router]);
 
   // Limpiar los params de la URL sin recargar
   useEffect(() => {
@@ -214,28 +158,8 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
   const activeSub = cancelled ? null : subscription;
   const activePlanSlug = activeSub?.plan_key ?? null;
   const statusInfo = activeSub
-    ? (STATUS_MAP[activeSub.status] ?? { label: { es: activeSub.status, en: activeSub.status }, className: 'text-stone-400' })
+    ? (STATUS_MAP[activeSub.status] ?? { label: { en: activeSub.status }, className: 'text-stone-400' })
     : null;
-
-  // ── Código de afiliado ─────────────────────────────────────────────────────
-
-  async function handleApplyCode() {
-    if (!affiliateInput.trim()) return;
-    setValidatingCode(true);
-    try {
-      const res = await fetch(`/api/affiliate/validate?code=${encodeURIComponent(affiliateInput.trim())}`);
-      const data = await res.json() as { valid: boolean; code?: string; discount_percent?: number; error?: string };
-      if (data.valid && data.code && data.discount_percent !== undefined) {
-        setAppliedCode({ code: data.code, discount_percent: data.discount_percent });
-        setAffiliateInput('');
-        toast.success(c.codeApplied(data.discount_percent));
-      } else {
-        toast.error(c.codeInvalid, { description: data.error ?? c.codeInvalidDesc });
-      }
-    } finally {
-      setValidatingCode(false);
-    }
-  }
 
   // ── Checkout ───────────────────────────────────────────────────────────────
 
@@ -256,7 +180,6 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
         body: JSON.stringify({
           plan:           plan.slug,
           interval:       apiInterval,
-          affiliate_code: appliedCode?.code,
         }),
       });
       const data = await res.json() as { url?: string; error?: string };
@@ -306,9 +229,6 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
     const base = interval === 'month'
       ? plan.price_monthly
       : Math.round((plan.price_annual / 12) * 100) / 100;
-    if (appliedCode?.discount_percent) {
-      return String(Math.round(base * (1 - appliedCode.discount_percent / 100) * 100) / 100);
-    }
     return String(base);
   }
 
@@ -356,7 +276,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
       {/* ── Confirmando pago de PayPal ── */}
       {confirmingPayment && (
         <div className="rounded-xl border border-zen-caribbean-green/30 bg-zen-surface/40 px-5 py-3 text-sm text-zen-anti-flash/80">
-          {isEs ? 'Confirmando tu pago con PayPal…' : 'Confirming your PayPal payment…'}
+          {'Confirming your PayPal payment…'}
         </div>
       )}
 
@@ -380,7 +300,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
               </span>
               {statusInfo && (
                 <span className={`text-xs font-medium ${statusInfo.className}`}>
-                  · {statusInfo.label[locale]}
+                  · {statusInfo.label.en}
                 </span>
               )}
             </div>
@@ -393,7 +313,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
                   {c.nextCharge}:{' '}
-                  {format(new Date(activeSub.current_period_end), c.dateFormat, { locale: isEs ? es : enUS })}
+                  {format(new Date(activeSub.current_period_end), c.dateFormat, { locale: enUS })}
                 </span>
               )}
             </div>
@@ -472,51 +392,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
         </div>
       </div>
 
-      {/* ── Código de afiliado (solo si no tiene suscripción activa) ── */}
-      {!activeSub && (
-        <div className="mt-4  mb-16">
-          {appliedCode ? (
-            <div
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium"
-              style={{ background: 'rgba(0,193,124,0.1)', border: '1px solid rgba(0,193,124,0.3)', color: '#00C17C' }}
-            >
-              <Tag className="w-4 h-4" />
-              {c.codeLabel} <span className="font-mono">{appliedCode.code}</span> {c.codeAppliedInline} · {appliedCode.discount_percent}% {c.off}
-              <button
-                onClick={() => setAppliedCode(null)}
-                className="ml-1 hover:opacity-70 transition-opacity"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2 max-w-sm">
-              <input
-                type="text"
-                value={affiliateInput}
-                onChange={(e) => setAffiliateInput(e.target.value.toUpperCase())}
-                onKeyDown={(e) => e.key === 'Enter' && void handleApplyCode()}
-                placeholder={c.codePlaceholder}
-                className="flex-1 px-3 py-2 text-sm rounded-lg text-zen-anti-flash font-mono placeholder:font-sans placeholder:normal-case"
-                style={{
-                  background:  '#002E21',
-                  border:      '1px solid rgba(255,255,255,0.1)',
-                  outline:     'none',
-                }}
-              />
-              <button
-                onClick={() => void handleApplyCode()}
-                disabled={validatingCode || !affiliateInput.trim()}
-                className="px-3 py-2 text-sm rounded-lg font-medium transition-colors disabled:opacity-40"
-                style={{ background: '#006A4E', color: '#F2F3F4', border: '1px solid #0F5132' }}
-              >
-                {validatingCode ? '...' : c.apply}
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
+      {/* H1 (2026-12-14): se quitó el campo "Have a discount code?": PayPal cobraba el precio completo aunque la UI mostrara el descuento. Vuelve con el Bloque A (afiliados). */}
       {/* ── Plan cards ── */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {plans.map((plan) => {
@@ -549,7 +425,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
                       : { background: '#002E21', color: '#3DBB8F', border: '1px solid #0F5132' }
                   }
                 >
-                  {plan.badge[locale]}
+                  {plan.badge.en}
                 </span>
               )}
 
@@ -573,7 +449,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
 
               {/* Features */}
               <ul className="space-y-2 flex-1 mb-5">
-                {plan.features[locale].map((f) => (
+                {plan.features.en.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
                     <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: '#00C17C' }} />
                     <span>{f}</span>

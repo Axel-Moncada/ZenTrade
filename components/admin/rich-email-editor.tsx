@@ -62,10 +62,10 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
   function handleLink() {
     const sel = window.getSelection()
     if (sel && !sel.isCollapsed) {
-      const url = prompt(lang === 'es' ? 'URL del enlace:' : 'Link URL:', 'https://')
+      const url = prompt(('Link URL:'), 'https://')
       if (url) exec('createLink', url)
     } else {
-      const text = prompt(lang === 'es' ? 'Texto del enlace:' : 'Link text:') ?? ''
+      const text = prompt(('Link text:')) ?? ''
       const url  = prompt('URL:', 'https://') ?? ''
       if (text && url) {
         insertHtml(`<a href="${url}" style="color:#007A4D;text-decoration:none;font-weight:500;">${text}</a>`)
@@ -79,8 +79,8 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
 
   function insertCTA() {
     const text = prompt(
-      lang === 'es' ? 'Texto del botón:' : 'Button text:',
-      lang === 'es' ? 'Ver más →' : 'Learn more →',
+      ('Button text:'),
+      ('Learn more →'),
     ) ?? ''
     if (!text) return
     const url = prompt('URL:', 'https://www.zen-trader.com/pricing') ?? ''
@@ -180,22 +180,22 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
             <Sep />
 
             {/* Links */}
-            <TBtn onMouseDown={handleLink} title={lang === 'es' ? 'Insertar enlace' : 'Insert link'}>
+            <TBtn onMouseDown={handleLink} title={'Insert link'}>
               <Link2 className="w-3.5 h-3.5" />
             </TBtn>
-            <TBtn onMouseDown={() => exec('unlink')} title={lang === 'es' ? 'Quitar enlace' : 'Remove link'}>
+            <TBtn onMouseDown={() => exec('unlink')} title={'Remove link'}>
               <Unlink className="w-3.5 h-3.5" />
             </TBtn>
 
             <Sep />
 
             {/* Blocks */}
-            <TBtn onMouseDown={insertDivider} title={lang === 'es' ? 'Línea divisoria' : 'Divider'}>
+            <TBtn onMouseDown={insertDivider} title={'Divider'}>
               <Minus className="w-3.5 h-3.5" />
             </TBtn>
             <TBtn
               onMouseDown={insertCTA}
-              title={lang === 'es' ? 'Botón CTA verde' : 'Green CTA button'}
+              title={'Green CTA button'}
               className="text-emerald-400 hover:bg-emerald-900/30 hover:text-emerald-300"
             >
               <span className="text-[10px] font-bold">BTN</span>
@@ -206,7 +206,7 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
             {/* Image */}
             <TBtn
               onMouseDown={() => fileInputRef.current?.click()}
-              title={uploading ? 'Subiendo…' : lang === 'es' ? 'Insertar imagen' : 'Insert image'}
+              title={uploading ? 'Subiendo…' : 'Insert image'}
               className={uploading ? 'opacity-40' : ''}
             >
               <ImageIcon className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
               className="hidden"
-              onChange={(e) => {
+              onChange={e => {
                 const file = e.target.files?.[0]
                 if (file) void uploadImage(file)
                 e.target.value = ''
@@ -270,11 +270,11 @@ export function RichEmailEditor({ value, onChange, disabled, placeholder, lang }
         <div className="px-4 py-2 border-t border-zen-forest/20 bg-[#0d1a14] text-xs text-zinc-600 flex justify-between">
           <span className="text-zinc-600">
             {htmlMode
-              ? (lang === 'es' ? 'Modo HTML — edición directa' : 'HTML mode — direct edit')
-              : (lang === 'es' ? 'Ctrl+V para pegar imágenes' : 'Ctrl+V to paste images')
+              ? (('HTML mode — direct edit'))
+              : (('Ctrl+V to paste images'))
             }
           </span>
-          <span>{charCount} {lang === 'es' ? 'caracteres' : 'chars'}</span>
+          <span>{charCount} {'chars'}</span>
         </div>
       </div>
     </>
@@ -295,7 +295,7 @@ function TBtn({
     <button
       type="button"
       title={title}
-      onMouseDown={(e) => { e.preventDefault(); onMouseDown() }}
+      onMouseDown={e => { e.preventDefault(); onMouseDown() }}
       className={cn(
         'w-8 h-8 rounded flex items-center justify-center text-zinc-300 transition-colors',
         'hover:bg-zinc-700 hover:text-white',

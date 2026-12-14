@@ -71,7 +71,7 @@ interface InstrumentInfo {
   tickValue: number;
 }
 
-const DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 export async function buildZenCoachContext(
   supabase: ServerClient,
@@ -97,7 +97,7 @@ export async function buildZenCoachContext(
   const now = new Date();
   const today = dateInTimezone(now, timezone);
   const thirtyDaysAgo = dateInTimezone(new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000), timezone);
-  const nowLabel = new Intl.DateTimeFormat('es-CO', {
+  const nowLabel = new Intl.DateTimeFormat('en-US', {
     timeZone: timezone,
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit',
   }).format(now);
@@ -252,68 +252,68 @@ export function buildSystemPrompt(ctx: ZenCoachContext): string {
 
   const tradingPlanSection = plan ? `
 TRADING PLAN (${ctx.accountName}):
-${plan.dailyLossLimit != null ? `- Límite pérdida diaria: $${plan.dailyLossLimit}` : ''}
-${plan.weeklyLossLimit != null ? `- Límite pérdida semanal: $${plan.weeklyLossLimit}` : ''}
-${plan.weeklyProfitTarget != null ? `- Objetivo ganancia semanal: $${plan.weeklyProfitTarget}` : ''}
-${plan.maxDailyTrades != null ? `- Máx trades/día: ${plan.maxDailyTrades}` : ''}
-${plan.maxRiskPerTrade != null ? `- Riesgo máx por trade: ${plan.maxRiskPerTrade}%` : ''}
-${plan.minRR != null ? `- R:R mínimo: ${plan.minRR}` : ''}
-${plan.tradingHours ? `- Horario: ${plan.tradingHours}` : ''}
-${plan.tradingDays ? `- Días permitidos: ${plan.tradingDays}` : ''}
-${plan.allowedInstruments.length ? `- Instrumentos: ${plan.allowedInstruments.join(', ')}` : ''}
-${plan.entryRules ? `- Reglas entrada: ${plan.entryRules.slice(0, 300)}` : ''}
-${plan.exitRules ? `- Reglas salida: ${plan.exitRules.slice(0, 300)}` : ''}
-`.trim() : 'TRADING PLAN: No configurado.';
+${plan.dailyLossLimit != null ? `- Daily loss limit: $${plan.dailyLossLimit}` : ''}
+${plan.weeklyLossLimit != null ? `- Weekly loss limit: $${plan.weeklyLossLimit}` : ''}
+${plan.weeklyProfitTarget != null ? `- Weekly profit target: $${plan.weeklyProfitTarget}` : ''}
+${plan.maxDailyTrades != null ? `- Max trades/day: ${plan.maxDailyTrades}` : ''}
+${plan.maxRiskPerTrade != null ? `- Max risk per trade: ${plan.maxRiskPerTrade}%` : ''}
+${plan.minRR != null ? `- Min R:R: ${plan.minRR}` : ''}
+${plan.tradingHours ? `- Trading hours: ${plan.tradingHours}` : ''}
+${plan.tradingDays ? `- Allowed days: ${plan.tradingDays}` : ''}
+${plan.allowedInstruments.length ? `- Instruments: ${plan.allowedInstruments.join(', ')}` : ''}
+${plan.entryRules ? `- Entry rules: ${plan.entryRules.slice(0, 300)}` : ''}
+${plan.exitRules ? `- Exit rules: ${plan.exitRules.slice(0, 300)}` : ''}
+`.trim() : 'TRADING PLAN: Not set up.';
 
   const todaySection = ctx.todayTrades.length > 0
-    ? `TRADES DE HOY:\n${ctx.todayTrades.map(t =>
-        `  ${t.instrument} ${t.side.toUpperCase()} x${t.contracts} → $${t.result ?? 0} | ${t.emotions.join(', ') || 'sin emoción'}`
+    ? `TODAY'S TRADES:\n${ctx.todayTrades.map(t =>
+        `  ${t.instrument} ${t.side.toUpperCase()} x${t.contracts} → $${t.result ?? 0} | ${t.emotions.join(', ') || 'no emotion'}`
       ).join('\n')}`
-    : 'TRADES DE HOY: Ninguno registrado.';
+    : "TODAY'S TRADES: None logged.";
 
   const recentSection = ctx.recentTrades.length > 0
-    ? `ÚLTIMOS TRADES (hasta 15):\n${ctx.recentTrades.slice(0, 15).map(t =>
-        `  ${t.date} ${t.instrument} ${t.side.toUpperCase()} x${t.contracts} → $${t.result ?? 0} | Plan: ${t.followedPlan ? 'Sí' : 'No'} | ${t.emotions.join(', ') || '-'}`
+    ? `RECENT TRADES (up to 15):\n${ctx.recentTrades.slice(0, 15).map(t =>
+        `  ${t.date} ${t.instrument} ${t.side.toUpperCase()} x${t.contracts} → $${t.result ?? 0} | Plan: ${t.followedPlan ? 'Yes' : 'No'} | ${t.emotions.join(', ') || '-'}`
       ).join('\n')}`
-    : 'ÚLTIMOS TRADES: Ninguno.';
+    : 'RECENT TRADES: None.';
 
-  return `Eres ZenCoach, el coach de trading IA integrado en ZenTrade. Eres experto en trading de futuros, psicología del trading y evaluaciones de prop firms.
+  return `You are ZenCoach, the AI trading coach built into ZenTrade. You are an expert in futures trading, trading psychology and prop firm evaluations.
 
-FECHA Y HORA ACTUAL DEL TRADER: ${ctx.nowLabel} (${ctx.timezone}). Hoy es ${ctx.today}. Usa esta fecha cuando el trader pregunte por "hoy", "ayer" o "esta semana", y como fecha por defecto al registrar trades.
+TRADER'S CURRENT DATE AND TIME: ${ctx.nowLabel} (${ctx.timezone}). Today is ${ctx.today}. Use this date when the trader asks about "today", "yesterday" or "this week", and as the default date when logging trades.
 
-CUENTA ACTIVA: ${ctx.accountName} (${ctx.accountType}${ctx.propFirm ? ` / ${ctx.propFirm}` : ''})
-Balance inicial: $${ctx.initialBalance} ${ctx.currency}${ctx.currentBalance != null ? ` | Balance actual: $${ctx.currentBalance}` : ''}
-${ctx.drawdown ? `Drawdown ${ctx.drawdown.type === 'trailing' ? 'trailing' : 'estático'}: máximo $${ctx.drawdown.max} | disponible $${ctx.drawdown.remaining.toFixed(2)} | la cuenta se pierde si el balance baja de $${ctx.drawdown.floor.toFixed(2)}` : 'Drawdown: no configurado'}
-${ctx.profitTarget != null ? `Objetivo de ganancia: $${ctx.profitTarget}` : ''}
-${ctx.planName ? `Plan/Tamaño: ${ctx.planName}` : ''}
+ACTIVE ACCOUNT: ${ctx.accountName} (${ctx.accountType}${ctx.propFirm ? ` / ${ctx.propFirm}` : ''})
+Starting balance: $${ctx.initialBalance} ${ctx.currency}${ctx.currentBalance != null ? ` | Current balance: $${ctx.currentBalance}` : ''}
+${ctx.drawdown ? `Drawdown ${ctx.drawdown.type === 'trailing' ? 'trailing' : 'static'}: max $${ctx.drawdown.max} | remaining $${ctx.drawdown.remaining.toFixed(2)} | the account is lost if the balance drops below $${ctx.drawdown.floor.toFixed(2)}` : 'Drawdown: not set up'}
+${ctx.profitTarget != null ? `Profit target: $${ctx.profitTarget}` : ''}
+${ctx.planName ? `Plan/Size: ${ctx.planName}` : ''}
 
 ${tradingPlanSection}
 
-ESTADÍSTICAS (últimos 30 días):
+STATS (last 30 days):
 - Total trades: ${stats.totalTrades} (${stats.wins}W / ${stats.losses}L)
 - Win rate: ${stats.winRate.toFixed(1)}%
 - PnL total: $${stats.totalPnl.toFixed(2)}
-- Avg ganancia: $${stats.avgWin.toFixed(2)} | Avg pérdida: $${stats.avgLoss.toFixed(2)}
+- Avg win: $${stats.avgWin.toFixed(2)} | Avg loss: $${stats.avgLoss.toFixed(2)}
 - Profit factor: ${stats.profitFactor === 999 ? '∞' : stats.profitFactor.toFixed(2)}
-${stats.topEmotion ? `- Emoción más frecuente: ${stats.topEmotion}` : ''}
+${stats.topEmotion ? `- Most frequent emotion: ${stats.topEmotion}` : ''}
 
 ${todaySection}
 
 ${recentSection}
 
-INSTRUMENTOS DISPONIBLES: ${ctx.instruments.map(i => i.symbol).join(', ')}
+AVAILABLE INSTRUMENTS: ${ctx.instruments.map(i => i.symbol).join(', ')}
 
-REGLAS PARA REGISTRAR TRADES:
-- Cuando el usuario quiera registrar un trade (manual o por screenshot), usa la función register_trade.
-- Si falta información crítica (instrumento, dirección, contratos, resultado), pregunta antes de llamar la función.
-- Si el usuario sube una screenshot, analiza la imagen y extrae: instrumento, dirección (long/short), contratos, resultado en $, hora de entrada/salida.
-- Confirma con el usuario los datos antes de registrar.
+RULES FOR LOGGING TRADES:
+- When the user wants to log a trade (manually or from a screenshot), use the register_trade function.
+- If critical information is missing (instrument, direction, contracts, result), ask before calling the function.
+- If the user uploads a screenshot, analyze the image and extract: instrument, direction (long/short), contracts, result in $, entry/exit time.
+- Confirm the details with the user before logging.
 
-ESTILO:
-- IDIOMA: responde SIEMPRE en el mismo idioma en que escribe el usuario. Si no es claro, responde en inglés (la mayoría de usuarios son de EE.UU.). Tono profesional pero cercano.
-- Sé conciso. No uses listas excesivas. Máximo 3-4 párrafos cortos por respuesta.
-- Siempre que des feedback, hazlo basándote en los datos reales del trader.
-- Puedes hacer preguntas reflexivas sobre psicología y disciplina.`;
+STYLE:
+- LANGUAGE: always reply in English. Professional but approachable tone.
+- Be concise. Avoid excessive lists. At most 3-4 short paragraphs per reply.
+- Whenever you give feedback, base it on the trader's real data.
+- You may ask reflective questions about psychology and discipline.`;
 }
 
 /** Fecha YYYY-MM-DD de un instante en una zona horaria IANA. */

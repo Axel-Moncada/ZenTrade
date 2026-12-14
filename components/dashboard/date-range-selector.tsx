@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DateRange, DateRangePreset } from '@/types/dashboard';
 import { Calendar } from 'lucide-react';
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface DateRangeSelectorProps {
   value: DateRange;
@@ -17,7 +16,6 @@ interface DateRangeSelectorProps {
 }
 
 export function DateRangeSelector({ value, onChange, compact = false }: DateRangeSelectorProps) {
-  const { tr } = useTr();
   const [preset, setPreset] = useState<DateRangePreset>('30d');
   const [showCustom, setShowCustom] = useState(false);
   const [customStart, setCustomStart] = useState('');
@@ -41,23 +39,23 @@ export function DateRangeSelector({ value, onChange, compact = false }: DateRang
       onChange({
         startDate: customStart,
         endDate: customEnd,
-        label: tr('Personalizado', 'Custom')
+        label: 'Custom'
       });
     }
   };
 
   if (compact) {
     return (
-      <Select value={preset} onValueChange={(v) => handlePresetChange(v as DateRangePreset)}>
+      <Select value={preset} onValueChange={v => handlePresetChange(v as DateRangePreset)}>
         <SelectTrigger className="w-9 h-9 p-0 justify-center rounded-lg border-zen-caribbean-green/40 bg-transparent [&>svg:last-child]:hidden">
           <Calendar className="h-4 w-4 text-zen-caribbean-green" />
         </SelectTrigger>
         <SelectContent className="text-zen-caribbean-green bg-zen-dark-green border-zen-dark-green">
-          <SelectItem value="7d" className="hover:bg-zen-rich-black">{tr("Últimos 7 días", "Last 7 days")}</SelectItem>
-          <SelectItem value="30d" className="hover:bg-zen-rich-black">{tr("Últimos 30 días", "Last 30 days")}</SelectItem>
-          <SelectItem value="90d" className="hover:bg-zen-rich-black">{tr("Últimos 90 días", "Last 90 days")}</SelectItem>
-          <SelectItem value="thisMonth" className="hover:bg-zen-rich-black">{tr("Este mes", "This month")}</SelectItem>
-          <SelectItem value="custom" className="hover:bg-zen-rich-black">{tr("Personalizado", "Custom")}</SelectItem>
+          <SelectItem value="7d" className="hover:bg-zen-rich-black">{"Last 7 days"}</SelectItem>
+          <SelectItem value="30d" className="hover:bg-zen-rich-black">{"Last 30 days"}</SelectItem>
+          <SelectItem value="90d" className="hover:bg-zen-rich-black">{"Last 90 days"}</SelectItem>
+          <SelectItem value="thisMonth" className="hover:bg-zen-rich-black">{"This month"}</SelectItem>
+          <SelectItem value="custom" className="hover:bg-zen-rich-black">{"Custom"}</SelectItem>
         </SelectContent>
       </Select>
     );
@@ -67,38 +65,38 @@ export function DateRangeSelector({ value, onChange, compact = false }: DateRang
     <div className="flex items-center gap-3">
       <Calendar className="h-5 w-5 hover:bg-zen-rich-black" />
 
-      <Select value={preset} onValueChange={(v) => handlePresetChange(v as DateRangePreset)}>
+      <Select value={preset} onValueChange={v => handlePresetChange(v as DateRangePreset)}>
         <SelectTrigger className="w-[180px]">
-          <SelectValue placeholder={tr("Seleccionar periodo", "Select period")} />
+          <SelectValue placeholder={"Select period"} />
         </SelectTrigger>
         <SelectContent className="text-zen-caribbean-green bg-zen-dark-green border-zen-dark-green">
-          <SelectItem value="7d" className="hover:bg-zen-rich-black">{tr("Últimos 7 días", "Last 7 days")}</SelectItem>
-          <SelectItem value="30d" className="hover:bg-zen-rich-black">{tr("Últimos 30 días", "Last 30 days")}</SelectItem>
-          <SelectItem value="90d" className="hover:bg-zen-rich-black">{tr("Últimos 90 días", "Last 90 days")}</SelectItem>
-          <SelectItem value="thisMonth" className="hover:bg-zen-rich-black">{tr("Este mes", "This month")}</SelectItem>
-          <SelectItem value="custom" className="hover:bg-zen-rich-black">{tr("Personalizado", "Custom")}</SelectItem>
+          <SelectItem value="7d" className="hover:bg-zen-rich-black">{"Last 7 days"}</SelectItem>
+          <SelectItem value="30d" className="hover:bg-zen-rich-black">{"Last 30 days"}</SelectItem>
+          <SelectItem value="90d" className="hover:bg-zen-rich-black">{"Last 90 days"}</SelectItem>
+          <SelectItem value="thisMonth" className="hover:bg-zen-rich-black">{"This month"}</SelectItem>
+          <SelectItem value="custom" className="hover:bg-zen-rich-black">{"Custom"}</SelectItem>
         </SelectContent>
       </Select>
 
       {showCustom && (
         <div className="flex items-center gap-2">
           <div className="flex flex-col gap-1">
-            <Label htmlFor="start-date" className="text-xs">{tr("Desde", "From")}</Label>
+            <Label htmlFor="start-date" className="text-xs">{"From"}</Label>
             <Input
               id="start-date"
               type="date"
               value={customStart}
-              onChange={(e) => setCustomStart(e.target.value)}
+              onChange={e => setCustomStart(e.target.value)}
               className="w-[150px]"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="end-date" className="text-xs">{tr("Hasta", "To")}</Label>
+            <Label htmlFor="end-date" className="text-xs">{"To"}</Label>
             <Input
               id="end-date"
               type="date"
               value={customEnd}
-              onChange={(e) => setCustomEnd(e.target.value)}
+              onChange={e => setCustomEnd(e.target.value)}
               className="w-[150px]"
             />
           </div>
@@ -107,7 +105,7 @@ export function DateRangeSelector({ value, onChange, compact = false }: DateRang
             disabled={!customStart || !customEnd}
             className="mt-5"
           >
-            {tr("Aplicar", "Apply")}
+            {"Apply"}
           </Button>
         </div>
       )}
@@ -128,20 +126,20 @@ function getDateRangeFromPreset(preset: DateRangePreset): DateRange {
   switch (preset) {
     case '7d':
       startDate = formatDateToISO(subtractDays(today, 7));
-      label = 'Últimos 7 días';
+      label = 'Last 7 days';
       break;
     case '30d':
       startDate = formatDateToISO(subtractDays(today, 30));
-      label = 'Últimos 30 días';
+      label = 'Last 30 days';
       break;
     case '90d':
       startDate = formatDateToISO(subtractDays(today, 90));
-      label = 'Últimos 90 días';
+      label = 'Last 90 days';
       break;
     case 'thisMonth':
       const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
       startDate = formatDateToISO(firstDay);
-      label = 'Este mes';
+      label = 'This month';
       break;
     default:
       startDate = endDate;

@@ -75,7 +75,7 @@ export function detectRevengeTradingPatterns(
     patterns.push({
       type: "quick_reentry",
       tradeIds: quickReentryIds,
-      description: "Reentrada en menos de 30 min después de una pérdida",
+      description: "Re-entry within 30 min of a loss",
     });
   }
 
@@ -108,7 +108,7 @@ export function detectRevengeTradingPatterns(
     patterns.push({
       type: "consecutive_losses",
       tradeIds: consecutiveLossIds,
-      description: `${consecutiveLossIds.length} pérdidas consecutivas — posible trading emocional`,
+      description: `${consecutiveLossIds.length} consecutive losses — possible emotional trading`,
     });
   }
 

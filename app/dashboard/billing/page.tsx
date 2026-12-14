@@ -9,10 +9,10 @@ export type PlanConfig = {
   name: string;
   price_monthly: number;
   price_annual: number;
-  features: { es: string[]; en: string[] };
+  features: { en: string[] };
   highlight?: boolean;
   disabled?: boolean;
-  badge?: { es: string; en: string };
+  badge?: { en: string };
 };
 
 export type ActiveSubscription = {
@@ -31,17 +31,8 @@ const PLAN_CONFIGS: PlanConfig[] = [
     name: 'Starter',
     price_monthly: 9,
     price_annual:  84,
-    badge: { es: 'Ideal para Empezar', en: 'Best to Start' },
+    badge: { en: 'Best to Start' },
     features: {
-      es: [
-        '2 cuentas de trading',
-        'Registro manual de trades ilimitado',
-        'Dashboard: Win Rate, PnL, Drawdown en tiempo real',
-        'Calendario mensual de trades',
-        'Export CSV de todos tus trades',
-        'Seguimiento de reglas por cuenta (drawdown, límite diario)',
-        'Soporte por email',
-      ],
       en: [
         '2 trading accounts',
         'Unlimited manual trade logging',
@@ -59,19 +50,8 @@ const PLAN_CONFIGS: PlanConfig[] = [
     price_monthly: 29,
     price_annual:  249,
     highlight: true,
-    badge: { es: 'Lo Más Popular', en: 'Most Popular' },
+    badge: { en: 'Most Popular' },
     features: {
-      es: [
-        'Cuentas ilimitadas',
-        'Import CSV automático (Rithmic, NinjaTrader, Tradovate)',
-        'Dashboard analítico completo — profit factor, R:R, consistency score',
-        'Equity curve con overlay de drawdown límite',
-        'Calendario emocional con tags y notas por día',
-        'Filtros avanzados por instrumento, sesión, setup y emoción',
-        'Trading Plan estructurado por cuenta',
-        'Export CSV, PDF y Excel ilimitado',
-        'Soporte prioritario',
-      ],
       en: [
         'Unlimited accounts',
         'CSV import (Rithmic, NinjaTrader, Tradovate)',
@@ -90,18 +70,8 @@ const PLAN_CONFIGS: PlanConfig[] = [
     name: 'ZenMode',
     price_monthly: 59,
     price_annual:  499,
-    badge: { es: 'Para Traders Serios', en: 'For Serious Traders' },
+    badge: { en: 'For Serious Traders' },
     features: {
-      es: [
-        'Todo lo de Professional incluido',
-        'Copiloto de Disciplina en vivo durante tu sesión',
-        'ZenCoach — tu coach de trading IA (chat diario con contexto completo)',
-        'Registro de trades por screenshot vía ZenCoach',
-        'Detección de revenge trading en tiempo real',
-        'Reporte semanal de trading generado con IA',
-        'Radar de mercado semanal con eventos de alto impacto (IA)',
-        'Soporte dedicado',
-      ],
       en: [
         'Everything in Professional',
         'Live Discipline Copilot during your session',

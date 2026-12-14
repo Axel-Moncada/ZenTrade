@@ -64,17 +64,17 @@ export async function generateWeeklyAnalysis(data: WeeklyTradeData): Promise<str
   const emotionLines = data.emotionStats.length > 0
     ? data.emotionStats
         .slice(0, 5)
-        .map(e => `  - ${e.emotion}: ${e.count} trades, PnL promedio $${e.avgPnl.toFixed(2)} (${e.wins}W/${e.losses}L)`)
+        .map(e => `  - ${e.emotion}: ${e.count} trades, avg PnL $${e.avgPnl.toFixed(2)} (${e.wins}W/${e.losses}L)`)
         .join("\n")
-    : "  (sin datos de emociones)";
+    : "  (no emotion data)";
 
   // Horas — top 3 mejores y peores
   const sortedByPnl = [...data.hourStats].sort((a, b) => b.avgPnl - a.avgPnl);
   const bestHours = sortedByPnl.slice(0, 3).map(h => `${h.hour}:00 (avg $${h.avgPnl.toFixed(2)})`).join(", ");
   const worstHours = sortedByPnl.slice(-3).reverse().map(h => `${h.hour}:00 (avg $${h.avgPnl.toFixed(2)})`).join(", ");
   const hourLines = data.hourStats.length > 0
-    ? `  Mejores horas: ${bestHours}\n  Peores horas: ${worstHours}`
-    : "  (sin datos de horario)";
+    ? `  Best hours: ${bestHours}\n  Worst hours: ${worstHours}`
+    : "  (no time-of-day data)";
 
   // Trading plan
   const planSection = buildTradingPlanSection(data.tradingPlan);

@@ -18,8 +18,6 @@ import {
 } from '@/components/ui/select'
 
 import { detectDateOrder, normalizeCsvDate } from '@/lib/utils/csv-date'
-import { useI18n } from '@/lib/i18n/context'
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface ImportCSVProps {
   accountId: string
@@ -117,13 +115,11 @@ const PLATFORM_VERIFIED: Record<PlatformType, boolean> = {
 }
 
 export function ImportCSV({ accountId, initialBalance, onImportSuccess }: ImportCSVProps) {
-  const { tr } = useTr()
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [parsedData, setParsedData] = useState<ParsedTrade[]>([])
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformType>('custom')
-  const { locale } = useI18n()
 
   // Función para normalizar el lado (long/short)
   const normalizeSide = (sideStr: string): string => {
@@ -199,7 +195,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
       window.URL.revokeObjectURL(url)
       document.body.removeChild(a)
     } catch (err) {
-      setError(tr('Error al descargar la plantilla', 'Could not download the template'))
+      setError('Could not download the template')
     }
   }
 
@@ -216,9 +212,9 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
       Papa.parse(file, {
         header: false, // No usar headers automáticos
         skipEmptyLines: true,
-        complete: (results) => {
+        complete: results => {
           if (results.errors.length > 0) {
-            setError(tr('Error al parsear el archivo CSV', 'Could not read the CSV file'))
+            setError('Could not read the CSV file')
             return
           }
 
@@ -310,19 +306,19 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
           console.log('Parsed trades:', allTrades.length)
           
           if (allTrades.length === 0) {
-            setError(tr('No se encontraron trades válidos en el archivo de Rithmic. Verifica que el archivo tenga el formato correcto.', 'No valid trades found in the Rithmic file. Make sure it is the right export format.'))
+            setError('No valid trades found in the Rithmic file. Make sure it is the right export format.')
             return
           }
           
           if (allTrades.length > 50) {
-            setError(tr('El archivo contiene más de 50 trades (máximo permitido)', 'The file has more than 50 trades (the maximum per import)'))
+            setError('The file has more than 50 trades (the maximum per import)')
             return
           }
           
           setParsedData(allTrades)
         },
-        error: (error) => {
-          setError(`${tr('Error al leer el archivo', 'Could not read the file')}: ${error.message}`)
+        error: error => {
+          setError(`${'Could not read the file'}: ${error.message}`)
         },
       })
       return
@@ -332,20 +328,20 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
-      complete: (results) => {
+      complete: results => {
         if (results.errors.length > 0) {
-          setError(tr('Error al parsear el archivo CSV', 'Could not read the CSV file'))
+          setError('Could not read the CSV file')
           return
         }
 
         const trades = results.data as any[]
         if (trades.length === 0) {
-          setError(tr('El archivo no contiene datos', 'The file is empty'))
+          setError('The file is empty')
           return
         }
 
         if (trades.length > 50) {
-          setError(tr('El archivo contiene más de 50 trades (máximo permitido)', 'The file has more than 50 trades (the maximum per import)'))
+          setError('The file has more than 50 trades (the maximum per import)')
           return
         }
 
@@ -368,17 +364,14 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
         
         // Validar campos requeridos (Rithmic detecta instrument del archivo)
         const missingFields = []
-        if (!dateField) missingFields.push(tr('Fecha', 'Date'))
-        if (!instrumentField) missingFields.push(tr('Instrumento', 'Instrument'))
-        if (!sideField) missingFields.push(tr('Lado (Long/Short)', 'Side (Long/Short)'))
-        if (!contractsField) missingFields.push(tr('Contratos', 'Contracts'))
-        if (!resultField) missingFields.push(tr('Resultado/Profit', 'Result/Profit'))
+        if (!dateField) missingFields.push('Date')
+        if (!instrumentField) missingFields.push('Instrument')
+        if (!sideField) missingFields.push('Side (Long/Short)')
+        if (!contractsField) missingFields.push('Contracts')
+        if (!resultField) missingFields.push('Result/Profit')
 
         if (missingFields.length > 0) {
-          setError(tr(
-          `No se encontraron los siguientes campos requeridos: ${missingFields.join(', ')}. Verifica que seleccionaste la plataforma correcta.`,
-          `Missing required columns: ${missingFields.join(', ')}. Make sure you picked the right platform.`
-        ))
+          setError(`Missing required columns: ${missingFields.join(', ')}. Make sure you picked the right platform.`)
           return
         }
 
@@ -452,26 +445,24 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
           .filter(trade => trade !== null) as ParsedTrade[]
 
         if (mappedTrades.length === 0) {
-          setError(tr('No se encontraron trades válidos. Verifica que las columnas de Resultado y Contratos no estén vacías.', 'No valid trades found. Make sure the Result and Contracts columns are not empty.'))
+          setError('No valid trades found. Make sure the Result and Contracts columns are not empty.')
           return
         }
 
         const skippedCount = trades.length - mappedTrades.length
         if (invalidDateRows > 0) {
-          setError(locale === 'es'
-            ? `Se omitieron ${invalidDateRows} trade(s) con una fecha inválida. Revisa la columna de fecha del CSV.`
-            : `Skipped ${invalidDateRows} trade(s) with an invalid date. Check the date column in your CSV.`)
+          setError((`Skipped ${invalidDateRows} trade(s) with an invalid date. Check the date column in your CSV.`))
         } else if (skippedCount > 0) {
-          setError(tr(`Se omitieron ${skippedCount} trade(s) con valores vacíos en Resultado o Contratos.`, `Skipped ${skippedCount} trade(s) with an empty Result or Contracts value.`))
+          setError(`Skipped ${skippedCount} trade(s) with an empty Result or Contracts value.`)
         }
 
         setParsedData(mappedTrades)
       },
-      error: (error) => {
-        setError(`${tr('Error al leer el archivo', 'Could not read the file')}: ${error.message}`)
+      error: error => {
+        setError(`${'Could not read the file'}: ${error.message}`)
       },
     })
-  }, [selectedPlatform, locale])
+  }, [selectedPlatform])
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
@@ -553,18 +544,18 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
       console.log('Data recibida:', data)
 
       if (!response.ok) {
-        throw new Error(data.error || 'Error al importar')
+        throw new Error(data.error || 'Import failed')
       }
 
-      setSuccess(tr(`Se importaron ${data.imported} trades exitosamente`, `${data.imported} trades imported successfully`))
+      setSuccess(`${data.imported} trades imported successfully`)
       setParsedData([])
       onImportSuccess()
     } catch (err: any) {
       console.error('Error en handleImport:', err)
       if (err.name === 'AbortError') {
-        setError(tr('La importación tardó demasiado tiempo (timeout). Intenta con menos trades o verifica que el servidor esté corriendo.', 'The import timed out. Try again with fewer trades.'))
+        setError('The import timed out. Try again with fewer trades.')
       } else {
-        setError(err.message || 'Error desconocido al importar')
+        setError(err.message || 'Unknown import error')
       }
     } finally {
       setIsUploading(false)
@@ -578,15 +569,15 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
         <div className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="platform" className="text-zen-anti-flash font-semibold">
-              {tr("Plataforma de Trading", "Trading Platform")}
+              {"Trading Platform"}
             </Label>
             <p className="text-sm text-zen-text-muted">
-              {tr("Selecciona la plataforma desde donde exportaste tu CSV. Esto permite mapear automáticamente las columnas correctas.", "Pick the platform you exported your CSV from so we can map the columns automatically.")}
+              {"Pick the platform you exported your CSV from so we can map the columns automatically."}
             </p>
           </div>
-          <Select value={selectedPlatform} onValueChange={(value) => setSelectedPlatform(value as PlatformType)}>
+          <Select value={selectedPlatform} onValueChange={value => setSelectedPlatform(value as PlatformType)}>
             <SelectTrigger id="platform" className="w-full bg-zen-rich-black border-zen-border-soft text-zen-anti-flash">
-              <SelectValue placeholder={tr("Selecciona una plataforma", "Select a platform")} />
+              <SelectValue placeholder={"Select a platform"} />
             </SelectTrigger>
             <SelectContent className="bg-zen-rich-black border-zen-border-soft">
               {(Object.keys(PLATFORM_LABELS) as PlatformType[]).map((platform) => (
@@ -619,9 +610,9 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
         <Card className="p-4 border-zen-forest/40 bg-zen-surface/60">
           <div className="flex items-center justify-between">
             <div className="space-y-1">
-              <h3 className="font-semibold text-zen-anti-flash">{tr("Plantilla CSV", "CSV Template")}</h3>
+              <h3 className="font-semibold text-zen-anti-flash">{"CSV Template"}</h3>
               <p className="text-sm text-zen-text-muted">
-                {tr("Descarga la plantilla ZenTrade si quieres usar nuestro formato custom", "Download the ZenTrade template to use our own format")}
+                {"Download the ZenTrade template to use our own format"}
               </p>
             </div>
             <Button 
@@ -630,7 +621,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
               className="gap-2 border-zen-caribbean-green text-zen-caribbean-green hover:bg-zen-caribbean-green hover:text-zen-rich-black"
             >
               <Download className="h-4 w-4" />
-              {tr("Descargar plantilla", "Download template")}
+              {"Download template"}
             </Button>
           </div>
         </Card>
@@ -650,10 +641,10 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
           <input {...getInputProps()} />
           <Upload className="h-12 w-12 mx-auto mb-4 text-zen-text-muted" />
           <p className="text-lg font-semibold text-zen-anti-flash mb-2">
-            {isDragActive ? tr('Suelta el archivo aquí', 'Drop the file here') : tr('Arrastra un archivo CSV o haz clic', 'Drag a CSV file here or click')}
+            {isDragActive ? 'Drop the file here' : 'Drag a CSV file here or click'}
           </p>
           <p className="text-sm text-zen-text-muted">
-            {tr("Máximo 50 trades por importación", "Up to 50 trades per import")}
+            {"Up to 50 trades per import"}
           </p>
         </div>
       </Card>
@@ -665,7 +656,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
             <div className="flex items-center gap-2">
               <FileText className="h-5 w-5 text-zen-caribbean-green" />
               <h3 className="text-lg font-semibold text-zen-anti-flash">
-                {parsedData.length} trades listos para importar
+                {parsedData.length} trades ready to import
               </h3>
             </div>
             <Button
@@ -676,12 +667,12 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
               {isUploading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  {tr("Importando...", "Importing...")}
+                  {"Importing..."}
                 </>
               ) : (
                 <>
                   <Upload className="h-4 w-4" />
-                  {tr("Importar trades", "Import trades")}
+                  {"Import trades"}
                 </>
               )}
             </Button>
@@ -689,12 +680,12 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
 
           {/* Balance esperado - SIMPLIFICADO */}
           <div className="bg-zen-surface/80 border border-zen-border-soft rounded-lg p-5 mb-5">
-            <h4 className="text-sm font-medium text-zen-text-muted mb-4">{tr("Verifica que coincida con tu cuenta", "Check that it matches your account")}</h4>
+            <h4 className="text-sm font-medium text-zen-text-muted mb-4">{"Check that it matches your account"}</h4>
             
             <div className="space-y-3">
               {/* Balance inicial */}
               <div className="flex justify-between items-center">
-                <span className="text-sm text-zen-text-muted">{tr("Balance inicial", "Starting balance")}</span>
+                <span className="text-sm text-zen-text-muted">{"Starting balance"}</span>
                 <span className="text-base font-medium text-zen-anti-flash">
                   ${initialBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
@@ -735,8 +726,8 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
               <div className="bg-zen-surface-elevated rounded-md p-4">
                 <div className="flex justify-between items-center">
                   <div>
-                    <span className="text-sm font-semibold text-zen-anti-flash block">{tr("Balance final esperado", "Expected ending balance")}</span>
-                    <span className="text-xs text-zen-text-muted">{tr("Este valor debe coincidir con tu cuenta", "This should match your account")}</span>
+                    <span className="text-sm font-semibold text-zen-anti-flash block">{"Expected ending balance"}</span>
+                    <span className="text-xs text-zen-text-muted">{"This should match your account"}</span>
                   </div>
                   <span className={`text-2xl font-bold ${
                     (() => {
@@ -769,7 +760,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
           {/* Stats cards */}
           <div className="grid grid-cols-2 gap-4 mb-5">
             <div className="bg-zen-surface/60 border border-zen-border-soft rounded-lg p-4">
-              <div className="text-sm text-zen-text-muted mb-1">{tr("Ganadores", "Winners")}</div>
+              <div className="text-sm text-zen-text-muted mb-1">{"Winners"}</div>
               <div className="text-2xl font-semibold text-zen-caribbean-green">
                 {parsedData.filter((t, index) => {
                   let finalResult = typeof t.result === 'number' ? t.result : parseFloat(t.result.toString())
@@ -792,7 +783,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
               </div>
             </div>
             <div className="bg-zen-surface/60 border border-zen-border-soft rounded-lg p-4">
-              <div className="text-sm text-zen-text-muted mb-1">{tr("Perdedores", "Losers")}</div>
+              <div className="text-sm text-zen-text-muted mb-1">{"Losers"}</div>
               <div className="text-2xl font-semibold text-zen-danger">
                 {parsedData.filter((t, index) => {
                   let finalResult = typeof t.result === 'number' ? t.result : parseFloat(t.result.toString())
@@ -818,7 +809,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
 
           {/* Preview de trades */}
           <div className="space-y-2 max-h-64 overflow-y-auto">
-            <p className="text-xs text-zen-text-muted mb-2">{tr("Vista previa de los primeros trades:", "Preview of the first trades:")}</p>
+            <p className="text-xs text-zen-text-muted mb-2">{"Preview of the first trades:"}</p>
             {parsedData.slice(0, 5).map((trade, index) => {
               let finalResult = typeof trade.result === 'number' ? trade.result : parseFloat(trade.result.toString())
               
@@ -851,7 +842,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
             })}
             {parsedData.length > 5 && (
               <p className="text-sm text-zen-text-muted text-center pt-2">
-                ... {tr("y", "and")} {parsedData.length - 5} {tr("trades más", "more trades")}
+                ... {"and"} {parsedData.length - 5} {"more trades"}
               </p>
             )}
           </div>

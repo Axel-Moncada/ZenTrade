@@ -14,28 +14,27 @@ const PLAN_NAME_MAP: Record<string, string> = {
   zenmode: "ZenMode",
 };
 
-type Step = { label: { es: string; en: string }; href: string };
+type Step = { label: { en: string }; href: string };
 
 const PLAN_NEXT_STEPS: Record<string, Step[]> = {
   starter: [
-    { label: { es: "Crear tu segunda cuenta de trading", en: "Add your second trading account" }, href: "/dashboard/accounts/new" },
-    { label: { es: "Registrar tu primer trade", en: "Log your first trade" }, href: "/dashboard/trades" },
-    { label: { es: "Ver tu dashboard", en: "Open your dashboard" }, href: "/dashboard" },
+    { label: { en: "Add your second trading account" }, href: "/dashboard/accounts/new" },
+    { label: { en: "Log your first trade" }, href: "/dashboard/trades" },
+    { label: { en: "Open your dashboard" }, href: "/dashboard" },
   ],
   pro: [
-    { label: { es: "Importar trades desde CSV", en: "Import trades from CSV" }, href: "/dashboard/trades/import" },
-    { label: { es: "Crear tu Trading Plan PDF", en: "Build your trading plan PDF" }, href: "/dashboard/trading-plan" },
-    { label: { es: "Explorar el dashboard analítico", en: "Explore the analytics dashboard" }, href: "/dashboard" },
+    { label: { en: "Import trades from CSV" }, href: "/dashboard/trades/import" },
+    { label: { en: "Build your trading plan PDF" }, href: "/dashboard/trading-plan" },
+    { label: { en: "Explore the analytics dashboard" }, href: "/dashboard" },
   ],
   zenmode: [
-    { label: { es: "Iniciar una sesión con el Copiloto", en: "Start a session with the Copilot" }, href: "/dashboard/live-session" },
-    { label: { es: "Configurar tu Trading Plan", en: "Set up your trading plan" }, href: "/dashboard/trading-plan" },
-    { label: { es: "Explorar el dashboard analítico", en: "Explore the analytics dashboard" }, href: "/dashboard" },
+    { label: { en: "Start a session with the Copilot" }, href: "/dashboard/live-session" },
+    { label: { en: "Set up your trading plan" }, href: "/dashboard/trading-plan" },
+    { label: { en: "Explore the analytics dashboard" }, href: "/dashboard" },
   ],
 };
 
 const COPY = {
-  es: { welcome: "Bienvenido al plan", success: "{c.success}", active: "{c.active}", billing: "{c.billing}" },
   en: { welcome: "Welcome to", success: "Payment successful!", active: "Your subscription is active. Where do you want to start?", billing: "Go to Billing" },
 } as const;
 
@@ -47,7 +46,7 @@ interface Props {
 export function CheckoutSuccessModal({ subscription, onClose }: Props) {
   const fired = useRef(false);
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
 
   useEffect(() => {
     if (fired.current) return;
@@ -112,7 +111,7 @@ export function CheckoutSuccessModal({ subscription, onClose }: Props) {
             border: "1px solid rgba(0,193,124,0.4)",
             boxShadow: "0 0 60px rgba(0,193,124,0.2), 0 24px 48px rgba(0,0,0,0.5)",
           }}
-          onClick={(e) => e.stopPropagation()}
+          onClick={e => e.stopPropagation()}
         >
           {/* Glow superior */}
           <div
@@ -183,11 +182,11 @@ export function CheckoutSuccessModal({ subscription, onClose }: Props) {
                     background: "rgba(0,193,124,0.07)",
                     border: "1px solid rgba(0,193,124,0.15)",
                   }}
-                  onMouseEnter={(e) => {
+                  onMouseEnter={e => {
                     (e.currentTarget as HTMLElement).style.background = "rgba(0,193,124,0.14)";
                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,193,124,0.35)";
                   }}
-                  onMouseLeave={(e) => {
+                  onMouseLeave={e => {
                     (e.currentTarget as HTMLElement).style.background = "rgba(0,193,124,0.07)";
                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,193,124,0.15)";
                   }}
@@ -200,7 +199,7 @@ export function CheckoutSuccessModal({ subscription, onClose }: Props) {
                       {i + 1}
                     </span>
                     <span className="text-white/80 group-hover:text-white transition-colors">
-                      {step.label[locale]}
+                      {step.label.en}
                     </span>
                   </span>
                   <ArrowRight className="h-4 w-4 text-zen-caribbean-green/60 group-hover:text-zen-caribbean-green transition-colors shrink-0" />
@@ -218,8 +217,8 @@ export function CheckoutSuccessModal({ subscription, onClose }: Props) {
                 onClick={onClose}
                 className="w-full rounded-xl py-3 text-sm font-semibold transition-colors"
                 style={{ background: "#00C17C", color: "#001B1F" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#00A86B")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "#00C17C")}
+                onMouseEnter={e => ((e.currentTarget as HTMLElement).style.background = "#00A86B")}
+                onMouseLeave={e => ((e.currentTarget as HTMLElement).style.background = "#00C17C")}
               >
                 {c.billing}
               </button>

@@ -41,13 +41,9 @@ const LOGO_URL = 'https://rsunvtanukainhbtnmlu.supabase.co/storage/v1/object/pub
 const APP_URL = 'https://www.zen-trader.com'
 
 function buildPreviewHtml(body: string, subject: string, lang: Lang): string {
-  const footerText = lang === 'es'
-    ? 'Estás recibiendo este email porque te suscribiste a ZenTrade.'
-    : "You're receiving this email because you subscribed to ZenTrade."
-  const unsubText = lang === 'es' ? 'Cancelar suscripción' : 'Unsubscribe'
-  const placeholder = lang === 'es'
-    ? '<p style="color:#9EADA6;font-style:italic;">El cuerpo del email aparecerá aquí…</p>'
-    : '<p style="color:#9EADA6;font-style:italic;">Email body will appear here…</p>'
+  const footerText = "You're receiving this email because you subscribed to ZenTrade."
+  const unsubText = 'Unsubscribe'
+  const placeholder = '<p style="color:#9EADA6;font-style:italic;">Email body will appear here…</p>'
 
   return `<!DOCTYPE html>
 <html>
@@ -190,8 +186,8 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
     }
   }
 
-  const currentBody = lang === 'es' ? data.body_html_es : data.body_html_en
-  const currentSubject = lang === 'es' ? data.subject_es : data.subject_en
+  const currentBody = data.body_html_en
+  const currentSubject = data.subject_en
 
   return (
     <div className="space-y-6">
@@ -224,7 +220,7 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
               <Select
                 disabled={isSent}
                 value={data.type}
-                onValueChange={(v) => setField('type', v as EmailData['type'])}
+                onValueChange={v => setField('type', v as EmailData['type'])}
               >
                 <SelectTrigger className="bg-zen-surface border-zen-border-soft text-zen-anti-flash">
                   <SelectValue />
@@ -250,7 +246,7 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
               <Select
                 disabled={isSent}
                 value={data.audience}
-                onValueChange={(v) => setField('audience', v as EmailData['audience'])}
+                onValueChange={v => setField('audience', v as EmailData['audience'])}
               >
                 <SelectTrigger className="bg-zen-surface border-zen-border-soft text-zen-anti-flash">
                   <SelectValue />
@@ -334,7 +330,7 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
         <div className="lg:col-span-2 space-y-4">
           {/* Language tabs */}
           <div className="flex items-center gap-1 p-1 rounded-lg bg-zen-surface/60 w-fit">
-            {(['es', 'en'] as Lang[]).map(l => (
+            {(['en'] as Lang[]).map(l => (
               <button
                 key={l}
                 onClick={() => setLang(l)}
@@ -346,7 +342,7 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
                 )}
               >
                 <Globe className="w-3.5 h-3.5" />
-                {l === 'es' ? 'Español' : 'English'}
+                {'English'}
               </button>
             ))}
             <button
@@ -368,7 +364,7 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
             <div className="rounded-xl overflow-hidden border border-zen-forest/30 bg-[#0D1117]" style={{ height: '70vh' }}>
               <div className="px-4 py-2 bg-[#161B27] border-b border-zen-forest/20 flex items-center gap-2 text-xs text-zinc-500">
                 <FileText className="w-3.5 h-3.5" />
-                Vista previa del email ({lang === 'es' ? 'Español' : 'English'})
+                Vista previa del email ({'English'})
               </div>
               <iframe
                 srcDoc={buildPreviewHtml(currentBody, currentSubject, lang)}
@@ -382,14 +378,14 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
               {/* Subject */}
               <div className="p-4 rounded-xl border border-zen-forest/20 bg-zen-surface/40">
                 <Label className="text-xs text-zinc-500 mb-1.5 block">
-                  Asunto ({lang === 'es' ? 'Español' : 'English'})
+                  Asunto ({'English'})
                 </Label>
                 <Input
                   disabled={isSent}
-                  placeholder={lang === 'es' ? 'Asunto del email…' : 'Email subject…'}
-                  value={lang === 'es' ? data.subject_es : data.subject_en}
+                  placeholder={'Email subject…'}
+                  value={data.subject_en}
                   onChange={e => setField(
-                    lang === 'es' ? 'subject_es' : 'subject_en',
+                    ('subject_en'),
                     e.target.value,
                   )}
                   className="bg-transparent border-zen-border-soft text-zen-anti-flash text-base"
@@ -400,13 +396,11 @@ export function EmailEditor({ emailId }: EmailEditorProps) {
               <RichEmailEditor
                 value={currentBody}
                 onChange={html => setField(
-                  lang === 'es' ? 'body_html_es' : 'body_html_en',
+                  ('body_html_en'),
                   html,
                 )}
                 disabled={isSent}
-                placeholder={lang === 'es'
-                  ? 'Escribe el cuerpo del email aquí…'
-                  : 'Write the email body here…'}
+                placeholder={'Write the email body here…'}
                 lang={lang}
               />
             </div>

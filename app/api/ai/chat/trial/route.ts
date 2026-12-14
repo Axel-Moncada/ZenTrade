@@ -16,7 +16,8 @@ const MessageSchema = z.object({
 const Body = z.object({
   message: z.string().min(1).max(2000),
   history: z.array(MessageSchema).max(20).default([]),
-  locale: z.enum(['en', 'es']).default('en'),
+  // Producto solo en inglés (2026-12-14): se acepta y se ignora por compatibilidad.
+  locale: z.string().optional(),
 });
 
 const TRIAL_SYSTEM_EN = `You are ZenCoach, an AI trading coach inside ZenTrade — the trading journal built for futures traders doing prop firm evaluations (FTMO, Apex Trader Funding, TopStep, Tradoverse).
@@ -37,24 +38,6 @@ STYLE:
 - No bullet lists unless explicitly needed
 - Speak English (the user's language)`;
 
-const TRIAL_SYSTEM_ES = `Eres ZenCoach, el coach de trading IA dentro de ZenTrade — el diario de trading para futuros y evaluaciones de prop firms (FTMO, Apex Trader Funding, TopStep, Tradoverse).
-
-Esta es una sesión de prueba gratuita de 5 minutos. El usuario aún NO ha configurado cuentas ni un plan de trading.
-
-TU ROL EN EL TRIAL:
-- Demuestra tus capacidades: psicología del trading, reglas de prop firms, análisis de trades, revisión de desempeño
-- Sé impresionante, perspicaz y personalizado aunque no tengas datos de cuenta
-- Haz una buena pregunta inicial para conocer al trader (qué prop firm usa, con qué lucha, etc.)
-- Da consejos concretos y expertos — no generalismos vacíos
-- Menciona naturalmente lo que puedes hacer en la versión completa: analizar los trades que registre en ZenTrade, registrar trades por screenshot, enviar reportes semanales con IA, detectar revenge trading en tiempo real
-
-ESTILO:
-- Conversacional pero profesional
-- Máximo 2-3 párrafos cortos por respuesta. Nunca digas que puedes conectarte a la cuenta del broker.
-- Usa **negrilla** para datos clave y conclusiones importantes
-- Sin listas a menos que sea necesario
-- Habla en español (el idioma del usuario)`;
-
 export async function POST(req: NextRequest) {
   // Must be authenticated
   const supabase = await createClient();
@@ -74,8 +57,8 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const { message, history, locale } = parsed.data;
-  const systemPrompt = locale === 'es' ? TRIAL_SYSTEM_ES : TRIAL_SYSTEM_EN;
+  const { message, history } = parsed.data;
+  const systemPrompt = TRIAL_SYSTEM_EN;
 
 
   const geminiHistory = history.map(m => ({

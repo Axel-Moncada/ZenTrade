@@ -15,30 +15,30 @@ const Body = z.object({
 
 const REGISTER_TRADE_DECLARATION: FunctionDeclaration = {
   name: 'register_trade',
-  description: 'Registra un nuevo trade en el diario del trader. Llama esta función cuando el usuario confirme los datos del trade.',
+  description: 'Logs a new trade in the trader\'s journal. Call this function once the user confirms the trade details.',
   parameters: {
     type: SchemaType.OBJECT,
     properties: {
-      instrument_symbol: { type: SchemaType.STRING, description: 'Símbolo del instrumento (ej: NQ, ES, MNQ)' },
-      side: { type: SchemaType.STRING, enum: ['long', 'short'], description: 'Dirección del trade' },
-      contracts: { type: SchemaType.NUMBER, description: 'Número de contratos' },
-      result: { type: SchemaType.NUMBER, description: 'Resultado en dólares (positivo = ganancia, negativo = pérdida)' },
+      instrument_symbol: { type: SchemaType.STRING, description: 'Instrument symbol (e.g. NQ, ES, MNQ)' },
+      side: { type: SchemaType.STRING, enum: ['long', 'short'], description: 'Trade direction' },
+      contracts: { type: SchemaType.NUMBER, description: 'Number of contracts' },
+      result: { type: SchemaType.NUMBER, description: 'Result in dollars (positive = win, negative = loss)' },
       exit_reason: {
         type: SchemaType.STRING,
         enum: ['take_profit', 'stop_loss', 'trailing', 'break_even', 'manual', 'timeout'],
-        description: 'Motivo de cierre del trade',
+        description: 'Why the trade was closed',
       },
-      followed_plan: { type: SchemaType.BOOLEAN, description: '¿El trader siguió el plan?' },
+      followed_plan: { type: SchemaType.BOOLEAN, description: 'Did the trader follow the plan?' },
       emotions: {
         type: SchemaType.ARRAY,
         items: { type: SchemaType.STRING },
-        description: 'Emociones registradas durante el trade',
+        description: 'Emotions logged during the trade',
       },
-      notes: { type: SchemaType.STRING, description: 'Notas adicionales sobre el trade' },
-      entry_time: { type: SchemaType.STRING, description: 'Hora de entrada en formato HH:MM (bloques de 30 min)' },
-      exit_time: { type: SchemaType.STRING, description: 'Hora de salida en formato HH:MM (bloques de 30 min)' },
-      trade_date: { type: SchemaType.STRING, description: 'Fecha del trade en formato YYYY-MM-DD (default: hoy)' },
-      screenshot_url: { type: SchemaType.STRING, description: 'URL de la captura de pantalla del trade' },
+      notes: { type: SchemaType.STRING, description: 'Additional notes about the trade' },
+      entry_time: { type: SchemaType.STRING, description: 'Entry time in HH:MM format (30-min blocks)' },
+      exit_time: { type: SchemaType.STRING, description: 'Exit time in HH:MM format (30-min blocks)' },
+      trade_date: { type: SchemaType.STRING, description: 'Trade date in YYYY-MM-DD format (default: today)' },
+      screenshot_url: { type: SchemaType.STRING, description: 'URL of the trade screenshot' },
     },
     required: ['instrument_symbol', 'side', 'contracts', 'result'],
   } as unknown as FunctionDeclarationSchema,
@@ -238,8 +238,8 @@ export async function POST(
     } catch (err) {
       console.error('[zencoach] Gemini falló tras register_trade', err);
       replyText = registeredTrade
-        ? `Listo, registré el trade (${String(registeredTrade.result)} USD, ${String(registeredTrade.date)}).`
-        : `No pude registrar el trade: ${String(fnResponse.error ?? 'error desconocido')}.`;
+        ? `Done, I logged the trade (${String(registeredTrade.result)} USD, ${String(registeredTrade.date)}).`
+        : `I couldn't log the trade: ${String(fnResponse.error ?? 'unknown error')}.`;
     }
   } else {
     replyText = response1.text();

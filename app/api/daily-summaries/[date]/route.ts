@@ -55,7 +55,7 @@ export async function GET(
   } catch (error) {
     console.error("Unexpected error in GET /api/daily-summaries/[date]:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }

@@ -48,7 +48,7 @@ export async function GET(
   } catch (error) {
     console.error('Unexpected error in GET /api/trades/[id]:', error);
     return NextResponse.json(
-      { error: 'Error interno del servidor' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
@@ -108,7 +108,7 @@ export async function PATCH(
 
     console.error('Unexpected error in PATCH /api/trades/[id]:', error);
     return NextResponse.json(
-      { error: 'Error interno del servidor' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }
@@ -152,7 +152,7 @@ export async function DELETE(
   } catch (error) {
     console.error('Unexpected error in DELETE /api/trades/[id]:', error);
     return NextResponse.json(
-      { error: 'Error interno del servidor' },
+      { error: 'Internal server error' },
       { status: 500 }
     );
   }

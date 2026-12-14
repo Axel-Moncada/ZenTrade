@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { es, enUS } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 import {
   Globe,
   DollarSign,
@@ -25,10 +25,8 @@ import { useI18n } from "@/lib/i18n/context";
 import { usePlan } from "@/lib/hooks/usePlan";
 import { PlanFeatures } from "@/components/shared/plan-features";
 import type { Profile } from "@/types/accounts";
-import { useTr } from "@/lib/i18n/use-tr";
 
 export default function ProfilePage() {
-  const { tr } = useTr();
   const { t, locale } = useI18n();
   const router = useRouter();
 
@@ -109,7 +107,7 @@ export default function ProfilePage() {
 
   const memberSince = profile?.created_at
     ? format(new Date(profile.created_at), "MMMM yyyy", {
-        locale: locale === "es" ? es : enUS,
+        locale: enUS,
       })
     : "";
 
@@ -208,7 +206,7 @@ export default function ProfilePage() {
               <Label className="text-zen-anti-flash">{t.profile.fullName}</Label>
               <Input
                 value={editForm.full_name}
-                onChange={(e) => setEditForm((f) => ({ ...f, full_name: e.target.value }))}
+                onChange={e => setEditForm((f) => ({ ...f, full_name: e.target.value }))}
                 className="border-zen-forest/40 bg-zen-dark-green text-zen-anti-flash placeholder:text-zen-anti-flash/40"
                 placeholder="John Doe"
               />
@@ -218,7 +216,7 @@ export default function ProfilePage() {
                 <Label className="text-zen-anti-flash">{t.profile.timezone}</Label>
                 <Input
                   value={editForm.timezone}
-                  onChange={(e) => setEditForm((f) => ({ ...f, timezone: e.target.value }))}
+                  onChange={e => setEditForm((f) => ({ ...f, timezone: e.target.value }))}
                   className="border-zen-forest/40 bg-zen-dark-green text-zen-anti-flash placeholder:text-zen-anti-flash/40"
                   placeholder="America/Bogota"
                 />
@@ -227,7 +225,7 @@ export default function ProfilePage() {
                 <Label className="text-zen-anti-flash">{t.profile.currency}</Label>
                 <Input
                   value={editForm.currency}
-                  onChange={(e) =>
+                  onChange={e =>
                     setEditForm((f) => ({
                       ...f,
                       currency: e.target.value.toUpperCase().slice(0, 3),
@@ -287,7 +285,7 @@ export default function ProfilePage() {
       <div className="bg-zen-dark-green border border-zen-forest/40 rounded-2xl p-6 space-y-5">
         <div className="flex items-center gap-2">
           <Zap className="h-5 w-5 text-zen-caribbean-green" />
-          <h2 className="text-lg font-semibold text-zen-anti-flash">{tr("Tu suscripción", "Your subscription")}</h2>
+          <h2 className="text-lg font-semibold text-zen-anti-flash">{"Your subscription"}</h2>
         </div>
 
         {plan.loading ? (
@@ -302,23 +300,23 @@ export default function ProfilePage() {
                 </span>
                 {plan.isFree ? (
                   <Badge className="bg-zen-forest/60 text-zen-anti-flash/70 border-0 text-xs">
-                    {tr("Sin cargo", "Free")}
+                    {"Free"}
                   </Badge>
                 ) : plan.status === "active" ? (
                   <Badge className="bg-zen-caribbean-green/20 text-zen-caribbean-green border border-zen-caribbean-green/30 text-xs">
-                    {tr("Activo", "Active")}
+                    {"Active"}
                   </Badge>
                 ) : plan.status === "on_trial" ? (
                   <Badge className="bg-amber-400/15 text-amber-400 border border-amber-400/30 text-xs">
-                    {tr("En prueba", "On trial")}
+                    {"On trial"}
                   </Badge>
                 ) : plan.status === "past_due" ? (
                   <Badge className="bg-zen-danger/15 text-zen-danger border border-zen-danger/30 text-xs">
-                    {tr("Pago pendiente", "Payment past due")}
+                    {"Payment past due"}
                   </Badge>
                 ) : plan.status === "paused" ? (
                   <Badge className="bg-zen-anti-flash/10 text-zen-anti-flash/50 border-0 text-xs">
-                    {tr("Pausado", "Paused")}
+                    {"Paused"}
                   </Badge>
                 ) : null}
               </div>
@@ -326,17 +324,17 @@ export default function ProfilePage() {
               {/* Precio / renovación */}
               {plan.isFree ? (
                 <p className="text-sm text-zen-anti-flash/50">
-                  {tr("Actualiza para desbloquear más funciones", "Upgrade to unlock more features")}
+                  {"Upgrade to unlock more features"}
                 </p>
               ) : plan.currentPeriodEnd ? (
                 <p className="text-sm text-zen-anti-flash/50">
-                  {plan.status === "cancelled" ? tr("Cancela el", "Ends on") : tr("Renueva el", "Renews on")}{" "}
+                  {plan.status === "cancelled" ? "Ends on" : "Renews on"}{" "}
                   <span className="text-zen-anti-flash/80 font-medium">
-                    {format(new Date(plan.currentPeriodEnd), locale === "es" ? "d 'de' MMMM yyyy" : "MMMM d, yyyy", {
-                      locale: locale === "es" ? es : enUS,
+                    {format(new Date(plan.currentPeriodEnd), ("MMMM d, yyyy"), {
+                      locale: enUS,
                     })}
                   </span>
-                  {plan.billingInterval === "annual" && tr(" · facturado anualmente", " · billed annually")}
+                  {plan.billingInterval === "annual" && " · billed annually"}
                 </p>
               ) : null}
             </div>

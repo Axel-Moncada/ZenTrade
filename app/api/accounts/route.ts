@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Unexpected error in GET /api/accounts:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
       // Error de unique constraint (nombre duplicado)
       if (error.code === "23505") {
         return NextResponse.json(
-          { error: "Ya existe una cuenta con ese nombre" },
+          { error: "You already have an account with that name" },
           { status: 409 }
         );
       }
@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Unexpected error in POST /api/accounts:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }

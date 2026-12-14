@@ -7,12 +7,11 @@ import { track } from "@/lib/analytics/track";
 
 const COPY = {
   en: { title: "Watch how it works", sub: "23 seconds. The day you already know, and the alert that changes it.", unmute: "Turn sound on", mute: "Mute", play: "Play video" },
-  es: { title: "Mira cómo funciona", sub: "23 segundos. El día que ya conoces y la alerta que lo cambia.", unmute: "Activar sonido", mute: "Silenciar", play: "Reproducir video" },
 } as const;
 
 export default function AdVideo() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
   const [muted, setMuted] = useState(true);

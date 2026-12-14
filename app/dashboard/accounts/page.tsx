@@ -119,7 +119,7 @@ export default function AccountsPage() {
           <p className="text-zen-anti-flash/60 mt-1">{t.accounts.subtitle}</p>
           {accountLimit !== null && activeAccounts.length > 0 && (
             <p className="text-xs text-zen-anti-flash/40 mt-1">
-              {activeAccounts.length} / {accountLimit} cuentas · {isAtLimit ? "Límite alcanzado" : `${accountLimit - activeAccounts.length} disponible${accountLimit - activeAccounts.length === 1 ? "" : "s"}`}
+              {activeAccounts.length} / {accountLimit} accounts · {isAtLimit ? "Limit reached" : `${accountLimit - activeAccounts.length} available`}
             </p>
           )}
         </div>
@@ -144,7 +144,6 @@ export default function AccountsPage() {
           requiredPlan="pro"
           variant="banner"
           message={{
-            es: `Alcanzaste el límite de ${accountLimit} cuenta${accountLimit === 1 ? "" : "s"} de tu plan actual. Actualiza a Professional para cuentas ilimitadas.`,
             en: `You reached your plan's limit of ${accountLimit} account${accountLimit === 1 ? "" : "s"}. Upgrade to Professional for unlimited accounts.`,
           }}
           onDismiss={() => setShowLimitBanner(false)}

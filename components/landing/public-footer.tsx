@@ -8,7 +8,6 @@ import Logo from "@/data/assets/Logo hori-white.png";
 
 export default function PublicFooter() {
   const { t, locale } = useI18n();
-  const isEs = locale === "es";
   const l = t.landing;
   const currentYear = new Date().getFullYear();
   const [footerEmail, setFooterEmail] = useState("");
@@ -48,7 +47,7 @@ export default function PublicFooter() {
       ],
     },
     {
-      title: isEs ? "Comparar" : "Compare",
+      title: "Compare",
       links: [
         { label: "ZenTrade vs TradeZella", href: "/vs/tradezella" },
         { label: "ZenTrade vs Edgewonk", href: "/vs/edgewonk" },
@@ -57,11 +56,11 @@ export default function PublicFooter() {
       ],
     },
     {
-      title: isEs ? "Herramientas gratis" : "Free tools",
+      title: "Free tools",
       links: [
-        { label: isEs ? "Calculadora de consistencia" : "Consistency rule calculator", href: "/tools/consistency-rule-calculator" },
-        { label: isEs ? "Calculadora de trailing drawdown" : "Trailing drawdown calculator", href: "/tools/trailing-drawdown-calculator" },
-        { label: isEs ? "Plantilla de trading journal" : "Trading journal template", href: "/trading-journal-template" },
+        { label: "Consistency rule calculator", href: "/tools/consistency-rule-calculator" },
+        { label: "Trailing drawdown calculator", href: "/tools/trailing-drawdown-calculator" },
+        { label: "Trading journal template", href: "/trading-journal-template" },
       ],
     },
     {
@@ -122,7 +121,7 @@ export default function PublicFooter() {
                   required
                   placeholder={l.newsletterPlaceholder}
                   value={footerEmail}
-                  onChange={(e) => setFooterEmail(e.target.value)}
+                  onChange={e => setFooterEmail(e.target.value)}
                   className="flex-1 md:w-56 bg-zen-surface border border-zen-border-soft rounded-lg px-3 py-2 text-sm text-zen-anti-flash placeholder:text-zen-text-muted focus:outline-none focus:border-zen-caribbean-green transition-colors"
                 />
                 <button

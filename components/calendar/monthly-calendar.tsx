@@ -7,7 +7,6 @@ import {
   getWeekDayNames,
   formatDateToISO,
 } from "@/lib/utils/date-helpers";
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface MonthlyCalendarProps {
   year: number;
@@ -25,7 +24,7 @@ export function MonthlyCalendar({
   revengeTradingDates,
 }: MonthlyCalendarProps) {
   const days = generateCalendarDays(year, month);
-  const { locale } = useTr();
+  const locale = "en" as const;
   const weekDays = getWeekDayNames(true, locale);
 
   // Crear mapa de summaries por fecha para búsqueda rápida

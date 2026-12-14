@@ -45,7 +45,7 @@ export async function GET(
   } catch (error) {
     console.error("Unexpected error in GET /api/accounts/[id]:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
@@ -152,7 +152,7 @@ export async function PATCH(
       // Error de unique constraint (nombre duplicado)
       if (error.code === "23505") {
         return NextResponse.json(
-          { error: "Ya existe una cuenta con ese nombre" },
+          { error: "You already have an account with that name" },
           { status: 409 }
         );
       }
@@ -167,7 +167,7 @@ export async function PATCH(
   } catch (error) {
     console.error("Unexpected error in PATCH /api/accounts/[id]:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
@@ -241,13 +241,13 @@ export async function DELETE(
     }
 
     return NextResponse.json(
-      { message: "Cuenta eliminada correctamente" },
+      { message: "Account deleted" },
       { status: 200 }
     );
   } catch (error) {
     console.error("Unexpected error in DELETE /api/accounts/[id]:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }

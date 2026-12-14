@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ withdrawals })
   } catch (error) {
     console.error('Error fetching withdrawals:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
 
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (amount <= 0) {
-      return NextResponse.json({ error: 'El monto debe ser mayor a 0' }, { status: 400 })
+      return NextResponse.json({ error: 'Amount must be greater than 0' }, { status: 400 })
     }
 
     // Obtener cuenta y verificar pertenencia al usuario
@@ -132,6 +132,6 @@ export async function POST(request: NextRequest) {
     })
   } catch (error) {
     console.error('Error creating withdrawal:', error)
-    return NextResponse.json({ error: 'Error interno del servidor' }, { status: 500 })
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }

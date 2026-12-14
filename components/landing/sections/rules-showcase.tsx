@@ -7,19 +7,13 @@ import { monoFont } from "@/components/landing/fonts";
 // Paneles construidos en código que replican los widgets reales de la app con datos demo.
 // Para usar capturas reales: reemplaza cada `panel` por <Image src="/landing/rules/*.webp" />.
 
-type Locale = "en" | "es";
+type Locale = "en";
 
 const COPY = {
   en: {
     title: "Every rule your prop firm checks. Live.",
     sub: "Know exactly where you stand before you click, not after the email arrives.",
     demo: "Demo data",
-    zen: "ZenMode",
-  },
-  es: {
-    title: "Cada regla que revisa tu prop firm. En vivo.",
-    sub: "Sabe exactamente dónde estás antes de hacer clic, no cuando llega el email.",
-    demo: "Datos demo",
     zen: "ZenMode",
   },
 } as const;
@@ -33,43 +27,39 @@ interface Rule {
 
 const RULES: Rule[] = [
   {
-    title: { en: "Trailing drawdown", es: "Trailing drawdown" },
+    title: { en: "Trailing drawdown", },
     body: {
       en: "Your real floor moves with every new high. ZenTrade recalculates it after every trade, so you always know how far you are from it.",
-      es: "Tu piso real sube con cada nuevo máximo. ZenTrade lo recalcula después de cada trade para que siempre sepas a cuánto estás.",
     },
-    panel: (l) => <DrawdownPanel l={l} />,
+    panel: l => <DrawdownPanel l={l} />,
   },
   {
-    title: { en: "Consistency rule", es: "Regla de consistencia" },
+    title: { en: "Consistency rule", },
     body: {
       en: "One big day can lock your payout. See your best day's share of profit against your firm's limit before you take the next trade.",
-      es: "Un día enorme puede frenar tu payout. Mira qué porcentaje de tu ganancia es tu mejor día frente al límite de tu firma.",
     },
-    panel: (l) => <ConsistencyPanel l={l} />,
+    panel: l => <ConsistencyPanel l={l} />,
   },
   {
-    title: { en: "Revenge trades", es: "Trades de venganza" },
+    title: { en: "Revenge trades", },
     body: {
       en: "Log a loss and the Live Copilot calls a 15-minute pause. Two losses in a row, it warns you the next trade is the dangerous one.",
-      es: "Registras una pérdida y el Copiloto en vivo te pide 15 minutos de pausa. Con dos pérdidas seguidas, te avisa que el siguiente trade es el peligroso.",
     },
     zenOnly: true,
-    panel: (l) => <CopilotPanel l={l} />,
+    panel: l => <CopilotPanel l={l} />,
   },
   {
-    title: { en: "Session calendar", es: "Calendario de sesiones" },
+    title: { en: "Session calendar", },
     body: {
       en: "Spot the days where you give it back. Every session in one view, with revenge days flagged.",
-      es: "Detecta los días en los que devuelves todo. Todas tus sesiones en una vista, con los días de venganza marcados.",
     },
-    panel: (l) => <CalendarPanel l={l} />,
+    panel: l => <CalendarPanel l={l} />,
   },
 ];
 
 export default function RulesShowcase() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const [active, setActive] = useState(0);
   const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -101,7 +91,7 @@ export default function RulesShowcase() {
           {RULES.map((r, i) => (
             <div
               key={r.title.en}
-              ref={(el) => {
+              ref={el => {
                 blockRefs.current[i] = el;
               }}
               data-index={i}
@@ -115,7 +105,7 @@ export default function RulesShowcase() {
                 }`}
               >
                 <RuleTitle rule={r} locale={locale} zenLabel={c.zen} dim={active !== i} />
-                <span className="text-base leading-relaxed text-[#B8C2C4]">{r.body[locale]}</span>
+                <span className="text-base leading-relaxed text-[#B8C2C4]">{r.body.en}</span>
               </button>
             </div>
           ))}
@@ -148,7 +138,7 @@ export default function RulesShowcase() {
           <div key={r.title.en} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <RuleTitle rule={r} locale={locale} zenLabel={c.zen} />
-              <p className="text-base leading-relaxed text-[#B8C2C4]">{r.body[locale]}</p>
+              <p className="text-base leading-relaxed text-[#B8C2C4]">{r.body.en}</p>
             </div>
             <BrowserFrame>
               <div className="relative aspect-[4/3] sm:aspect-[16/10]">{r.panel(locale)}</div>
@@ -164,7 +154,7 @@ export default function RulesShowcase() {
 function RuleTitle({ rule, locale, zenLabel, dim = false }: { rule: Rule; locale: Locale; zenLabel: string; dim?: boolean }) {
   return (
     <span className={`flex items-center gap-2 text-lg font-bold ${dim ? "text-[#D5DCDD]" : "text-zen-anti-flash"}`}>
-      {rule.title[locale]}
+      {rule.title.en}
       {rule.zenOnly && (
         <span className="rounded-full border border-[#F5A524]/40 px-2 py-0.5 text-[11px] font-semibold text-[#F5A524]">{zenLabel}</span>
       )}
@@ -193,9 +183,7 @@ const card = "rounded-xl border border-zen-anti-flash/[0.08] bg-[#00252A] p-3 sm
 const label = "text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#8FA0A3]";
 
 function DrawdownPanel({ l }: { l: Locale }) {
-  const t = l === "en"
-    ? { acct: "Apex 50K · Evaluation", bal: "Balance", floor: "Liquidation floor", left: "Room to floor", curve: "Balance vs. trailing floor" }
-    : { acct: "Apex 50K · Evaluación", bal: "Balance", floor: "Piso de liquidación", left: "Margen al piso", curve: "Balance vs. piso trailing" };
+  const t = ({ acct: "Apex 50K · Evaluation", bal: "Balance", floor: "Liquidation floor", left: "Room to floor", curve: "Balance vs. trailing floor" });
   return (
     <div className={panelBase}>
       <div className="text-sm font-semibold text-[#D5DCDD]">{t.acct}</div>
@@ -216,9 +204,7 @@ function DrawdownPanel({ l }: { l: Locale }) {
 }
 
 function ConsistencyPanel({ l }: { l: Locale }) {
-  const t = l === "en"
-    ? { title: "Consistency rule", share: "Best day share of net profit", limit: "Firm limit 50%", days: "Daily P&L", note: "Best day $1,140 of $3,000 net profit" }
-    : { title: "Regla de consistencia", share: "Peso del mejor día en la ganancia neta", limit: "Límite de la firma 50%", days: "P&L diario", note: "Mejor día $1,140 de $3,000 de ganancia neta" };
+  const t = ({ title: "Consistency rule", share: "Best day share of net profit", limit: "Firm limit 50%", days: "Daily P&L", note: "Best day $1,140 of $3,000 net profit" });
   const bars = [320, -150, 1140, 410, -220, 560, 380, 560];
   return (
     <div className={panelBase}>
@@ -254,19 +240,12 @@ function ConsistencyPanel({ l }: { l: Locale }) {
 }
 
 function CopilotPanel({ l }: { l: Locale }) {
-  const t = l === "en"
-    ? {
+  const t = ({
         title: "Live Session · Discipline Copilot",
         a1: ["Mandatory pause", "You just took a loss. Wait 12 min before re-entering — this is how you avoid revenge trading."],
         a2: ["2 losses in a row", "The next trade is the most dangerous one. Does it 100% match your plan?"],
         a3: ["Watch your drawdown", "$880 of drawdown left. Size down or stop."],
-      }
-    : {
-        title: "Sesión en vivo · Copiloto de Disciplina",
-        a1: ["Pausa obligatoria", "Acabas de perder. Espera 12 min antes de volver a entrar — así se evita el revenge trading."],
-        a2: ["2 pérdidas seguidas", "El siguiente trade es el más peligroso. ¿Cumple 100% tu plan?"],
-        a3: ["Cuidado con el drawdown", "Te quedan $880 de drawdown. Baja el tamaño o para."],
-      };
+      });
   const alerts = [
     { a: t.a1, tone: "border-[#F5A524] text-[#F5A524]" },
     { a: t.a2, tone: "border-[#F5A524]/60 text-[#F5A524]" },
@@ -286,9 +265,7 @@ function CopilotPanel({ l }: { l: Locale }) {
 }
 
 function CalendarPanel({ l }: { l: Locale }) {
-  const t = l === "en"
-    ? { title: "November · Trade calendar", days: ["Mon", "Tue", "Wed", "Thu", "Fri"], revenge: "Revenge" }
-    : { title: "Noviembre · Calendario", days: ["Lun", "Mar", "Mié", "Jue", "Vie"], revenge: "Venganza" };
+  const t = ({ title: "November · Trade calendar", days: ["Mon", "Tue", "Wed", "Thu", "Fri"], revenge: "Revenge" });
   const cells: (number | null)[] = [240, -180, 410, null, 320, 560, -90, 180, -1340, 270, 390, -120, 610, 150, 0, 220, -260, 480, 300, 170];
   return (
     <div className={panelBase}>

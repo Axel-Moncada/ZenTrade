@@ -26,7 +26,7 @@ export async function GET(request: Request) {
   const plan = await getUserPlan(supabase, user.id);
   if (!plan.isZenMode) {
     return NextResponse.json(
-      { error: "El Copiloto de Disciplina requiere el plan ZenMode." },
+      { error: "The Discipline Copilot requires the ZenMode plan." },
       { status: 403 }
     );
   }

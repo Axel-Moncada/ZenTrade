@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getMonthName } from "@/lib/utils/date-helpers";
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface CalendarHeaderProps {
   year: number;
@@ -20,7 +19,7 @@ export function CalendarHeader({
   onNextMonth,
   onToday,
 }: CalendarHeaderProps) {
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
   return (
     <div className="flex items-center justify-between gap-4">
       {/* Navegación mes */}
@@ -51,7 +50,7 @@ export function CalendarHeader({
           onClick={onToday}
           className="h-8 px-3 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black font-semibold text-sm rounded-md transition-colors"
         >
-          {tr("Hoy", "Today")}
+          {"Today"}
         </Button>
       </div>
 

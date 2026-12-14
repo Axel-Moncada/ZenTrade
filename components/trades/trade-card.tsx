@@ -8,7 +8,6 @@ import { Trash2, Pencil, TrendingUp, TrendingDown, Target, AlertCircle, Minus, C
 import { cn } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/client';
 import { emotionLabel } from '@/lib/constants/trade-labels';
-import { useTr } from "@/lib/i18n/use-tr";
 import { ScreenshotLightbox } from './screenshot-lightbox';
 
 const EMOTIONS_CONFIG: Record<string, { color: string }> = {
@@ -60,7 +59,7 @@ const exitReasonColors = {
 export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
   const isWinner = trade.result > 0;
   const isLoser = trade.result < 0;
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
 
   const [signedUrls, setSignedUrls] = useState<string[]>([]);
   const [loadingUrls, setLoadingUrls] = useState(false);
@@ -129,7 +128,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
               <Button
                 onClick={() => onEdit(trade)}
                 className="h-7 w-7 p-0 bg-zen-caribbean-green/20 hover:bg-zen-caribbean-green/30 text-zen-caribbean-green rounded-md transition-colors"
-                title={tr("Editar trade", "Edit trade")}
+                title={"Edit trade"}
               >
                 <Pencil className="h-3.5 w-3.5" />
               </Button>
@@ -138,7 +137,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
               <Button
                 onClick={() => onDelete(trade.id)}
                 className="h-7 w-7 p-0 bg-zen-danger/20 hover:bg-zen-danger/30 text-zen-danger rounded-md transition-colors"
-                title={tr("Eliminar trade", "Delete trade")}
+                title={"Delete trade"}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
@@ -150,7 +149,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
       {/* Info principal: Contratos y Razón */}
       <div className="flex items-center gap-3 mb-3 flex-wrap">
         <div className="flex items-center gap-1 text-xs">
-          <span className="text-zen-anti-flash/60">{tr("Contratos:", "Contracts:")}</span>
+          <span className="text-zen-anti-flash/60">{"Contracts:"}</span>
           <span className="font-medium text-zen-anti-flash">{trade.contracts}</span>
         </div>
 
@@ -178,7 +177,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
           {trade.followed_plan ? (
             <><CheckCircle className="h-3 w-3" /> Plan</>
           ) : (
-            <><XCircle className="h-3 w-3" /> {tr("Sin Plan", "Off Plan")}</>
+            <><XCircle className="h-3 w-3" /> {"Off Plan"}</>
           )}
         </Badge>
 
@@ -203,7 +202,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
       {/* Notas (si existen) */}
       {trade.notes && (
         <div className="pt-3 border-t border-zen-forest/30">
-          <p className="text-xs text-zen-anti-flash/60 mb-1">{tr("Notas:", "Notes:")}</p>
+          <p className="text-xs text-zen-anti-flash/60 mb-1">{"Notes:"}</p>
           <p className="text-sm text-zen-anti-flash/80">{trade.notes}</p>
         </div>
       )}
@@ -233,12 +232,12 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
                     type="button"
                     onClick={() => openLightbox(i)}
                     className="w-16 h-16 rounded-lg overflow-hidden border border-zen-forest/40 hover:border-zen-caribbean-green/60 bg-zen-surface/60 group transition-all"
-                    title={`${tr("Ver captura", "View screenshot")} ${i + 1}`}
+                    title={`${"View screenshot"} ${i + 1}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={url}
-                      alt={`${tr("Captura", "Screenshot")} ${i + 1}`}
+                      alt={`${"Screenshot"} ${i + 1}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                   </button>

@@ -27,7 +27,6 @@ import { usePlan } from "@/lib/hooks/usePlan";
 import { createClient } from "@/lib/supabase/client";
 import { EMOTION_LABELS, EMOTION_VALUES, emotionLabel } from "@/lib/constants/trade-labels";
 import { ACCOUNT_TYPE_LABELS } from "@/types/accounts";
-import { useTr } from "@/lib/i18n/use-tr";
 
 const TIME_SLOTS = Array.from({ length: 48 }, (_, i) => {
   const h = Math.floor(i / 2).toString().padStart(2, "0");
@@ -62,7 +61,7 @@ export function TradeForm({
   const [loadingInstruments, setLoadingInstruments] = useState(true);
   const [loadingAccounts, setLoadingAccounts] = useState(true);
   const [userId, setUserId] = useState<string>("");
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
 
   const [formData, setFormData] = useState<CreateTradeInput>(() => {
     if (editingTrade) {
@@ -204,7 +203,7 @@ export function TradeForm({
           <div className="flex items-center gap-2">
             <Briefcase className="h-4 w-4 text-zen-caribbean-green" />
             <span className="text-sm font-medium text-zen-anti-flash">
-              {editingTrade ? tr("Editando trade en:", "Editing trade in:") : tr("Añadiendo trade a:", "Adding trade to:")}
+              {editingTrade ? "Editing trade in:" : "Adding trade to:"}
             </span>
           </div>
           {currentAccount && (
@@ -245,7 +244,7 @@ export function TradeForm({
     data-[state=open]:ring-2 data-[state=open]:ring-zen-caribbean-green/60
   "
           >
-            <SelectValue placeholder={tr("Seleccionar cuenta", "Select account")} />
+            <SelectValue placeholder={"Select account"} />
           </SelectTrigger>
           <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
             {accounts.map((account) => (
@@ -257,7 +256,7 @@ export function TradeForm({
                 <div className="flex items-center justify-between gap-2">
                   <span>{account.name}</span>
                   <span className="text-xs text-zen-anti-flash/60">
-                    ({ACCOUNT_TYPE_LABELS[account.account_type][locale]})
+                    ({ACCOUNT_TYPE_LABELS[account.account_type].en})
                   </span>
                 </div>
               </SelectItem>
@@ -275,17 +274,17 @@ export function TradeForm({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <Label htmlFor="instrument" className="text-zen-anti-flash">
-              {tr("Instrumento", "Instrument")} *
+              {"Instrument"} *
             </Label>
             <Select
               value={formData.instrument_id}
-              onValueChange={(value) =>
+              onValueChange={value =>
                 setFormData((prev) => ({ ...prev, instrument_id: value }))
               }
               disabled={loadingInstruments}
             >
               <SelectTrigger className="bg-zen-surface/60 border-zen-forest/40 text-zen-anti-flash">
-                <SelectValue placeholder={tr("Seleccionar", "Select")} />
+                <SelectValue placeholder={"Select"} />
               </SelectTrigger>
               <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
                 {instruments.map((instrument) => (
@@ -312,8 +311,8 @@ export function TradeForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
-                <SelectItem value="long" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">{tr("LONG (Compra)", "LONG (Buy)")}</SelectItem>
-                <SelectItem value="short" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">{tr("SHORT (Venta)", "SHORT (Sell)")}</SelectItem>
+                <SelectItem value="long" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">{"LONG (Buy)"}</SelectItem>
+                <SelectItem value="short" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">{"SHORT (Sell)"}</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -323,7 +322,7 @@ export function TradeForm({
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Clock className="h-4 w-4 text-zen-caribbean-green" />
-            <Label className="text-zen-anti-flash">{tr("Horario aproximado", "Approximate time")}</Label>
+            <Label className="text-zen-anti-flash">{"Approximate time"}</Label>
             {!canUseTimes && (
               <span className="inline-flex items-center gap-1 text-xs bg-zen-caribbean-green/10 border border-zen-caribbean-green/30 text-zen-caribbean-green rounded-full px-2 py-0.5">
                 <Lock className="h-3 w-3" /> Professional
@@ -332,10 +331,10 @@ export function TradeForm({
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-zen-anti-flash/70 text-xs mb-1 block">{tr("Hora entrada", "Entry time")}</Label>
+              <Label className="text-zen-anti-flash/70 text-xs mb-1 block">{"Entry time"}</Label>
               <Select
                 value={formData.entry_time ?? ""}
-                onValueChange={(v) => setFormData((prev) => ({ ...prev, entry_time: v || null }))}
+                onValueChange={v => setFormData((prev) => ({ ...prev, entry_time: v || null }))}
                 disabled={!canUseTimes}
               >
                 <SelectTrigger className="bg-zen-surface/60 border-zen-forest/40 text-zen-anti-flash disabled:opacity-50 disabled:cursor-not-allowed">
@@ -351,10 +350,10 @@ export function TradeForm({
               </Select>
             </div>
             <div>
-              <Label className="text-zen-anti-flash/70 text-xs mb-1 block">{tr("Hora salida", "Exit time")}</Label>
+              <Label className="text-zen-anti-flash/70 text-xs mb-1 block">{"Exit time"}</Label>
               <Select
                 value={formData.exit_time ?? ""}
-                onValueChange={(v) => setFormData((prev) => ({ ...prev, exit_time: v || null }))}
+                onValueChange={v => setFormData((prev) => ({ ...prev, exit_time: v || null }))}
                 disabled={!canUseTimes}
               >
                 <SelectTrigger className="bg-zen-surface/60 border-zen-forest/40 text-zen-anti-flash disabled:opacity-50 disabled:cursor-not-allowed">
@@ -376,14 +375,14 @@ export function TradeForm({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <Label htmlFor="contracts" className="text-zen-anti-flash">
-              {tr("Contratos", "Contracts")} *
+              {"Contracts"} *
             </Label>
             <Input
               id="contracts"
               type="number"
               min="1"
               value={formData.contracts}
-              onChange={(e) =>
+              onChange={e =>
                 setFormData((prev) => ({
                   ...prev,
                   contracts: parseInt(e.target.value) || 1,
@@ -396,14 +395,14 @@ export function TradeForm({
 
           <div>
             <Label htmlFor="result" className="text-zen-anti-flash">
-              {tr("Resultado (+ / -)", "Result (+ / -)")} *
+              {"Result (+ / -)"} *
             </Label>
             <Input
               id="result"
               type="number"
               step="0.01"
               value={formData.result || ""}
-              onChange={(e) => {
+              onChange={e => {
                 const value =
                   e.target.value === "" ? 0 : parseFloat(e.target.value);
                 setFormData((prev) => ({
@@ -412,7 +411,7 @@ export function TradeForm({
                 }));
               }}
               required
-              placeholder={tr("Ej: 500 o -500", "e.g. 500 or -500")}
+              placeholder={"e.g. 500 or -500"}
               className={`bg-zen-surface/60 border-zen-forest/40 placeholder:text-zen-anti-flash/40 font-semibold ${formData.result >= 0 ? "text-zen-caribbean-green" : "text-zen-danger"}`}
             />
           </div>
@@ -421,7 +420,7 @@ export function TradeForm({
         {/* Razón de Salida */}
         <div>
           <Label htmlFor="exit_reason" className="text-zen-anti-flash">
-            {tr("Razón de Salida", "Exit Reason")}
+            {"Exit Reason"}
           </Label>
           <Select
             value={formData.exit_reason || ""}
@@ -433,14 +432,14 @@ export function TradeForm({
             }
           >
             <SelectTrigger className="bg-zen-surface/60 border-zen-forest/40 text-zen-anti-flash">
-              <SelectValue placeholder={tr("Seleccionar (opcional)", "Select (optional)")} />
+              <SelectValue placeholder={"Select (optional)"} />
             </SelectTrigger>
             <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
               <SelectItem value="take_profit" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">🎯 Take Profit</SelectItem>
               <SelectItem value="stop_loss" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">🛑 Stop Loss</SelectItem>
               <SelectItem value="trailing" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">📈 Trailing Stop</SelectItem>
               <SelectItem value="break_even" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">⚖️ Break Even</SelectItem>
-              <SelectItem value="manual" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">✋ {tr("Salida Manual", "Manual Exit")}</SelectItem>
+              <SelectItem value="manual" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">✋ {"Manual Exit"}</SelectItem>
               <SelectItem value="timeout" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">⏰ Timeout</SelectItem>
             </SelectContent>
           </Select>
@@ -449,11 +448,11 @@ export function TradeForm({
         {/* Cumplí el Plan */}
         <div>
           <Label htmlFor="followed_plan" className="text-zen-anti-flash">
-            {tr("¿Cumplí el Plan de Trading?", "Did I follow my trading plan?")} *
+            {"Did I follow my trading plan?"} *
           </Label>
           <Select
             value={formData.followed_plan ? "yes" : "no"}
-            onValueChange={(value) =>
+            onValueChange={value =>
               setFormData((prev) => ({
                 ...prev,
                 followed_plan: value === "yes",
@@ -464,19 +463,19 @@ export function TradeForm({
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
-              <SelectItem value="yes" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">✅ {tr("Sí, cumplí el plan", "Yes, I followed my plan")}</SelectItem>
-              <SelectItem value="no" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">❌ {tr("No, no seguí el plan", "No, I broke my plan")}</SelectItem>
+              <SelectItem value="yes" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">✅ {"Yes, I followed my plan"}</SelectItem>
+              <SelectItem value="no" className="focus:bg-zen-bangladesh-green/50 focus:text-zen-anti-flash data-[highlighted]:bg-zen-bangladesh-green/50 data-[highlighted]:text-zen-anti-flash">❌ {"No, I broke my plan"}</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         {/* Emociones */}
         <div>
-          <Label className="text-zen-anti-flash">{tr("Emociones", "Emotions")}</Label>
+          <Label className="text-zen-anti-flash">{"Emotions"}</Label>
           <div className="flex gap-2 mb-2">
             <Select value={selectedEmotion} onValueChange={setSelectedEmotion}>
               <SelectTrigger className="flex-1 bg-zen-surface/60 border-zen-forest/40 text-zen-anti-flash">
-                <SelectValue placeholder={tr("Agregar emoción...", "Add emotion...")} />
+                <SelectValue placeholder={"Add emotion..."} />
               </SelectTrigger>
               <SelectContent className="bg-zen-dark-green border border-zen-forest text-zen-anti-flash">
                 {EMOTION_VALUES.filter(
@@ -494,7 +493,7 @@ export function TradeForm({
               disabled={!selectedEmotion}
               className="bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black font-semibold"
             >
-              {tr("Agregar", "Add")}
+              {"Add"}
             </Button>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -521,7 +520,7 @@ export function TradeForm({
         {userId && (
           <ScreenshotUpload
             value={formData.screenshot_urls ?? []}
-            onChange={(paths) => setFormData((prev) => ({ ...prev, screenshot_urls: paths }))}
+            onChange={paths => setFormData((prev) => ({ ...prev, screenshot_urls: paths }))}
             disabled={!canUseTimes}
             userId={userId}
           />
@@ -530,15 +529,15 @@ export function TradeForm({
         {/* Notas */}
         <div>
           <Label htmlFor="notes" className="text-zen-anti-flash">
-            {tr("Notas", "Notes")}
+            {"Notes"}
           </Label>
           <Textarea
             id="notes"
             value={formData.notes || ""}
-            onChange={(e) =>
+            onChange={e =>
               setFormData((prev) => ({ ...prev, notes: e.target.value }))
             }
-            placeholder={tr("Comentarios sobre el trade...", "What happened in this trade?")}
+            placeholder={"What happened in this trade?"}
             rows={3}
             className="bg-zen-caribbean-green/20 border-zen-forest/40 text-zen-anti-flash placeholder:text-zen-anti-flash/40 resize-none hover:border-zen-caribbean-green/60 focus:border-zen-caribbean-green/60 focus:ring-0 focus-visible:ring-0 transition-colors"
           />
@@ -552,14 +551,14 @@ export function TradeForm({
             disabled={loading}
             className="h-9 px-4 bg-zen-surface hover:bg-zen-forest/30 text-zen-anti-flash border border-zen-forest/40 rounded-lg font-semibold transition-colors"
           >
-            {tr("Cancelar", "Cancel")}
+            {"Cancel"}
           </Button>
           <Button
             type="submit"
             disabled={loading || !formData.instrument_id}
             className="h-9 px-4 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black rounded-lg font-semibold transition-colors"
           >
-            {loading ? tr("Guardando...", "Saving...") : editingTrade ? tr("Actualizar Trade", "Update Trade") : tr("Guardar Trade", "Save Trade")}
+            {loading ? "Saving..." : editingTrade ? "Update Trade" : "Save Trade"}
           </Button>
         </div>
       </form>
@@ -568,7 +567,7 @@ export function TradeForm({
       {trades.length > 0 && (
         <div className="bg-zen-surface/60 border border-zen-forest/40 rounded-lg p-4">
           <h4 className="text-sm font-semibold mb-3 text-zen-anti-flash">
-            {tr("Trades de hoy", "Today's trades")} ({trades.length})
+            {"Today's trades"} ({trades.length})
           </h4>
           <TradesList trades={trades} />
         </div>

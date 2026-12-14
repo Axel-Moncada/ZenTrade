@@ -15,13 +15,12 @@ import { ArrowUpDown, TrendingUp, TrendingDown, Camera } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useState } from 'react'
 import { format } from 'date-fns'
-import { es } from 'date-fns/locale'
+import { enUS } from 'date-fns/locale'
 import { emotionLabel } from '@/lib/constants/trade-labels'
 import { parseISODate } from '@/lib/utils/date-helpers'
 import { formatSignedMoney } from '@/lib/utils/format-money'
 import { cn } from '@/lib/utils'
 import { Checkbox } from '@/components/ui/checkbox'
-import { useTr } from "@/lib/i18n/use-tr";
 
 interface TradesTableProps {
   trades: Trade[]
@@ -35,7 +34,7 @@ type SortField = 'trade_date' | 'result' | 'instrument'
 type SortDirection = 'asc' | 'desc'
 
 export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelectionChange, isPro = false }: TradesTableProps) {
-  const { tr, locale } = useTr();
+  const locale = "en" as const;
   const [sortField, setSortField] = useState<SortField>('trade_date')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
@@ -130,7 +129,7 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
   if (trades.length === 0) {
     return (
       <div className="flex items-center justify-center h-64 border border-slate-700/50 rounded-lg bg-gradient-to-br from-slate-800/50 to-slate-900/50">
-        <p className="text-slate-400">{tr("No hay trades para mostrar", "No trades to show")}</p>
+        <p className="text-slate-400">{"No trades to show"}</p>
       </div>
     )
   }
@@ -146,7 +145,7 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                   <Checkbox
                     checked={allSelected || someSelected}
                     onCheckedChange={handleSelectAll}
-                    aria-label={tr("Seleccionar todos", "Select all")}
+                    aria-label={"Select all"}
                     className={someSelected ? "data-[state=checked]:bg-zen-caribbean-green/50" : ""}
                   />
                 </TableHead>
@@ -158,12 +157,12 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                   className="h-8 gap-1"
                   onClick={() => handleSort('trade_date')}
                 >
-                  {tr("Fecha", "Date")}
+                  {"Date"}
                   <ArrowUpDown className="h-3 w-3" />
                 </Button>
               </TableHead>
               {isPro && (
-                <TableHead className="text-zen-anti-flash">{tr("Horario", "Time")}</TableHead>
+                <TableHead className="text-zen-anti-flash">{"Time"}</TableHead>
               )}
               {isPro && (
                 <TableHead className="text-zen-anti-flash w-12 text-center">
@@ -177,12 +176,12 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                   className="h-8 gap-1"
                   onClick={() => handleSort('instrument')}
                 >
-                  {tr("Instrumento", "Instrument")}
+                  {"Instrument"}
                   <ArrowUpDown className="h-3 w-3" />
                 </Button>
               </TableHead>
-              <TableHead className='text-zen-anti-flash'>{tr("Tipo de trade", "Side")}</TableHead>
-              <TableHead className="text-zen-anti-flash">{tr("Contratos", "Contracts")}</TableHead>
+              <TableHead className='text-zen-anti-flash'>{"Side"}</TableHead>
+              <TableHead className="text-zen-anti-flash">{"Contracts"}</TableHead>
               <TableHead>
                 <Button
                   variant="ghost"
@@ -190,14 +189,14 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                   className="h-8 gap-1"
                   onClick={() => handleSort('result')}
                 >
-                  {tr("Resultado", "Result")}
+                  {"Result"}
                   <ArrowUpDown className="h-3 w-3" />
                 </Button>
               </TableHead>
-              <TableHead className='text-zen-anti-flash'>{tr("Razón Salida", "Exit Reason")}</TableHead>
+              <TableHead className='text-zen-anti-flash'>{"Exit Reason"}</TableHead>
               <TableHead className="text-center text-zen-anti-flash">Plan</TableHead>
-              <TableHead className='text-zen-anti-flash'>{tr("Emociones", "Emotions")}</TableHead>
-              <TableHead className="max-w-[200px] text-zen-anti-flash">{tr("Notas", "Notes")}</TableHead>
+              <TableHead className='text-zen-anti-flash'>{"Emotions"}</TableHead>
+              <TableHead className="max-w-[200px] text-zen-anti-flash">{"Notes"}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -207,16 +206,16 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                 className="border-zen-mountain-meadow/80 hover:bg-zen-caribbean-green/20 cursor-pointer"
               >
                 {onSelectionChange && (
-                  <TableCell className="w-12" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="w-12" onClick={e => e.stopPropagation()}>
                     <Checkbox
                       checked={selectedTrades.includes(trade.id)}
-                      onCheckedChange={(checked) => handleSelectTrade(trade.id, checked as boolean)}
-                      aria-label={`${tr('Seleccionar trade', 'Select trade')} ${trade.id}`}
+                      onCheckedChange={checked => handleSelectTrade(trade.id, checked as boolean)}
+                      aria-label={`${'Select trade'} ${trade.id}`}
                     />
                   </TableCell>
                 )}
                 <TableCell className="font-medium text-zen-anti-flash" onClick={() => onTradeClick?.(trade)}>
-                  {format(parseISODate(trade.trade_date), locale === 'es' ? 'dd/MM/yyyy' : 'MM/dd/yyyy', { locale: es })}
+                  {format(parseISODate(trade.trade_date), ('MM/dd/yyyy'), { locale: enUS })}
                 </TableCell>
                 {isPro && (
                   <TableCell className="text-zen-anti-flash text-sm" onClick={() => onTradeClick?.(trade)}>
@@ -230,12 +229,12 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                   </TableCell>
                 )}
                 {isPro && (
-                  <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="text-center" onClick={e => e.stopPropagation()}>
                     {trade.screenshot_urls && trade.screenshot_urls.length > 0 ? (
                       <button
                         onClick={() => handleOpenScreenshot(trade.screenshot_urls![0])}
                         className="inline-flex items-center gap-1 text-zen-caribbean-green hover:text-zen-mountain-meadow transition-colors"
-                        title={`${trade.screenshot_urls.length} ${tr('captura(s)', 'screenshot(s)')}`}
+                        title={`${trade.screenshot_urls.length} ${'screenshot(s)'}`}
                       >
                         <Camera className="h-4 w-4" />
                         {trade.screenshot_urls.length > 1 && (

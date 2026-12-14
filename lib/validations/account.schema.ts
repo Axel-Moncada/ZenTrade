@@ -4,14 +4,14 @@ import { z } from "zod";
 export const createAccountSchema = z.object({
   name: z
     .string()
-    .min(1, "El nombre es requerido")
-    .max(100, "El nombre no puede exceder 100 caracteres"),
+    .min(1, "Name is required")
+    .max(100, "Name can't be longer than 100 characters"),
   account_type: z.enum(["evaluation", "live"], {
-    errorMap: () => ({ message: "El tipo de cuenta debe ser 'evaluation' o 'live'" }),
+    errorMap: () => ({ message: "Account type must be 'evaluation' or 'live'" }),
   }),
   broker: z
     .string()
-    .max(100, "El broker no puede exceder 100 caracteres")
+    .max(100, "Broker can't be longer than 100 characters")
     .optional(),
   platform: z
     .string()
@@ -19,14 +19,14 @@ export const createAccountSchema = z.object({
     .optional(),
   initial_balance: z
     .number()
-    .positive("El balance inicial debe ser mayor a 0")
-    .max(999999999999.99, "El balance inicial es demasiado grande"),
+    .positive("Starting balance must be greater than 0")
+    .max(999999999999.99, "Starting balance is too large"),
   starting_balance: z
     .number()
-    .positive("El balance al iniciar tracking debe ser mayor a 0")
-    .max(999999999999.99, "El balance al iniciar es demasiado grande"),
+    .positive("Balance when tracking starts must be greater than 0")
+    .max(999999999999.99, "Balance when tracking starts is too large"),
   drawdown_type: z.enum(["trailing", "static"], {
-    errorMap: () => ({ message: "El tipo de drawdown debe ser 'trailing' o 'static'" }),
+    errorMap: () => ({ message: "Drawdown type must be 'trailing' or 'static'" }),
   }),
   max_drawdown: z
     .number()
@@ -34,8 +34,8 @@ export const createAccountSchema = z.object({
     .max(999999999999.99, "Max drawdown is too large"),
   profit_target: z
     .number()
-    .positive("El objetivo de ganancia debe ser mayor a 0")
-    .max(999999999999.99, "El objetivo es demasiado grande")
+    .positive("Profit target must be greater than 0")
+    .max(999999999999.99, "Profit target is too large")
     .optional()
     .nullable(),
   buffer_amount: z
@@ -50,13 +50,13 @@ export const createAccountSchema = z.object({
   status: z
     .enum(["active", "passed", "failed", "inactive"], {
       errorMap: () => ({ 
-        message: "El estado debe ser 'active', 'passed', 'failed' o 'inactive'" 
+        message: "Status must be 'active', 'passed', 'failed' or 'inactive'" 
       }),
     })
     .default("active"),
   notes: z
     .string()
-    .max(2000, "Las notas no pueden exceder 2000 caracteres")
+    .max(2000, "Notes can't be longer than 2000 characters")
     .optional()
     .nullable(),
   consistency_percent: z
@@ -92,15 +92,15 @@ export const createAccountSchema = z.object({
 export const updateAccountSchema = z.object({
   name: z
     .string()
-    .min(1, "El nombre es requerido")
-    .max(100, "El nombre no puede exceder 100 caracteres")
+    .min(1, "Name is required")
+    .max(100, "Name can't be longer than 100 characters")
     .optional(),
   account_type: z
     .enum(["evaluation", "live"])
     .optional(),
   broker: z
     .string()
-    .max(100, "El broker no puede exceder 100 caracteres")
+    .max(100, "Broker can't be longer than 100 characters")
     .optional()
     .nullable(),
   platform: z
@@ -110,13 +110,13 @@ export const updateAccountSchema = z.object({
     .nullable(),
   initial_balance: z
     .number()
-    .positive("El balance inicial debe ser mayor a 0")
-    .max(999999999999.99, "El balance inicial es demasiado grande")
+    .positive("Starting balance must be greater than 0")
+    .max(999999999999.99, "Starting balance is too large")
     .optional(),
   starting_balance: z
     .number()
-    .positive("El balance al iniciar tracking debe ser mayor a 0")
-    .max(999999999999.99, "El balance al iniciar es demasiado grande")
+    .positive("Balance when tracking starts must be greater than 0")
+    .max(999999999999.99, "Balance when tracking starts is too large")
     .optional(),
   drawdown_type: z
     .enum(["trailing", "static"])
@@ -128,8 +128,8 @@ export const updateAccountSchema = z.object({
     .optional(),
   profit_target: z
     .number()
-    .positive("El objetivo de ganancia debe ser mayor a 0")
-    .max(999999999999.99, "El objetivo es demasiado grande")
+    .positive("Profit target must be greater than 0")
+    .max(999999999999.99, "Profit target is too large")
     .optional()
     .nullable(),
   buffer_amount: z
@@ -147,7 +147,7 @@ export const updateAccountSchema = z.object({
     .optional(),
   notes: z
     .string()
-    .max(2000, "Las notas no pueden exceder 2000 caracteres")
+    .max(2000, "Notes can't be longer than 2000 characters")
     .optional()
     .nullable(),
   consistency_percent: z

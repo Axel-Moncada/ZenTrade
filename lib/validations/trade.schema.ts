@@ -9,7 +9,7 @@ export const createTradeSchema = z.object({
   side: z.enum(['long', 'short'], {
     errorMap: () => ({ message: 'Lado debe ser "long" o "short"' })
   }),
-  result: z.number({ required_error: 'El resultado es requerido' }),
+  result: z.number({ required_error: 'Result is required' }),
   exit_reason: z.enum(['take_profit', 'stop_loss', 'trailing', 'break_even', 'manual', 'timeout'], {
     errorMap: () => ({ message: 'Invalid exit reason' })
   }).optional(),

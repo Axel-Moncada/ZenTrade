@@ -4,7 +4,6 @@ import { ArrowRight, MapPin, Calendar, Target, DollarSign, Shield } from "lucide
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import CTAButton from "@/components/landing/cta-button";
-import { T } from "@/components/shared/t";
 import { createClient } from "@/lib/supabase/server";
 
 const SITE_URL = "https://www.zen-trader.com";
@@ -60,25 +59,22 @@ const jsonLd = {
 const VALUES = [
   {
     icon: Target,
-    title: { es: "Foco en resultados", en: "Built to get you funded" },
+    title: { en: "Built to get you funded" },
     desc: {
-      es: "Cada feature existe para ayudarte a pasar evaluaciones y mantener cuentas fondeadas — no para agregar complejidad innecesaria.",
       en: "Every feature exists to help you pass evaluations and keep funded accounts. No bloat, no busywork.",
     },
   },
   {
     icon: DollarSign,
-    title: { es: "Precio justo", en: "Fair pricing" },
+    title: { en: "Fair pricing" },
     desc: {
-      es: "Plan Free para siempre y planes de pago desde $9/mes. Pagar una evaluación ya es suficiente gasto.",
       en: "A free-forever plan and paid plans from $9/mo. Paying for evaluations is expensive enough.",
     },
   },
   {
     icon: Shield,
-    title: { es: "Tus datos, solo tuyos", en: "Your data stays yours" },
+    title: { en: "Your data stays yours" },
     desc: {
-      es: "Row Level Security estricta: ningún usuario puede ver los datos de otro. Tu información de trading es completamente privada.",
       en: "Strict Row Level Security: no user can see another user's data. Your trading history is private.",
     },
   },
@@ -87,32 +83,29 @@ const VALUES = [
 const TIMELINE = [
   {
     date: "2024",
-    title: { es: "Inicio del desarrollo", en: "Development starts" },
+    title: { en: "Development starts" },
     desc: {
-      es: "Primera versión de ZenTrade: registro manual de trades, dashboard básico de KPIs y soporte para evaluaciones de FTMO.",
       en: "First version of ZenTrade: manual trade logging, a core KPI dashboard and support for FTMO evaluations.",
     },
   },
   {
-    date: { es: "Inicios 2025", en: "Early 2025" },
-    title: { es: "Integración de IA", en: "AI comes in" },
+    date: { en: "Early 2025" },
+    title: { en: "AI comes in" },
     desc: {
-      es: "Lanzamiento del análisis de revenge trading con Gemini AI y los primeros reportes semanales automáticos con análisis de patrones de trading.",
       en: "Revenge trading detection and the first automated weekly reports that analyze your trading patterns.",
     },
   },
   {
     date: "2026",
-    title: { es: "Lanzamiento público", en: "Public launch" },
+    title: { en: "Public launch" },
     desc: {
-      es: "Apertura al público con 4 planes (Free → ZenMode), el Copiloto de Disciplina en vivo y soporte para FTMO, Apex, TopStep, Uprofit y Tradoverse.",
       en: "Open to everyone with 4 plans (Free to ZenMode), the Live Discipline Copilot and support for Apex, TopStep, FTMO, Uprofit and Tradoverse.",
     },
   },
 ];
 
-function Bi({ text }: { text: string | { es: string; en: string } }) {
-  return typeof text === "string" ? <>{text}</> : <T es={text.es} en={text.en} />;
+function Bi({ text }: { text: string | { en: string } }) {
+  return typeof text === "string" ? <>{text}</> : <>{text.en}</>;
 }
 
 export default async function AboutPage() {
@@ -131,19 +124,16 @@ export default async function AboutPage() {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-zen-border-soft" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zen-caribbean-green px-1">
-              <T es="Sobre ZenTrade" en="About ZenTrade" />
+              {"About ZenTrade"}
             </span>
             <div className="h-px flex-1 bg-zen-border-soft" />
           </div>
           <h1 className="text-4xl lg:text-5xl font-bold text-zen-anti-flash leading-tight mb-6">
-            <T es="Construido por un trader," en="Built by a trader," />{" "}
-            <span className="text-zen-caribbean-green"><T es="para traders" en="for traders" /></span>
+            {"Built by a trader,"}{" "}
+            <span className="text-zen-caribbean-green">{"for traders"}</span>
           </h1>
           <p className="text-zen-anti-flash/60 text-lg leading-relaxed max-w-2xl">
-            <T
-              es="ZenTrade nació en 2024 para resolver un problema real: ningún journal de trading estaba diseñado alrededor de las reglas de las prop firms."
-              en="ZenTrade started in 2024 to fix a real problem: no trading journal was built around the rules prop firms actually grade you on."
-            />
+            {"ZenTrade started in 2024 to fix a real problem: no trading journal was built around the rules prop firms actually grade you on."}
           </p>
         </div>
 
@@ -151,32 +141,23 @@ export default async function AboutPage() {
         <section className="mb-16">
           <div className="bg-zen-surface border border-zen-border-soft rounded-2xl p-8 space-y-4">
             <h2 className="text-xl font-bold text-zen-anti-flash">
-              <T es="El problema que nos trajo aquí" en="The problem that started it" />
+              {"The problem that started it"}
             </h2>
             <p className="text-zen-anti-flash/70 leading-relaxed">
-              <T
-                es="Operar futuros en una evaluación de Apex o TopStep no es solo tener una buena estrategia. Hay reglas estrictas: consistency score, trailing drawdown, max daily loss, profit target. Un trader puede llegar al objetivo de ganancia y ser rechazado por violar la regla de consistencia en el último día."
-                en="Trading futures in an Apex or TopStep evaluation takes more than a good strategy. The rules are strict: consistency score, trailing drawdown, max daily loss, profit target. You can hit your profit target and still fail because one day broke the consistency rule."
-              />
+              {"Trading futures in an Apex or TopStep evaluation takes more than a good strategy. The rules are strict: consistency score, trailing drawdown, max daily loss, profit target. You can hit your profit target and still fail because one day broke the consistency rule."}
             </p>
             <p className="text-zen-anti-flash/70 leading-relaxed">
-              <T
-                es="Las herramientas populares — TradeZella, Edgewonk, Tradervue — son journals generales, pensados para todo tipo de trader y no alrededor de las reglas de una evaluación. Queríamos ver en todo momento las métricas que deciden si pasas o no."
-                en="The popular tools, like TradeZella, Edgewonk and Tradervue, are general-purpose journals built for every kind of trader, not around evaluation rules. We wanted the metrics that decide whether you get funded front and center, all the time."
-              />
+              {"The popular tools, like TradeZella, Edgewonk and Tradervue, are general-purpose journals built for every kind of trader, not around evaluation rules. We wanted the metrics that decide whether you get funded front and center, all the time."}
             </p>
             <p className="text-zen-anti-flash/70 leading-relaxed">
-              <T
-                es="ZenTrade se construyó para cerrar ese gap: un journal de trading diseñado desde cero para las reglas de Apex Trader Funding, TopStep, FTMO, Uprofit y Tradoverse, con inteligencia artificial integrada para detectar patrones de error antes de que cuesten una evaluación."
-                en="ZenTrade was built to close that gap: a trading journal designed from day one around the rules of Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse, with AI that flags your costly patterns before they blow an evaluation."
-              />
+              {"ZenTrade was built to close that gap: a trading journal designed from day one around the rules of Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse, with AI that flags your costly patterns before they blow an evaluation."}
             </p>
           </div>
         </section>
 
         {/* ── Founder ── */}
         <section className="mb-16">
-          <h2 className="text-xl font-bold text-zen-anti-flash mb-6"><T es="Fundador" en="Founder" /></h2>
+          <h2 className="text-xl font-bold text-zen-anti-flash mb-6">{"Founder"}</h2>
           <div className="bg-zen-surface border border-zen-border-soft rounded-2xl p-8">
             <div className="flex flex-col sm:flex-row gap-6 items-start">
               <div className="w-16 h-16 rounded-full bg-zen-caribbean-green/10 border border-zen-caribbean-green/30 flex items-center justify-center shrink-0">
@@ -185,21 +166,18 @@ export default async function AboutPage() {
               <div className="space-y-3">
                 <div>
                   <h3 className="text-lg font-bold text-zen-anti-flash">Axel Moncada</h3>
-                  <p className="text-sm text-zen-caribbean-green font-medium"><T es="Fundador y CEO, ZenTrade" en="Founder & CEO, ZenTrade" /></p>
+                  <p className="text-sm text-zen-caribbean-green font-medium">{"Founder & CEO, ZenTrade"}</p>
                 </div>
                 <div className="flex items-center gap-4 text-xs text-zen-anti-flash/50">
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5" /> Colombia
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5" /> <T es="Fundado en 2024" en="Founded in 2024" />
+                    <Calendar className="w-3.5 h-3.5" /> {"Founded in 2024"}
                   </span>
                 </div>
                 <p className="text-zen-anti-flash/70 text-sm leading-relaxed">
-                  <T
-                    es="Trader de futuros de CME enfocado en NQ y GC. Construyó ZenTrade después de vivir en primera persona la falta de herramientas para gestionar evaluaciones de prop firms con precisión. Combina experiencia en trading con desarrollo de producto."
-                    en="CME futures trader focused on NQ and GC. He built ZenTrade after struggling firsthand to track prop firm evaluations with any precision, combining trading experience with product development."
-                  />
+                  {"CME futures trader focused on NQ and GC. He built ZenTrade after struggling firsthand to track prop firm evaluations with any precision, combining trading experience with product development."}
                 </p>
               </div>
             </div>
@@ -208,7 +186,7 @@ export default async function AboutPage() {
 
         {/* ── Mission & values ── */}
         <section className="mb-16">
-          <h2 className="text-xl font-bold text-zen-anti-flash mb-6"><T es="Misión y valores" en="Mission and values" /></h2>
+          <h2 className="text-xl font-bold text-zen-anti-flash mb-6">{"Mission and values"}</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {VALUES.map(({ icon: Icon, title, desc }) => (
               <div key={title.en} className="bg-zen-surface border border-zen-border-soft rounded-xl p-6">
@@ -224,7 +202,7 @@ export default async function AboutPage() {
 
         {/* ── Timeline ── */}
         <section className="mb-16">
-          <h2 className="text-xl font-bold text-zen-anti-flash mb-6"><T es="Historia" en="Our story" /></h2>
+          <h2 className="text-xl font-bold text-zen-anti-flash mb-6">{"Our story"}</h2>
           <div className="space-y-0">
             {TIMELINE.map((item, i) => (
               <div key={i} className="flex gap-6 pb-8 last:pb-0">
@@ -245,28 +223,25 @@ export default async function AboutPage() {
         {/* ── Contact ── */}
         <section className="mb-16">
           <div className="bg-zen-surface border border-zen-border-soft rounded-2xl p-8">
-            <h2 className="text-lg font-bold text-zen-anti-flash mb-4"><T es="Contacto" en="Contact" /></h2>
+            <h2 className="text-lg font-bold text-zen-anti-flash mb-4">{"Contact"}</h2>
             <div className="space-y-2 text-sm text-zen-anti-flash/70">
-              <p><T es="Soporte y preguntas" en="Support and questions" />: <a href="mailto:support@zen-trader.com" className="text-zen-caribbean-green hover:underline">support@zen-trader.com</a></p>
-              <p><T es="Sede: Colombia — disponible globalmente" en="Based in Colombia, available worldwide" /></p>
-              <p><T es="Plataforma" en="Platform" />: <a href={SITE_URL} className="text-zen-caribbean-green hover:underline">zen-trader.com</a></p>
+              <p>{"Support and questions"}: <a href="mailto:support@zen-trader.com" className="text-zen-caribbean-green hover:underline">support@zen-trader.com</a></p>
+              <p>{"Based in Colombia, available worldwide"}</p>
+              <p>{"Platform"}: <a href={SITE_URL} className="text-zen-caribbean-green hover:underline">zen-trader.com</a></p>
             </div>
           </div>
         </section>
 
         {/* ── CTA ── */}
         <section className="text-center space-y-4">
-          <h2 className="text-2xl font-bold text-zen-anti-flash"><T es="¿Listo para empezar?" en="Ready to get funded?" /></h2>
+          <h2 className="text-2xl font-bold text-zen-anti-flash">{"Ready to get funded?"}</h2>
           <p className="text-zen-anti-flash/60 text-sm">
-            <T
-              es="Crea tu cuenta gratis y empieza a registrar tus trades hoy. Sin tarjeta de crédito."
-              en="Create your free account and start logging your trades today. No credit card required."
-            />
+            {"Create your free account and start logging your trades today. No credit card required."}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <CTAButton size="lg" />
             <Link href="/blog" className="text-sm text-zen-anti-flash/60 hover:text-zen-caribbean-green transition-colors flex items-center gap-1">
-              <T es="Explorar el blog" en="Read the blog" /> <ArrowRight className="w-3.5 h-3.5" />
+              {"Read the blog"} <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </section>

@@ -7,12 +7,6 @@ import type { RevengeTradingPattern } from "@/lib/utils/revenge-trading";
 import { useI18n } from "@/lib/i18n/context";
 
 const COPY = {
-  es: {
-    title: "ZenMode — Alerta de trading emocional",
-    quickReentry: "Reentrada en menos de 30 min después de una pérdida",
-    consecutiveLosses: (n: number) => `${n} pérdidas consecutivas — posible trading emocional`,
-    advice: "Considera tomarte un descanso antes de continuar operando.",
-  },
   en: {
     title: "ZenMode — Emotional trading alert",
     quickReentry: "Re-entry less than 30 min after a loss",
@@ -33,7 +27,7 @@ const PATTERN_ICONS = {
 export function RevengeTradingAlert({ patterns }: Props) {
   const [dismissed, setDismissed] = useState(false);
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
 
   if (dismissed || patterns.length === 0) return null;
 

@@ -30,14 +30,6 @@ interface TrustBadgesProps {
 
 export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps) {
   const copy = {
-    es: {
-      guarantee: 'Reembolso en 7 días',
-      guaranteeSub: 'Solicítalo por email',
-      payment: 'Pago seguro',
-      paymentSub: 'Procesado por PayPal',
-      compatible: 'Hecho para las reglas de',
-      disclaimer: 'Marcas de sus respectivos dueños. ZenTrade no está afiliado ni respaldado por estas empresas.',
-    },
     en: {
       guarantee: '7-day refund window',
       guaranteeSub: 'Request it by email',
@@ -46,7 +38,7 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
       compatible: 'Built for the rules of',
       disclaimer: 'Trademarks belong to their owners. ZenTrade is not affiliated with or endorsed by these firms.',
     },
-  }[locale];
+  }.en;
 
   return (
     <div className={`flex flex-wrap items-center justify-center gap-x-8 gap-y-5 ${className}`}>
@@ -97,9 +89,8 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
 
 export function TrustBadgesCompact({ className = '', locale = 'es' }: TrustBadgesProps) {
   const copy = {
-    es: { guarantee: 'Reembolso en 7 días', compatible: 'Hecho para' },
     en: { guarantee: '7-day refund window', compatible: 'Built for' },
-  }[locale];
+  }.en;
 
   return (
     <div className={`flex flex-wrap items-center justify-center gap-4 ${className}`}>

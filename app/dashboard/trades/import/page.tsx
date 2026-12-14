@@ -11,12 +11,10 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { usePlan } from '@/lib/hooks/usePlan'
-import { useTr } from "@/lib/i18n/use-tr";
 
 type AccountSummary = { id: string; name: string; broker: string; initial_balance: number }
 
 export default function ImportPage() {
-  const { tr } = useTr()
   const plan = usePlan()
   const [accounts, setAccounts] = useState<AccountSummary[]>([])
   const [selectedAccount, setSelectedAccount] = useState<string>('')
@@ -52,13 +50,13 @@ export default function ImportPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-zen-anti-flash">{tr("Importar Trades", "Import Trades")}</h1>
-          <p className="text-zen-text-muted">{tr("Sube un archivo CSV con tus trades desde tu plataforma de trading", "Upload a CSV with your trades from your trading platform")}</p>
+          <h1 className="text-3xl font-bold text-zen-anti-flash">{"Import Trades"}</h1>
+          <p className="text-zen-text-muted">{"Upload a CSV with your trades from your trading platform"}</p>
         </div>
         <Link href="/dashboard/trades">
           <Button variant="outline" className="gap-2 border-zen-border-soft text-zen-anti-flash hover:bg-zen-surface">
             <ArrowLeft className="h-4 w-4" />
-            {tr("Volver", "Back")}
+            {"Back"}
           </Button>
         </Link>
       </div>
@@ -69,11 +67,11 @@ export default function ImportPage() {
           <UpgradePrompt
             requiredPlan="pro"
             variant="card"
-            message={{ es: "Import CSV automático requiere Professional", en: "CSV import requires Professional" }}
+            message={{ en: "CSV import requires Professional" }}
           />
           <p className="text-center text-sm text-zen-text-muted mt-4">
-            {tr("Con Starter estás registrando cada trade manualmente.", "On Starter you log every trade by hand.")}<br />
-            {tr("Professional importa todo en 1 clic desde Rithmic, NinjaTrader y Tradovate.", "Professional imports everything in 1 click from Rithmic, NinjaTrader and Tradovate.")}
+            {"On Starter you log every trade by hand."}<br />
+            {"Professional imports everything in 1 click from Rithmic, NinjaTrader and Tradovate."}
           </p>
         </div>
       ) : !plan.loading && (plan.isPro || plan.isZenMode) ? (
@@ -99,7 +97,7 @@ export default function ImportPage() {
       ) : (
         /* Loading plan state */
         <div className="flex items-center justify-center py-24">
-          <div className="text-zen-anti-flash/40 text-sm">{tr("Cargando...", "Loading...")}</div>
+          <div className="text-zen-anti-flash/40 text-sm">{"Loading..."}</div>
         </div>
       )}
     </div>

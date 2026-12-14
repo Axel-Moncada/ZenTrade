@@ -22,22 +22,11 @@ const COPY = {
     remember: "Remembered it?",
     login: "Log in",
   },
-  es: {
-    back: "Volver a iniciar sesión",
-    title: "Recupera tu contraseña",
-    subtitle: "Escribe el email con el que te registraste y te enviaremos un enlace para elegir una nueva.",
-    sending: "Enviando...",
-    send: "Enviar enlace",
-    sent: "Si existe una cuenta con ese email, el enlace va en camino. Revisa la bandeja de entrada y el spam.",
-    error: "No pudimos enviar el email. Inténtalo de nuevo.",
-    remember: "¿La recordaste?",
-    login: "Inicia sesión",
-  },
 } as const;
 
 export default function ForgotPasswordPage() {
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -89,7 +78,7 @@ export default function ForgotPasswordPage() {
               autoComplete="email"
               placeholder="you@email.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={e => setEmail(e.target.value)}
               required
               disabled={loading}
               className="bg-zen-surface border-zen-border-soft text-zen-anti-flash placeholder:text-zen-text-muted focus:border-zen-caribbean-green"

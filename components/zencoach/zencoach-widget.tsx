@@ -62,32 +62,6 @@ const COPY = {
     upgradeToUnlock: 'Upgrade to ZenMode to unlock',
     trialTimeLeft: 'Trial',
   },
-  es: {
-    title: 'ZenCoach',
-    trialBadge: 'Prueba 5 min',
-    selectAccount: 'Selecciona la cuenta para esta sesión:',
-    noAccounts: 'No tienes cuentas activas.',
-    loadingSession: 'Cargando sesión…',
-    closeSession: 'Cerrar sesión',
-    newSession: 'Nueva sesión',
-    sessionClosed: 'Sesión cerrada',
-    placeholder: 'Escribe un mensaje… (Ctrl+V para pegar screenshots)',
-    uploading: 'Subiendo…',
-    tradeRegistered: 'Trade registrado',
-    connecting: 'Error de conexión. Revisa tu internet e intenta de nuevo.',
-    aiUnavailable: 'ZenCoach no está disponible en este momento. Intenta de nuevo en un minuto.',
-    trialOver: 'Se terminó tu prueba gratis de ZenCoach. Pásate a ZenMode para seguir con coaching sobre tus trades reales.',
-    planRequired: 'ZenCoach con los datos de tu cuenta es parte de ZenMode.',
-    sessionExpired: 'Tu sesión expiró. Recarga la página e inicia sesión de nuevo.',
-    trialWelcome: "¡Hola! Soy **ZenCoach**, tu coach de trading IA. Estoy aquí para ayudarte a tradear mejor — ya sea con psicología, reglas de prop firms o revisando tu desempeño. En la versión completa también puedo registrar trades con una captura de pantalla.\n\nCuéntame: ¿con qué prop firm estás trabajando y cuál es tu mayor reto ahora mismo?",
-    trialEndedTitle: "Tu prueba de 5 minutos ha terminado 🎯",
-    trialEndedBody: "¿Te fue útil? Con el plan ZenMode completo tienes **sesiones de coaching ilimitadas**, registro de trades por screenshot, reportes semanales con IA, detección de revenge trading en tiempo real, y tu historial de trading analizado por ZenCoach todos los días.",
-    trialCta: "Actualizar a ZenMode — $59/mes",
-    trialAlreadyUsed: "Ya usaste tu prueba gratuita.",
-    tryTrial: 'Prueba ZenCoach gratis (5 min)',
-    upgradeToUnlock: 'Actualiza a ZenMode para acceder',
-    trialTimeLeft: 'Prueba',
-  },
 };
 
 type ChatErrorKey = 'aiUnavailable' | 'trialOver' | 'planRequired' | 'sessionExpired';
@@ -122,7 +96,7 @@ function formatTime(seconds: number): string {
 export function ZenCoachWidget() {
   const plan = usePlan();
   const { locale } = useI18n();
-  const c = COPY[locale as 'en' | 'es'] ?? COPY.en;
+  const c = COPY.en;
 
   const isZenMode = plan.isZenMode;
   const isAuthenticated = !plan.loading;
@@ -246,9 +220,7 @@ export function ZenCoachWidget() {
             setMessages([{
               id: 'greeting',
               role: 'assistant',
-              content: locale === 'es'
-                ? `¡Hola! Soy ZenCoach, tu asistente de trading IA para la cuenta **${account.name}**. Puedo revisar tus trades, analizar tu desempeño, ayudarte con el plan de trading o registrar trades directamente. ¿Cómo puedo ayudarte hoy?`
-                : `Hi! I'm ZenCoach, your AI trading assistant for the **${account.name}** account. I can review your trades, analyze your performance, help with your trading plan, or register trades directly. How can I help you today?`,
+              content: `Hi! I'm ZenCoach, your AI trading assistant for the **${account.name}** account. I can review your trades, analyze your performance, help with your trading plan, or register trades directly. How can I help you today?`,
             }]);
           }, 100);
         }
@@ -262,7 +234,7 @@ export function ZenCoachWidget() {
   async function sendMessage() {
     if ((!input.trim() && !pendingImage) || isSending) return;
 
-    const text = input.trim() || (locale === 'es' ? 'Analiza este trade.' : 'Analyze this trade.');
+    const text = input.trim() || (('Analyze this trade.'));
     const imgUrl = pendingImage?.url ?? undefined;
 
     const userMsg: Message = { id: `u-${Date.now()}`, role: 'user', content: text, image_url: imgUrl };
@@ -458,7 +430,7 @@ export function ZenCoachWidget() {
                 <button
                   onClick={resetWidget}
                   className="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-600 hover:text-zinc-400 transition-colors"
-                  title={locale === 'es' ? 'Cambiar cuenta' : 'Switch account'}
+                  title={'Switch account'}
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
@@ -561,7 +533,7 @@ export function ZenCoachWidget() {
                       {isUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
                     </button>
                   ) : (
-                    <div className="p-1.5 shrink-0 self-end mb-0.5" title={locale === 'es' ? 'Disponible en ZenMode' : 'Available in ZenMode'}>
+                    <div className="p-1.5 shrink-0 self-end mb-0.5" title={'Available in ZenMode'}>
                       <ImagePlus className="w-4 h-4 text-zinc-700" />
                     </div>
                   )}

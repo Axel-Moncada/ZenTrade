@@ -24,24 +24,12 @@ const COPY = {
     error: "Could not update your password. Try again.",
     newLink: "Request a new link",
   },
-  es: {
-    back: "Volver a iniciar sesión",
-    title: "Elige una nueva contraseña",
-    subtitle: "Usa al menos 6 caracteres. Seguirás con la sesión iniciada al guardarla.",
-    password: "Nueva contraseña",
-    confirm: "Confirma la nueva contraseña",
-    mismatch: "Las contraseñas no coinciden",
-    saving: "Guardando...",
-    save: "Guardar contraseña",
-    error: "No pudimos actualizar tu contraseña. Inténtalo de nuevo.",
-    newLink: "Pedir un enlace nuevo",
-  },
 } as const;
 
 export default function ResetPasswordPage() {
   const router = useRouter();
   const { locale } = useI18n();
-  const c = COPY[locale];
+  const c = COPY.en;
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [loading, setLoading] = useState(false);
@@ -103,7 +91,7 @@ export default function ResetPasswordPage() {
             autoComplete="new-password"
             minLength={6}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={e => setPassword(e.target.value)}
             required
             disabled={loading}
             className={inputClass}
@@ -117,7 +105,7 @@ export default function ResetPasswordPage() {
             autoComplete="new-password"
             minLength={6}
             value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
+            onChange={e => setConfirm(e.target.value)}
             required
             disabled={loading}
             className={inputClass}

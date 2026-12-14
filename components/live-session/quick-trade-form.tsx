@@ -15,17 +15,6 @@ interface QuickTradeFormProps {
 }
 
 const TEXT = {
-  es: {
-    title: "Registro rápido",
-    instrument: "Instrumento",
-    contracts: "Contratos",
-    amount: "Monto ($)",
-    followed: "Seguí mi plan",
-    win: "+ Ganancia",
-    loss: "− Pérdida",
-    invalid: "Ingresa un monto mayor a 0",
-    error: "No se pudo registrar el trade",
-  },
   en: {
     title: "Quick log",
     instrument: "Instrument",
@@ -60,7 +49,7 @@ export function QuickTradeForm({
   locale,
   onCreated,
 }: QuickTradeFormProps) {
-  const t = TEXT[locale];
+  const t = TEXT.en;
   const initialInstrument =
     instruments.find((i) => i.symbol === defaultSymbol)?.id ?? instruments[0]?.id ?? "";
   const [instrumentId, setInstrumentId] = useState(initialInstrument);
@@ -94,7 +83,7 @@ export function QuickTradeForm({
           followed_plan: followedPlan,
           entry_time: slot,
           exit_time: slot,
-          notes: locale === "es" ? "Registrado desde Sesión en Vivo" : "Logged from Live Session",
+          notes: "Logged from Live Session",
         }),
       });
       if (!res.ok) {
@@ -118,7 +107,7 @@ export function QuickTradeForm({
       <div className="grid grid-cols-2 gap-2">
         <label className="col-span-2 space-y-1 text-[11px] text-zen-anti-flash/60">
           {t.instrument}
-          <select className={inputClass} value={instrumentId} onChange={(e) => setInstrumentId(e.target.value)}>
+          <select className={inputClass} value={instrumentId} onChange={e => setInstrumentId(e.target.value)}>
             {instruments.map((i) => (
               <option key={i.id} value={i.id}>
                 {i.symbol} — {i.name}
@@ -152,7 +141,7 @@ export function QuickTradeForm({
           aria-label={t.contracts}
           placeholder={t.contracts}
           value={contracts}
-          onChange={(e) => setContracts(e.target.value)}
+          onChange={e => setContracts(e.target.value)}
         />
         <input
           className={`${inputClass} col-span-2`}
@@ -162,11 +151,11 @@ export function QuickTradeForm({
           inputMode="decimal"
           placeholder={t.amount}
           value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          onChange={e => setAmount(e.target.value)}
         />
       </div>
       <label className="flex items-center gap-2 text-xs text-zen-anti-flash/80">
-        <input type="checkbox" checked={followedPlan} onChange={(e) => setFollowedPlan(e.target.checked)} />
+        <input type="checkbox" checked={followedPlan} onChange={e => setFollowedPlan(e.target.checked)} />
         {t.followed}
       </label>
       <div className="grid grid-cols-2 gap-2">

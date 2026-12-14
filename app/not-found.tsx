@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useTr } from "@/lib/i18n/use-tr";
 
 const CANDLESTICKS = [
   { h: 72, o: 58, c: 65, l: 50, bull: true },
@@ -27,7 +26,6 @@ const TICKER_ITEMS = [
 ];
 
 export default function NotFound() {
-  const { tr } = useTr();
   const [visible, setVisible] = useState(false);
   const [tick, setTick]       = useState(0);
 
@@ -281,7 +279,7 @@ export default function NotFound() {
                 marginTop: 6,
               }}
             >
-              {tr("404 / ROUTE_NOT_FOUND — drawdown máximo alcanzado", "404 / ROUTE_NOT_FOUND — max drawdown hit")}
+              {"404 / ROUTE_NOT_FOUND — max drawdown hit"}
             </div>
           </div>
 
@@ -380,7 +378,7 @@ export default function NotFound() {
               lineHeight: 1.6,
             }}
           >
-            {tr("Esta página no existe — como una trade que nunca encontró contraparte.", "This page doesn't exist, like an order that never got filled.")}
+            {"This page doesn't exist, like an order that never got filled."}
           </p>
         </div>
 
@@ -410,11 +408,11 @@ export default function NotFound() {
               textDecoration: "none",
               transition: "opacity 0.2s, transform 0.2s",
             }}
-            onMouseEnter={(e) => {
+            onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.opacity = "0.88";
               (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)";
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.opacity = "1";
               (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
             }}
@@ -422,7 +420,7 @@ export default function NotFound() {
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M2 8h12M2 8l4-4M2 8l4 4" stroke="#001B1F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-            {tr("Volver al Dashboard", "Back to Dashboard")}
+            {"Back to Dashboard"}
           </Link>
           <Link
             href="/"
@@ -440,16 +438,16 @@ export default function NotFound() {
               border: "1px solid rgba(242,243,244,0.12)",
               transition: "border-color 0.2s, color 0.2s",
             }}
-            onMouseEnter={(e) => {
+            onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,193,124,0.4)";
               (e.currentTarget as HTMLElement).style.color = "#F2F3F4";
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.borderColor = "rgba(242,243,244,0.12)";
               (e.currentTarget as HTMLElement).style.color = "rgba(242,243,244,0.7)";
             }}
           >
-            {tr("Ir al Inicio", "Go to Home")}
+            {"Go to Home"}
           </Link>
         </div>
 

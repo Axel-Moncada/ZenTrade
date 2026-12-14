@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error("Unexpected error in GET /api/daily-summaries:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
@@ -167,7 +167,7 @@ export async function PATCH(request: NextRequest) {
   } catch (error) {
     console.error("Unexpected error in PATCH /api/daily-summaries:", error);
     return NextResponse.json(
-      { error: "Error interno del servidor" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }

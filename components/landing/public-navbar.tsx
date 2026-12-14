@@ -23,7 +23,7 @@ export default function PublicNavbar({ isAuthenticated = false }: PublicNavbarPr
     { label: t.landing.pricing, href: "/pricing" },
     { label: t.landing.faq, href: "/#faq" },
     { label: "Blog", href: "/blog" },
-    { label: locale === "es" ? "Nosotros" : "About", href: "/about" },
+    { label: "About", href: "/about" },
   ];
 
   useEffect(() => {

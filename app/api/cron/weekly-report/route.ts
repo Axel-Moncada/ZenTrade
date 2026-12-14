@@ -143,7 +143,7 @@ export async function GET(request: Request) {
       const { error: emailError } = await resend.emails.send({
         from: FROM_EMAIL,
         to: reportData.userEmail,
-        subject: `Tu semana en ${reportData.account.name} — ${pnlSign}$${Math.abs(reportData.stats.totalPnl).toFixed(2)}`,
+        subject: `Your week on ${reportData.account.name} — ${pnlSign}$${Math.abs(reportData.stats.totalPnl).toFixed(2)}`,
         html,
       });
 
