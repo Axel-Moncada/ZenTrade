@@ -40,7 +40,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 - **Nada de reseñas, ratings ni testimonios inventados** en el sitio ni en el schema (regla de la FTC de 2024 y política de Google). Solo datos reales (`lib/reviews/`).
 - Prop firms: no inventes reglas ni estadísticas. Verifícalas y cita la fuente.
 - **Marca**: se escribe **"ZenTrade"** en todo texto visible, metadata, schema y `llms.txt` (no "Zentrade"). El dominio (`zen-trader.com`), slugs, keys y nombres de archivo no cambian.
-- **Trabajo con `PROYECTO GENERAL/`**: Claude (chat) hace los análisis y deja documentos de tareas ahí; Claude Code implementa en orden, un PR por bloque, y deja un reporte en `PROYECTO GENERAL/REPORTES/`.
+- **Trabajo con `PROYECTO GENERAL/`**: Claude (chat) hace los análisis y deja documentos de tareas ahí; Claude Code implementa en orden, un PR por bloque, y deja un reporte en `PROYECTO GENERAL/REPORTES/`. **Al cerrar cada sesión, actualiza `PROYECTO GENERAL/BITACORA.md`** (qué se hizo, qué falta, qué hace Axel, ideas de mejora): es lo que lee Claude app para el siguiente análisis.
 
 ## Preferencias de usuario
 - Timezone editable por usuario (default `America/Bogota`).
