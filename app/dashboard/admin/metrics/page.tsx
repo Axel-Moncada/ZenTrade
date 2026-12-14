@@ -28,6 +28,10 @@ export default async function MetricsPage() {
   if (!user) redirect('/login')
   if (!user.email || !isAdmin(user.email)) redirect('/dashboard')
 
+  // T2.3: recalcula la marca de bots (si la migración 028 no está aplicada, se ignora)
+  const { error: botRefreshError } = await supabaseAdmin.rpc("refresh_suspected_bots")
+  if (botRefreshError) console.error("[admin/metrics] refresh_suspected_bots:", botRefreshError.message)
+
   // ── Queries en paralelo ───────────────────────────────────────────────────
   const [
     { data: { users: allUsers } },
@@ -37,20 +41,25 @@ export default async function MetricsPage() {
     { data: subscriptions },
     { count: recentSignups },
     { count: tradesThisWeek },
+    { data: botProfiles },
   ] = await Promise.all([
     supabaseAdmin.auth.admin.listUsers({ perPage: 1000 }),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('accounts').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('subscriptions').select('plan_key, status').in('status', ['active', 'on_trial']),
-    supabaseAdmin.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)),
+    supabaseAdmin.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)).eq('is_suspected_bot', false),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)),
+    supabaseAdmin.from('profiles').select('id').eq('is_suspected_bot', true),
   ])
 
-  const totalUsers = allUsers?.length ?? 0
-  const activeLastMonth = allUsers?.filter(u =>
+  // Usuarios reales = sin las cuentas marcadas como bot (no se borran, solo no cuentan)
+  const botIds = new Set((botProfiles ?? []).map((p: { id: string }) => p.id))
+  const realUsers = (allUsers ?? []).filter(u => !botIds.has(u.id))
+  const totalUsers = realUsers.length
+  const activeLastMonth = realUsers.filter(u =>
     u.last_sign_in_at && new Date(u.last_sign_in_at) > new Date(daysAgo(30))
-  ).length ?? 0
+  ).length
 
   // Distribución de planes
   const planDist: Record<string, number> = { free: 0, starter: 0, pro: 0, zenmode: 0 }
@@ -95,7 +104,7 @@ export default async function MetricsPage() {
       {/* ── KPIs principales ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Usuarios totales', value: fmt(totalUsers), sub: `${activeLastMonth} activos último mes` },
+          { label: 'Usuarios reales', value: fmt(totalUsers), sub: `${activeLastMonth} activos último mes · ${fmt(botIds.size)} bots excluidos` },
           { label: 'Nuevos esta semana', value: fmt(recentSignups ?? 0), sub: 'Registros últimos 7 días' },
           { label: 'Trades totales', value: fmt(totalTrades ?? 0), sub: `${fmt(tradesThisWeek ?? 0)} esta semana` },
           { label: 'Cuentas', value: fmt(totalAccounts ?? 0), sub: `${fmt(newsletterSubs ?? 0)} suscriptores newsletter` },

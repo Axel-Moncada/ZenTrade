@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
 import type { Account } from "@/types/accounts";
 import { UpgradePrompt } from "@/components/shared/upgrade-prompt";
+import { reportMilestone } from "@/lib/analytics/report-milestone";
 
 interface AccountFormProps {
   account?: Account;
@@ -104,6 +105,7 @@ export function AccountForm({ account, mode }: AccountFormProps) {
         return;
       }
 
+      if (mode === "create") void reportMilestone("account_created");
       router.push("/dashboard/accounts");
       router.refresh();
     } catch (err) {

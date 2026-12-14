@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import { Providers } from "./providers";
 import { SupportChat } from "@/components/landing/support-chat";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 
 const GA_ID = "G-DD0ZL0XYVT";
 // Tag de Google Ads (AW-…): solo si está configurado. Las conversiones se importan desde GA4.
@@ -106,6 +107,8 @@ export default function RootLayout({
           <SupportChat />
           <Toaster richColors theme="dark" position="bottom-right" />
         </Providers>
+        {/* T2.4: Vercel Web Analytics (Axel lo activa en el panel de Vercel → Analytics) */}
+        <Analytics />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
           strategy="afterInteractive"

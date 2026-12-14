@@ -47,6 +47,8 @@ export async function trackSignupCompletion(
       fbclid: attribution.fbclid ?? null,
       landing_path: attribution.landing_path ?? null,
       country: attribution.country ?? null,
+      referrer: attribution.referrer ?? null,
+      browser_language: attribution.browser_language ?? null,
       signup_locale: locale,
       signup_method: method,
       signup_tracked_at: new Date().toISOString(),

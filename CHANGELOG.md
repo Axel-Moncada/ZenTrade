@@ -6,6 +6,22 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (5) — Bloque 2: registro limpio y medición
+
+Rama `feat/bloque-2-registro`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-2.md`.
+
+- **[T2.1]** Causa de los "confirmados sin sesión": `/api/auth/confirm` canjeaba el token en el GET y los escáneres de correo lo quemaban. Ahora el enlace abre `/auth/confirm` (botón + POST con chequeo de `Origin`); el GET viejo solo redirige a esa página. Plantillas de email actualizadas. Se cerró una redirección abierta en `/api/auth/callback` (`?next=`).
+- **[T2.2]** Cloudflare Turnstile (`components/auth/turnstile.tsx`, invisible) en registro, login y recuperar contraseña; el token va a Supabase Auth (`captchaToken`), que lo valida. Así se bloquea también a los bots que llaman a Supabase directo. Nueva variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+- **[T2.3]** `supabase/028_suspected_bots.sql`: `profiles.is_suspected_bot` + `refresh_suspected_bots()`. Las métricas del admin muestran usuarios reales.
+- **[T2.4]** `@vercel/analytics` (`<Analytics />` en el root layout).
+- **[T2.5]** Atribución con `referrer` (solo host) y `browser_language` (`supabase/029_signup_origin_and_funnel.sql`); 3 tests nuevos.
+- **[T2.6]** Eventos `email_confirmed`, `first_login`, `account_created`, `first_trade` (manual/import) una vez por usuario vía `POST /api/analytics/milestone`; `tool_used` reemplaza a `calculator_used`. Todos los eventos también van a Vercel (los custom events solo se registran en el plan Pro).
+- **[T2.7]** Reporte: PayPal es la única pasarela (confirm + webhook con firma). Sin código de FastSpring; carpeta vacía de Wompi.
+- Validado: `tsc`, 116 tests y `build` sin warnings.
+- **Pendiente (👤):** aplicar 028 y 029 antes del merge; pegar plantillas; Turnstile en orden Cloudflare → Vercel → Supabase; activar Web Analytics.
+
+---
+
 ## 2026-12-14 (4) — Firmas de la home sin la imagen de logos (Pedido 5)
 
 - `components/shared/trust-badges.tsx`: la imagen `/assets/prop-firm-logos.webp` (FTMO, Apex, Topstep, Tradoverse, Uprofit) se reemplazó por texto **Apex · Topstep · Lucid · Tradeify · FTMO**. No hay logos oficiales en el repo y no se inventan. Imagen borrada.

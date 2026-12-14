@@ -29,6 +29,7 @@ import { TradesList } from "@/components/trades/trades-list";
 import { TradeForm } from "@/components/trades/trade-form";
 import { DailyPhotoUpload } from "@/components/calendar/daily-photo-upload";
 import { createClient } from "@/lib/supabase/client";
+import { reportMilestone } from "@/lib/analytics/report-milestone";
 
 interface DayModalProps {
   open: boolean;
@@ -152,6 +153,7 @@ export function DayModal({
       });
 
       if (response.ok) {
+        void reportMilestone("first_trade", "manual");
         await fetchTrades();
         await onSummaryUpdate();
         setShowTradeForm(false);

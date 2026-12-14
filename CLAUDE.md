@@ -36,7 +36,9 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 - **Conversión sin mentiras**: todo cambio de UI o copy se piensa para convertir (CTA claro, fricción mínima, beneficio concreto), pero **nunca prometas algo que el código no hace**. Verifica cada feature, integración, precio o plazo antes de escribirlo; lo que no existe va como *Coming soon*. (FTC: publicidad engañosa = multas y chargebacks.)
 - **Cobro y reembolsos**: se cobra **desde el día 1** (no hay free trial). El cliente puede **solicitar un reembolso por escrito** a support@zen-trader.com **dentro de los 7 días** siguientes a su primer pago y el fundador decide caso por caso. Nunca escribas "free trial", "money-back guarantee" ni "no questions asked". La frase aprobada: *"Not happy? Email us within 7 days of your first payment to request a refund."*
 - Desktop-first, pero usable en móvil.
-- Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `024_qa_fixes.sql`).
+- Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `029_signup_origin_and_funnel.sql`).
+- **Auth con captcha (2026-12-14)**: registro, login y recuperar contraseña pasan `captchaToken` (Cloudflare Turnstile) a Supabase Auth. Todo formulario nuevo que llame a `signUp`, `signInWithPassword`, `signInWithOtp` o `resetPasswordForEmail` debe usar `<TurnstileWidget>` y `captchaTokenField`, o fallará cuando el captcha de Supabase esté activo.
+- **Enlaces de email**: van a `/auth/confirm` (botón + POST). Nunca canjees un token con un GET: los escáneres de correo lo queman.
 - **Nada de reseñas, ratings ni testimonios inventados** en el sitio ni en el schema (regla de la FTC de 2024 y política de Google). Solo datos reales (`lib/reviews/`).
 - Prop firms: no inventes reglas ni estadísticas. Verifícalas y cita la fuente.
 - **Marca**: se escribe **"ZenTrade"** en todo texto visible, metadata, schema y `llms.txt` (no "Zentrade"). El dominio (`zen-trader.com`), slugs, keys y nombres de archivo no cambian.

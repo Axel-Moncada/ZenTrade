@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/select'
 
 import { detectDateOrder, normalizeCsvDate } from '@/lib/utils/csv-date'
+import { reportMilestone } from "@/lib/analytics/report-milestone";
 
 interface ImportCSVProps {
   accountId: string
@@ -547,6 +548,7 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
         throw new Error(data.error || 'Import failed')
       }
 
+      if (data.imported > 0) void reportMilestone('first_trade', 'import')
       setSuccess(`${data.imported} trades imported successfully`)
       setParsedData([])
       onImportSuccess()

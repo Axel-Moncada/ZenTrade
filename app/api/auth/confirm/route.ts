@@ -4,23 +4,53 @@ import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attributio
 import { trackSignupCompletion } from "@/lib/analytics/save-signup-attribution";
 import { defaultDestination, emailLinkSchema, safeNextPath } from "@/lib/auth/email-link";
 
-/**
- * Enlaces de email de Supabase con token_hash (plantillas en supabase/templates/).
- * Funciona en cualquier navegador: no depende del code verifier de PKCE.
- */
-export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url);
+function baseUrlOf(request: NextRequest): string {
+  const { origin } = new URL(request.url);
   const forwardedHost = request.headers.get("x-forwarded-host");
   const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
-  const baseUrl = forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin;
+  return forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin;
+}
 
+/**
+ * GET: enlaces de email ya enviados (plantillas viejas apuntaban aquí).
+ * NO canjea el token: los escáneres de correo hacen GET y lo quemaban (T2.1).
+ * Redirige a la página con el botón de confirmación.
+ */
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const target = new URL("/auth/confirm", baseUrlOf(request));
+  for (const key of ["token_hash", "type", "next"] as const) {
+    const value = searchParams.get(key);
+    if (value) target.searchParams.set(key, value);
+  }
+  return NextResponse.redirect(target, 303);
+}
+
+/**
+ * POST: lo envía el botón de /auth/confirm. Aquí sí se canjea el token (verifyOtp con
+ * token_hash, sin depender del code verifier de PKCE) y se abre la sesión.
+ */
+export async function POST(request: NextRequest) {
+  const baseUrl = baseUrlOf(request);
+
+  // Solo formularios de nuestro propio sitio (evita que otro sitio inicie sesión por el usuario)
+  const originHeader = request.headers.get("origin");
+  if (originHeader && new URL(originHeader).host !== new URL(baseUrl).host) {
+    return NextResponse.redirect(`${baseUrl}/login?error=invalid_link`, 303);
+  }
+
+  const form = await request.formData();
+  const field = (k: string) => {
+    const v = form.get(k);
+    return typeof v === "string" && v.length > 0 ? v : undefined;
+  };
   const parsed = emailLinkSchema.safeParse({
-    token_hash: searchParams.get("token_hash") ?? undefined,
-    type: searchParams.get("type") ?? undefined,
-    next: searchParams.get("next") ?? undefined,
+    token_hash: field("token_hash"),
+    type: field("type"),
+    next: field("next"),
   });
   if (!parsed.success) {
-    return NextResponse.redirect(`${baseUrl}/login?error=invalid_link`);
+    return NextResponse.redirect(`${baseUrl}/login?error=invalid_link`, 303);
   }
 
   const { token_hash, type, next } = parsed.data;
@@ -29,7 +59,7 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     console.error("[auth/confirm] verifyOtp error:", error.message, "| type:", type);
-    return NextResponse.redirect(`${baseUrl}/login?error=link_expired`);
+    return NextResponse.redirect(`${baseUrl}/login?error=link_expired`, 303);
   }
 
   let target = `${baseUrl}${safeNextPath(next, defaultDestination(type))}`;
@@ -50,5 +80,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(target);
+  return NextResponse.redirect(target, 303);
 }

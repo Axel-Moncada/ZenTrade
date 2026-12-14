@@ -3,22 +3,22 @@ import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion } from "@/lib/analytics/save-signup-attribution";
+import { safeNextPath } from "@/lib/auth/email-link";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/dashboard";
+  // Solo rutas internas: sin esto, ?next=@otro-sitio.com redirigía fuera de ZenTrade
+  const next = safeNextPath(searchParams.get("next") ?? undefined, "/dashboard");
 
   const forwardedHost = request.headers.get("x-forwarded-host");
   const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
   const baseUrl = forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin;
 
-  console.log("[auth/callback] code:", !!code, "| origin:", origin, "| baseUrl:", baseUrl);
-
   if (code) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    console.log("[auth/callback] exchangeCodeForSession error:", error?.message ?? "none");
+    if (error) console.error("[auth/callback] exchangeCodeForSession error:", error.message);
     if (!error) {
       // Registro completado (email confirmado o Google): atribución + sign_up una sola vez
       let target = `${baseUrl}${next}`;

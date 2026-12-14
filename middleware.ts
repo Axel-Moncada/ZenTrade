@@ -60,14 +60,19 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Atribución de la pauta (UTM, gclid, fbclid, país) en cookie first-party
+  // Atribución de la pauta (UTM, gclid, fbclid, país, referrer, idioma) en cookie first-party
   const { pathname, searchParams } = request.nextUrl;
   if (request.method === "GET" && !pathname.startsWith("/api") && !pathname.startsWith("/dashboard")) {
     const attribution = nextAttribution(
       parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value),
       searchParams,
-      pathname,
-      request.headers.get("x-vercel-ip-country")
+      {
+        pathname,
+        country: request.headers.get("x-vercel-ip-country"),
+        referer: request.headers.get("referer"),
+        acceptLanguage: request.headers.get("accept-language"),
+        host: request.headers.get("host") ?? request.nextUrl.host,
+      }
     );
     if (attribution) {
       supabaseResponse.cookies.set(ATTRIBUTION_COOKIE, serializeAttribution(attribution), {

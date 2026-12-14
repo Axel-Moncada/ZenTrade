@@ -3,10 +3,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion, type SignupMethod } from "@/lib/analytics/save-signup-attribution";
+import { CAPTCHA_ERROR_MESSAGE, captchaTokenField, isCaptchaError } from "@/lib/auth/captcha";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),
+  captchaToken: captchaTokenField,
 });
 
 export async function POST(request: NextRequest) {
@@ -21,15 +23,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { email, password } = validation.data;
+    const { email, password, captchaToken } = validation.data;
     const supabase = await createClient();
 
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: { captchaToken },
     });
 
     if (error) {
+      if (isCaptchaError(error.message)) {
+        return NextResponse.json({ error: CAPTCHA_ERROR_MESSAGE, captcha: true }, { status: 400 });
+      }
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 }

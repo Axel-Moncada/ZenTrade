@@ -3,6 +3,7 @@ import Link from "next/link";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import CTAButton from "@/components/landing/cta-button";
+import { ToolUsageTracker } from "@/components/analytics/tool-usage-tracker";
 
 export interface ToolFaq {
   q: string;
@@ -11,6 +12,8 @@ export interface ToolFaq {
 
 interface ToolPageProps {
   isAuthenticated: boolean;
+  /** Nombre para el evento tool_used (T2.6) */
+  toolName: string;
   badge: string;
   title: string;
   intro: string;
@@ -38,7 +41,7 @@ export function ToolPage(props: ToolPageProps) {
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-zen-anti-flash/70">{props.intro}</p>
         </div>
 
-        {props.calculator}
+        <ToolUsageTracker toolName={props.toolName}>{props.calculator}</ToolUsageTracker>
 
         <article className="mx-auto mt-16 max-w-3xl space-y-10">
           {props.sections.map((s) => (
