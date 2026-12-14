@@ -12,7 +12,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "About ZenTrade — The AI Trading Journal Built for Prop Firm Traders",
   description:
-    "ZenTrade was founded in 2024 by a futures trader to solve a real problem: no trading journal was built around prop firm rules like consistency, trailing drawdown and daily loss limits.",
+    "ZenTrade was founded in 2024 by a futures trader because no trading journal was built around prop firm rules like consistency and trailing drawdown.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     title: "About ZenTrade — Story, Mission and Founder",

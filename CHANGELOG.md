@@ -6,6 +6,15 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (2) — Meta descriptions a ≤160 caracteres (Bing Webmaster Tools)
+
+- Bing ya indexó la home, pero marcó el error "Meta Description too long or too short". 39 de las 48 URLs del sitemap tenían entre 161 y 201 caracteres.
+- Se reescribieron a 120–157 caracteres: 37 `seoDescription` de posts (incluidos los 5 programados) y 8 páginas (home, about, /vs/tradervue, calculadoras, plantilla, hubs de Apex y Topstep). Misma keyword y mismos datos; se quitaron "gets you funded", "top reason" y "2025".
+- Verificado en local: las 48 URLs servidas quedan entre 70 y 160 caracteres.
+- **Deploy del Bloque 1 verificado en producción:** sitemap con 48 URLs y nada en español ni con año, 301 activos, `llms.txt` nuevo, `lang="en"` y la clave de IndexNow con 200.
+
+---
+
 ## 2026-12-14 — Bloque 1 (higiene técnica SEO/GEO) + sitio 100 % en inglés
 
 Origen: `PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md` (Bloque 1). Reporte: `PROYECTO GENERAL/REPORTES/bloque-1.md`. Rama `seo/bloque-1` (incluye el commit de `fix/e2e-funnel`).

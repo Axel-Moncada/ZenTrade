@@ -22,7 +22,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "ZenTrade — AI Trading Journal for Prop Firm Traders | Free",
   description:
-    "The AI trading journal built for futures traders passing prop firm evaluations. Track consistency score, drawdown and detect revenge trading in real time. FTMO, Apex, TopStep.",
+    "The trading journal for futures traders in prop firm evaluations. Track consistency, drawdown and daily loss, and catch revenge trading. Free plan.",
   keywords: [
     "trading journal",
     "futures trading journal",

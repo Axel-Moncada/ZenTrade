@@ -11,7 +11,7 @@ const FILE = "/downloads/zentrade-trading-journal-template.xlsx";
 export const metadata: Metadata = {
   title: "Free Trading Journal Template (Excel & Google Sheets) for Futures Traders",
   description:
-    "Download a free trading journal template for Excel and Google Sheets. Built for futures and prop firm traders: P&L, win rate, profit factor, drawdown and consistency rule, calculated automatically.",
+    "Free trading journal template for Excel and Google Sheets, built for futures prop firm traders: P&L, win rate, profit factor, drawdown and consistency.",
   keywords: [
     "trading journal template",
     "free trading journal template",

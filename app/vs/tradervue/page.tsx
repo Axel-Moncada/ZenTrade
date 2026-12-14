@@ -7,7 +7,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "ZenTrade vs Tradervue (2026): Which Journal Is Better for Prop Firm Traders?",
   description:
-    "ZenTrade vs Tradervue for futures traders in prop firm evaluations. Compare free plans, paid pricing ($9/mo vs $29.95/mo), prop firm rule tracking and AI features.",
+    "ZenTrade vs Tradervue for futures prop firm traders: free plans, paid pricing ($9/mo vs $29.95/mo), prop firm rule tracking and AI features compared.",
   keywords: ["ZenTrade vs Tradervue", "Tradervue alternative", "Tradervue pricing", "free trading journal", "prop firm trading journal"],
   alternates: { canonical: `${SITE_URL}/vs/tradervue` },
   openGraph: {
