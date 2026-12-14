@@ -47,7 +47,7 @@ export default async function MetricsPage() {
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('accounts').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }),
-    supabaseAdmin.from('subscriptions').select('plan_key, status').in('status', ['active', 'on_trial']),
+    supabaseAdmin.from('subscriptions').select('user_id, plan_key, status, current_period_end').in('status', ['active', 'on_trial']),
     supabaseAdmin.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)).eq('is_suspected_bot', false),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)),
     supabaseAdmin.from('profiles').select('id').eq('is_suspected_bot', true),
@@ -61,15 +61,23 @@ export default async function MetricsPage() {
     u.last_sign_in_at && new Date(u.last_sign_in_at) > new Date(daysAgo(30))
   ).length
 
-  // Distribución de planes
+  // T3.3b: las pruebas de ZenMode (on_trial) no son clientes de pago: van aparte y sin bots
+  type SubRow = { user_id: string; plan_key: string; status: string; current_period_end: string | null }
+  const allSubs = (subscriptions ?? []) as SubRow[]
+  const paidSubs = allSubs.filter(s => s.status === 'active')
+  const liveTrials = allSubs.filter(s =>
+    s.status === 'on_trial' && !!s.current_period_end && new Date(s.current_period_end) > new Date() && !botIds.has(s.user_id)
+  ).length
+
+  // Distribución de planes (solo de pago)
   const planDist: Record<string, number> = { free: 0, starter: 0, pro: 0, zenmode: 0 }
   const activeSubs = new Set<string>()
-  for (const sub of subscriptions ?? []) {
+  for (const sub of paidSubs) {
     activeSubs.add(sub.plan_key)
   }
   // Count unique users per plan (take highest)
   const subsByPlan = { free: 0, starter: 0, pro: 0, zenmode: 0 }
-  for (const sub of subscriptions ?? []) {
+  for (const sub of paidSubs) {
     subsByPlan[sub.plan_key as keyof typeof subsByPlan] = (subsByPlan[sub.plan_key as keyof typeof subsByPlan] ?? 0) + 1
   }
   planDist.starter = subsByPlan.starter
@@ -105,7 +113,7 @@ export default async function MetricsPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Usuarios reales', value: fmt(totalUsers), sub: `${activeLastMonth} activos último mes · ${fmt(botIds.size)} bots excluidos` },
-          { label: 'Nuevos esta semana', value: fmt(recentSignups ?? 0), sub: 'Registros últimos 7 días' },
+          { label: 'Nuevos esta semana', value: fmt(recentSignups ?? 0), sub: `Registros últimos 7 días · ${fmt(liveTrials)} en prueba de ZenMode` },
           { label: 'Trades totales', value: fmt(totalTrades ?? 0), sub: `${fmt(tradesThisWeek ?? 0)} esta semana` },
           { label: 'Cuentas', value: fmt(totalAccounts ?? 0), sub: `${fmt(newsletterSubs ?? 0)} suscriptores newsletter` },
         ].map((kpi) => (

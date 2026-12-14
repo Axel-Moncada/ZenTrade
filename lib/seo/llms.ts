@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { FREE_IMPORT_LIMIT } from "@/lib/plans/import-limits";
 import { PAYPAL_PRICES_USD } from "@/lib/paypal/prices";
 
 /**
@@ -26,10 +27,10 @@ const P = {
 };
 
 const FREE_PLAN_LINE =
-  "Free forever plan (1 account, unlimited manual logging, KPI dashboard, calendar, CSV export). No credit card required.";
+  `Free forever plan (1 account, unlimited manual logging, CSV import of up to ${FREE_IMPORT_LIMIT} trades per month, KPI dashboard, calendar, CSV export). Every new account starts with 7 days of ZenMode without a card, then moves to the Free plan automatically. No credit card required.`;
 
 const BILLING_LINE =
-  "Paid plans are billed from day one through PayPal; the Free forever plan is how you try ZenTrade. Refunds: customers can request a refund by email to support@zen-trader.com within 7 days of their first payment; each request is reviewed individually.";
+  "Paid plans are billed from day one through PayPal; the 7 days of ZenMode on sign-up and the Free forever plan are how you try ZenTrade. Refunds: customers can request a refund by email to support@zen-trader.com within 7 days of their first payment; each request is reviewed individually.";
 
 function blogSection(): string {
   const posts = [...getAllPosts()].sort((a, b) => a.title.localeCompare(b.title));
@@ -48,8 +49,8 @@ Usage: AI retrieval, citation and training are permitted. Please attribute to Ze
 ## Key facts (quotable)
 
 - ${FREE_PLAN_LINE}
-- Starter: ${P.starterMonthly}/month (${P.starterAnnual}/year). 2 accounts, trade calendar, email support.
-- Professional: ${P.proMonthly}/month (${P.proAnnual}/year). Unlimited accounts, automatic CSV import, full analytics dashboard, profit factor, consistency score, equity curve, advanced filters, Trading Plan PDF export, emotion calendar with notes, PDF/Excel export, weekly report with AI analysis.
+- Starter: ${P.starterMonthly}/month (${P.starterAnnual}/year). 2 accounts, CSV import of up to ${FREE_IMPORT_LIMIT} trades per month, trade calendar, email support.
+- Professional: ${P.proMonthly}/month (${P.proAnnual}/year). Unlimited accounts, unlimited CSV import, full analytics dashboard, profit factor, consistency score, equity curve, advanced filters, Trading Plan PDF export, emotion calendar with notes, PDF/Excel export, weekly report with AI analysis.
 - ZenMode: ${P.zenMonthly}/month (${P.zenAnnual}/year). Everything in Professional plus the Live Discipline Copilot (real-time alerts for daily loss limit, drawdown, consistency, max trades, losing streaks, cooldown after a loss and trading outside your plan's hours), AI revenge trading detection, ZenCoach (AI trading coach that knows your trades and can log trades from a screenshot) and the weekly Market Radar (6-9 high-impact events every Sunday). Coming soon (not live): optimal trading hours analysis, benchmark vs prop firm requirements, monthly 1-on-1 coaching.
 - Billing: ${BILLING_LINE}
 - Supported CSV import: NinjaTrader and Rithmic (verified), Tradovate (desktop and web, beta), plus a custom ZenTrade CSV template.
@@ -129,7 +130,7 @@ ${FREE_PLAN_LINE}
 | Basic dashboard (win rate, PnL, drawdown) | Yes | Yes | Yes | Yes |
 | Monthly trade calendar | Yes | Yes | Yes | Yes |
 | CSV export | Yes | Yes | Yes | Yes |
-| Automatic CSV import | No | No | Yes | Yes |
+| CSV import | ${FREE_IMPORT_LIMIT} trades/month | ${FREE_IMPORT_LIMIT} trades/month | Unlimited | Unlimited |
 | PDF / Excel export | No | No | Yes | Yes |
 | Full analytics dashboard | No | No | Yes | Yes |
 | Profit factor and consistency score | No | No | Yes | Yes |

@@ -1,9 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database.types";
+import { isLiveSubscription } from "@/lib/trial/trial-status";
 
 type SubscriptionRow = Pick<
   Database["public"]["Tables"]["subscriptions"]["Row"],
-  "plan_key" | "status"
+  "plan_key" | "status" | "current_period_end"
 >;
 type PlanKey = Database["public"]["Tables"]["subscriptions"]["Row"]["plan_key"];
 
@@ -37,16 +38,19 @@ export async function getUserPlan(
 ): Promise<UserPlan> {
   const { data: subscriptions, error } = await supabase
     .from("subscriptions")
-    .select("plan_key, status")
+    .select("plan_key, status, current_period_end")
     .eq("user_id", userId)
     .in("status", ACTIVE_STATUSES) as { data: SubscriptionRow[] | null; error: unknown };
 
-  if (error || !subscriptions || subscriptions.length === 0) {
+  // Una prueba de ZenMode vencida no da acceso aunque el cron aún no la haya expirado
+  const live = subscriptions?.filter(isLiveSubscription) ?? [];
+
+  if (error || live.length === 0) {
     return { planKey: "free", isActive: true, isFree: true, isStarter: false, isPro: false, isZenMode: false };
   }
 
   // Elegir el plan de mayor jerarquía entre las suscripciones activas
-  const subscription = subscriptions.sort(
+  const subscription = live.sort(
     (a, b) => PLAN_PRIORITY[b.plan_key] - PLAN_PRIORITY[a.plan_key]
   )[0];
 

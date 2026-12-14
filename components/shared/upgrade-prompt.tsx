@@ -26,7 +26,7 @@ const PLAN_META: Record<
     monthlyPrice: 29,
     annualPrice: 249,
     highlight: {
-      en: ["Unlimited accounts", "Full analytics dashboard", "CSV import + PDF/Excel export", "Priority support"],
+      en: ["Unlimited accounts", "Full analytics dashboard", "Unlimited CSV import + PDF/Excel export", "Priority support"],
     },
   },
   zenmode: {

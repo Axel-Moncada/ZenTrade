@@ -3,6 +3,7 @@ import SignupTracker from "@/components/analytics/signup-tracker";
 import { redirect } from "next/navigation";
 import { SidebarLayout } from "@/components/dashboard/sidebar-layout";
 import { ReviewPrompt } from "@/components/reviews/review-prompt";
+import { TrialBanner } from "@/components/billing/trial-banner";
 
 function isAdminEmail(email: string): boolean {
   const adminEmails = (process.env.ADMIN_EMAILS ?? '')
@@ -40,6 +41,7 @@ export default async function DashboardLayout({
       hasCompletedTour={profile?.has_completed_tour ?? false}
     >
       <SignupTracker />
+      <TrialBanner />
       {children}
       <ReviewPrompt />
     </SidebarLayout>

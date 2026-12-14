@@ -74,6 +74,8 @@ const COPY = {
     monthly: 'Monthly',
     annual: 'Annual',
     nextCharge: 'Next charge',
+    trialEnds: 'Your 7 days of ZenMode end',
+    trialNoCharge: 'No card on file: nothing will be charged. After that you move to the Free plan and keep all your data.',
     dateFormat: 'MMMM d, yyyy',
     pastDue: 'Payment failed. Update your payment method to avoid suspension.',
     manageBilling: 'Manage billing',
@@ -156,7 +158,10 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
   }, [successParam, canceledParam]);
 
   const activeSub = cancelled ? null : subscription;
-  const activePlanSlug = activeSub?.plan_key ?? null;
+  // T3.3b: la prueba de ZenMode no es un plan pagado: se puede comprar cualquier plan y no hay cobro
+  const isTrial = activeSub?.status === 'on_trial';
+  const paidSub = isTrial ? null : activeSub;
+  const activePlanSlug = paidSub?.plan_key ?? null;
   const statusInfo = activeSub
     ? (STATUS_MAP[activeSub.status] ?? { label: { en: activeSub.status }, className: 'text-stone-400' })
     : null;
@@ -306,13 +311,17 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
             </div>
 
             <div className="flex flex-wrap gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+              {isTrial ? (
+                <span>{c.trialNoCharge}</span>
+              ) : (
               <span>
                 {c.cycle}: {activeSub.billing_interval === 'monthly' ? c.monthly : c.annual}
               </span>
+              )}
               {activeSub.current_period_end && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  {c.nextCharge}:{' '}
+                  {isTrial ? c.trialEnds : c.nextCharge}:{' '}
                   {format(new Date(activeSub.current_period_end), c.dateFormat, { locale: enUS })}
                 </span>
               )}
@@ -337,6 +346,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
                 {c.manageBilling}
               </Button>
             )}
+            {!isTrial && (
             <Button
               onClick={() => setShowCancelDialog(true)}
               variant="ghost"
@@ -345,6 +355,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
               <XCircle className="w-4 h-4 mr-2" />
               {c.cancelPlan}
             </Button>
+            )}
           </div>
         </div>
       )}
@@ -355,7 +366,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
         {/* ── Interval toggle + heading ── */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-lg font-semibold text-zen-anti-flash">
-          {activeSub ? c.availablePlans : c.choosePlan}
+          {paidSub ? c.availablePlans : c.choosePlan}
         </h2>
 
         <div
@@ -472,7 +483,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
                 >
                   {c.comingSoon}
                 </Button>
-              ) : activeSub ? (
+              ) : paidSub ? (
                 <Button
                   onClick={() => handleCheckout(plan)}
                   disabled={isLoading}

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion } from "@/lib/analytics/save-signup-attribution";
+import { grantSignupTrial } from "@/lib/trial/signup-trial";
 import { defaultDestination, emailLinkSchema, safeNextPath } from "@/lib/auth/email-link";
 
 function baseUrlOf(request: NextRequest): string {
@@ -77,6 +78,12 @@ export async function POST(request: NextRequest) {
       }
     } catch (e) {
       console.error("[auth/confirm] signup tracking failed:", e);
+    }
+    // T3.3b: 7 días de ZenMode al confirmar el email (una vez por email)
+    try {
+      await grantSignupTrial(data.user);
+    } catch (e) {
+      console.error("[auth/confirm] trial grant failed:", e);
     }
   }
 

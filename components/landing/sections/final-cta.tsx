@@ -11,7 +11,7 @@ const COPY = {
     b: "One alert.",
     sub: "Start your next eval with the rules on your screen, not in an email after you've already failed.",
     cta: "Start free",
-    note: "No card required · Free plan forever · Upgrade only if it earns its keep",
+    note: "Includes 7 days of ZenMode · No card required · Then the Free plan, forever",
   },
 } as const;
 

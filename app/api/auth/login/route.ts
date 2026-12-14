@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion, type SignupMethod } from "@/lib/analytics/save-signup-attribution";
+import { grantSignupTrial } from "@/lib/trial/signup-trial";
 import { CAPTCHA_ERROR_MESSAGE, captchaTokenField, isCaptchaError } from "@/lib/auth/captcha";
 
 const loginSchema = z.object({
@@ -52,6 +53,13 @@ export async function POST(request: NextRequest) {
       );
     } catch (e) {
       console.error("[auth/login] signup tracking failed:", e);
+    }
+
+    // T3.3b: si la prueba no se concedió al confirmar, el primer login la concede (idempotente)
+    try {
+      await grantSignupTrial(data.user);
+    } catch (e) {
+      console.error("[auth/login] trial grant failed:", e);
     }
 
     return NextResponse.json({ user: data.user, signup }, { status: 200 });

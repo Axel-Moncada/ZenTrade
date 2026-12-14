@@ -3,11 +3,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Download, Upload, Plus, Trash2, Lock } from 'lucide-react'
+import { Download, Upload, Plus, Trash2 } from 'lucide-react'
 import { TradesFilters, TradeFilters } from '@/components/trades/trades-filters'
 import { TradesTable } from '@/components/trades/trades-table'
 import { AccountSelector } from '@/components/accounts/account-selector'
-import { UpgradePrompt } from '@/components/shared/upgrade-prompt'
 import { Account } from '@/types/accounts'
 import { createClient } from '@/lib/supabase/client'
 import { Trade } from '@/types/trade'
@@ -27,7 +26,6 @@ export default function TradesPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [selectedTrades, setSelectedTrades] = useState<string[]>([])
   const [deleting, setDeleting] = useState(false)
-  const [showImportUpgrade, setShowImportUpgrade] = useState(false)
   const tradesPerPage = 20
   const { t } = useI18n()
 
@@ -219,23 +217,13 @@ export default function TradesPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2 sm:gap-3">
-          {/* Importar — bloqueado para Starter/Free */}
-          {!plan.loading && (plan.isPro || plan.isZenMode) ? (
-            <Link href="/dashboard/trades/import">
-              <Button className="gap-2 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black">
-                <Upload className="h-4 w-4" />
-                {t.trades.importBtn}
-              </Button>
-            </Link>
-          ) : (
-            <Button
-              onClick={() => setShowImportUpgrade(prev => !prev)}
-              className="gap-2 bg-zen-caribbean-green/15 hover:bg-zen-caribbean-green/25 text-zen-caribbean-green/60 border border-zen-caribbean-green/20"
-            >
-              <Lock className="h-4 w-4" />
+          {/* Importar: todos los planes (Free/Starter con tope mensual, T3.3a) */}
+          <Link href="/dashboard/trades/import">
+            <Button className="gap-2 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black">
+              <Upload className="h-4 w-4" />
               {t.trades.importBtn}
             </Button>
-          )}
+          </Link>
 
           <Button onClick={handleExport} className="gap-2 bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black">
             <Download className="h-4 w-4" />
@@ -249,18 +237,6 @@ export default function TradesPage() {
           </Link>
         </div>
       </div>
-
-      {/* Upgrade prompt inline — aparece al hacer click en el botón bloqueado */}
-      {showImportUpgrade && !plan.isPro && !plan.isZenMode && (
-        <UpgradePrompt
-          requiredPlan="pro"
-          variant="banner"
-          message={{
-            en: "CSV import from Rithmic, NinjaTrader and Tradovate requires Professional",
-          }}
-          onDismiss={() => setShowImportUpgrade(false)}
-        />
-      )}
 
       {/* Account Selector + Filters */}
       <div className="flex items-center bg-card rounded-lg border border-border px-3 sm:px-4 py-2 sm:py-3 gap-3 sm:gap-4 min-w-0">

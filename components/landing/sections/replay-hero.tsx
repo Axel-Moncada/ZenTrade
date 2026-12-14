@@ -25,7 +25,7 @@ const COPY = {
     h1b: "Your next trade did.",
     sub: "One loss. Then the revenge trade. Then another reset fee. ZenTrade tracks your prop firm's rules on every trade, and the moment you log a loss, the Live Copilot tells you to stand down.",
     cta: "Start free",
-    ctaNote: "No card required",
+    ctaNote: "Includes 7 days of ZenMode · No card required",
     planNote: "Live Copilot included in ZenMode",
     chips: ["Trailing drawdown", "Consistency rule", "Revenge alerts"],
     modeFail: "Without ZenTrade · 50K eval · MNQ",

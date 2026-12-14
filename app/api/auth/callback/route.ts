@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion } from "@/lib/analytics/save-signup-attribution";
+import { grantSignupTrial } from "@/lib/trial/signup-trial";
 import { safeNextPath } from "@/lib/auth/email-link";
 
 export async function GET(request: NextRequest) {
@@ -34,6 +35,8 @@ export async function GET(request: NextRequest) {
             url.searchParams.set("signup", method);
             target = url.toString();
           }
+          // T3.3b: 7 días de ZenMode en el primer acceso (Google o enlace con código)
+          await grantSignupTrial(user).catch((e: unknown) => console.error("[auth/callback] trial grant failed:", e));
         }
       } catch (e) {
         console.error("[auth/callback] signup tracking failed:", e);
