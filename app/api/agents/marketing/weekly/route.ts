@@ -57,7 +57,7 @@ function parseJSON<T>(text: string, fallback: T): T {
 
 const INSTAGRAM_PROMPT = `Eres el content manager de ZenTrade en Instagram.
 ZenTrade es un trading journal para traders de futuros en LATAM y USA.
-Target: traders 25-40 años que quieren pasar evaluaciones de prop firms (FTMO, Apex, TopStep, Tradoverse, Uprofit).
+Target: traders 25-40 años que quieren pasar evaluaciones de prop firms (Apex, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO).
 
 BRAND VOICE (NO NEGOCIABLES):
 - Nunca prometas rentabilidad ni ganancias

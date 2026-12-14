@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, X, Clock } from "lucide-react";
+import { FREE_IMPORT_LIMIT } from "@/lib/plans/import-limits";
 import { useI18n } from "@/lib/i18n/context";
 
 type CellValue = boolean | { en: string };
@@ -26,7 +27,7 @@ const FEATURES: FeatureRow[] = [
   { label: { en: "CSV export" }, starter: true, pro: true, zenmode: true },
 
   // ── Import & export avanzado ──────────────────────────────────────────────
-  { label: { en: "CSV import" }, starter: false, pro: true, zenmode: true },
+  { label: { en: "CSV import" }, starter: { en: `${FREE_IMPORT_LIMIT} trades/mo` }, pro: UNLIMITED, zenmode: UNLIMITED },
   { label: { en: "Unlimited PDF / Excel export" }, starter: false, pro: true, zenmode: true },
 
   // ── Analytics ────────────────────────────────────────────────────────────

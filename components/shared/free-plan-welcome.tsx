@@ -51,7 +51,7 @@ export function FreePlanWelcome() {
 
             {/* Lo que incluye */}
             <div className="flex flex-wrap gap-x-4 gap-y-1 mb-3">
-              {((["1 trading account", "Manual trade logging", "Core dashboard", "CSV export"])
+              {((["1 trading account", "Manual trade logging", "CSV import (30 trades/mo)", "Core dashboard", "CSV export"])
               ).map((f) => (
                 <span key={f} className="flex items-center gap-1 text-xs text-zen-anti-flash/70">
                   <CheckCircle2 className="h-3 w-3 text-zen-caribbean-green shrink-0" />
@@ -63,8 +63,8 @@ export function FreePlanWelcome() {
             {/* CTA */}
             <p className="text-xs text-zen-anti-flash/50 mb-3">
               {"Get"} <span className="text-zen-caribbean-green font-medium">{"Starter from $7/mo"}</span>{" "}
-              {"and unlock 2 accounts and CSV export."}{" "}
-              {"Professional adds CSV import, PDF export and the full analytics dashboard."}
+              {"and unlock 2 accounts."}{" "}
+              {"Professional adds unlimited CSV import, PDF export and the full analytics dashboard."}
             </p>
 
             <Link

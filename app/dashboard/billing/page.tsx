@@ -1,3 +1,4 @@
+import { isLiveSubscription } from '@/lib/trial/trial-status';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import BillingDashboard from '@/components/billing/billing-dashboard';
@@ -38,6 +39,7 @@ const PLAN_CONFIGS: PlanConfig[] = [
         'Unlimited manual trade logging',
         'Dashboard: win rate, P&L and drawdown in real time',
         'Monthly trade calendar',
+        'CSV import: up to 30 trades/month',
         'CSV export of all your trades',
         'Per-account rule tracking (drawdown, daily limit)',
         'Email support',
@@ -54,7 +56,7 @@ const PLAN_CONFIGS: PlanConfig[] = [
     features: {
       en: [
         'Unlimited accounts',
-        'CSV import (Rithmic, NinjaTrader, Tradovate)',
+        'Unlimited CSV import (Rithmic, NinjaTrader, Tradovate)',
         'Full analytics dashboard: profit factor, R:R, consistency score',
         'Equity curve with drawdown limit overlay',
         'Emotion calendar with daily tags and notes',
@@ -99,7 +101,7 @@ export default async function BillingPage({ searchParams }: PageProps) {
 
   const params = await searchParams;
 
-  const { data: subscription } = await supabase
+  const { data: latestSubscription } = await supabase
     .from('subscriptions')
     .select('plan_key, status, billing_interval, current_period_end, customer_portal_url')
     .eq('user_id', user.id)
@@ -107,6 +109,9 @@ export default async function BillingPage({ searchParams }: PageProps) {
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
+
+  // Una prueba de ZenMode vencida (el cron la expira al día siguiente) ya no se muestra
+  const subscription = latestSubscription && isLiveSubscription(latestSubscription) ? latestSubscription : null;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">

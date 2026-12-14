@@ -9,7 +9,7 @@ const SITE_URL = "https://www.zen-trader.com";
 export const metadata: Metadata = {
   title: "ZenTrade Pricing — Free Trading Journal, Paid Plans from $9/mo",
   description:
-    "ZenTrade has a free-forever plan. Starter $9/mo, Professional $29/mo and ZenMode with AI $59/mo. No credit card required to start.",
+    "Free-forever plan, and every new account starts with 7 days of ZenMode. Starter $9/mo, Professional $29/mo, ZenMode $59/mo. No card to start.",
   keywords: [
     "ZenTrade pricing",
     "trading journal pricing",
@@ -48,7 +48,7 @@ const pricingFaqSchema = {
       name: "Does ZenTrade have a free plan?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. The Free plan is free forever and includes 1 trading account, unlimited manual trade logging, a core KPI dashboard and a monthly calendar. It never expires and requires no credit card.",
+        text: "Yes. The Free plan is free forever and includes 1 trading account, unlimited manual trade logging, CSV import of up to 30 trades per month, a core KPI dashboard and a monthly calendar. Every new account also starts with 7 days of ZenMode; after that it moves to the Free plan automatically, with no charge and no data lost. No credit card required.",
       },
     },
     {
@@ -102,7 +102,7 @@ export default async function PricingPage() {
             Start free. Upgrade when you&apos;re ready.
           </h1>
           <p className="text-zen-anti-flash/60 text-lg max-w-xl mx-auto">
-            No credit card required. No commitments. Cancel anytime.
+            Every new account starts with 7 days of ZenMode. No credit card required.
           </p>
         </div>
 

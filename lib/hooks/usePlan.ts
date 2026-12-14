@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Database } from "@/types/database.types";
+import { isLiveSubscription } from "@/lib/trial/trial-status";
 
 type Subscription = Database["public"]["Tables"]["subscriptions"]["Row"];
 type PlanKey = Subscription["plan_key"];
@@ -74,7 +75,10 @@ export function usePlan(): PlanInfo {
         return;
       }
 
-      if (!subscriptions || subscriptions.length === 0) {
+      // Una prueba de ZenMode vencida no cuenta aunque el cron aún no la haya expirado
+      const live = (subscriptions ?? []).filter(isLiveSubscription);
+
+      if (live.length === 0) {
         if (isMounted) {
           setInfo({ ...FREE_PLAN, loading: false, error: null });
         }
@@ -83,7 +87,7 @@ export function usePlan(): PlanInfo {
 
       // Si hay varias suscripciones activas, elegir la de mayor jerarquía
       const PLAN_PRIORITY: Record<PlanKey, number> = { zenmode: 3, pro: 2, starter: 1, free: 0 };
-      const subscription = [...subscriptions].sort(
+      const subscription = [...live].sort(
         (a, b) => PLAN_PRIORITY[b.plan_key as PlanKey] - PLAN_PRIORITY[a.plan_key as PlanKey]
       )[0];
 

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { getUserPlan } from '@/lib/lemonsqueezy/get-user-plan'
+import { importLimitReachedMessage } from '@/lib/plans/import-limits'
+import { consumeImportQuota, getImportQuota, releaseImportQuota } from '@/lib/plans/import-quota'
 
 const MAX_TRADES_PER_IMPORT = 50
 
@@ -46,11 +48,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    // Plan gating: Import CSV requiere Professional o superior
+    // T3.3a: Free y Starter importan hasta N trades por mes (lib/plans/import-limits.ts);
+    // Professional y ZenMode sin límite. Se valida aquí, no solo en la UI.
     const plan = await getUserPlan(supabase, user.id)
-    if (!plan.isPro && !plan.isZenMode) {
+    const quota = await getImportQuota(user.id, plan.planKey)
+    if (quota.limit !== null && quota.remaining === 0) {
       return NextResponse.json(
-        { error: 'CSV import requires the Professional plan or higher.', code: 'UPGRADE_REQUIRED' },
+        { error: importLimitReachedMessage(quota.limit, plan.planKey), code: 'IMPORT_LIMIT_REACHED', quota },
         { status: 403 }
       )
     }
@@ -180,23 +184,47 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No valid trades to import. Make sure the result and contracts columns are not empty.' }, { status: 400 })
     }
 
+    // Reservar cupo (atómico) antes de insertar: si el archivo se pasa del tope,
+    // se importan los primeros hasta completar el cupo y el resto se informa.
+    let toInsert = tradesToInsert
+    let reserved = 0
+    if (quota.limit !== null) {
+      reserved = await consumeImportQuota(user.id, quota.month, tradesToInsert.length, quota.limit)
+      if (reserved === 0) {
+        return NextResponse.json(
+          { error: importLimitReachedMessage(quota.limit, plan.planKey), code: 'IMPORT_LIMIT_REACHED' },
+          { status: 403 }
+        )
+      }
+      toInsert = tradesToInsert.slice(0, reserved)
+    }
+    const skipped = tradesToInsert.length - toInsert.length
+
     // Insertar trades
-    console.log('[Import API] Insertando', tradesToInsert.length, 'trades...')
+    console.log('[Import API] Insertando', toInsert.length, 'trades...')
     const { data: insertedTrades, error: insertError } = await supabase
       .from('trades')
-      .insert(tradesToInsert)
+      .insert(toInsert)
       .select()
 
     if (insertError) {
       console.log('[Import API] Error insertando trades:', insertError)
+      if (quota.limit !== null) await releaseImportQuota(user.id, quota.month, reserved)
       return NextResponse.json({ error: insertError.message }, { status: 500 })
     }
 
     console.log('[Import API] Trades insertados exitosamente:', insertedTrades.length)
+    const remaining = quota.limit !== null ? Math.max(quota.limit - quota.used - reserved, 0) : null
     return NextResponse.json({
       success: true,
       imported: insertedTrades.length,
-      trades: insertedTrades
+      trades: insertedTrades,
+      skipped,
+      limit: quota.limit,
+      remaining,
+      ...(skipped > 0 && quota.limit !== null
+        ? { limitMessage: importLimitReachedMessage(quota.limit, plan.planKey), code: 'IMPORT_LIMIT_REACHED' }
+        : {}),
     })
   } catch (error) {
     console.error('Error importing trades:', error)

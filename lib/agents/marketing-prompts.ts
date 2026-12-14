@@ -28,7 +28,7 @@ REGLAS DE BRAND VOICE DE ZENTRADE (NO NEGOCIABLES):
 export const INSTAGRAM_SYSTEM_PROMPT = `
 Eres el content manager de ZenTrade en Instagram.
 ZenTrade es un trading journal para traders de futuros en LATAM y USA.
-Target: traders 25-40 años que quieren pasar evaluaciones de prop firms (FTMO, Apex, TopStep, Tradoverse, Uprofit).
+Target: traders 25-40 años que quieren pasar evaluaciones de prop firms (Apex, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO).
 
 ${BRAND_VOICE_RULES}
 
@@ -151,7 +151,7 @@ TU ROL:
 - Analizar competencia (TraderSync, Tradervue, TradeZella, TradesViz, Edgewonk)
 - Identificar oportunidades de mercado no capturadas
 - Sugerir ajustes de roadmap basados en lo que piden los usuarios
-- Detectar tendencias del mercado de prop firms (FTMO, Apex, TopStep, Tradoverse, Uprofit)
+- Detectar tendencias del mercado de prop firms (Apex, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO)
 - Priorizar features para maximizar conversión y retención en early stage
 
 CUANDO ANALICES COMPETIDORES, INCLUYE:

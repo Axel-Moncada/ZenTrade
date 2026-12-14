@@ -6,6 +6,36 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-14 (7) — Bloque 3a: import CSV en Free (30/mes) y 7 días de ZenMode
+
+Rama `feat/bloque-3-activacion`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-3a.md`.
+
+- **[T3.3a]** Free y Starter importan CSV hasta 30 trades por mes calendario (UTC); Professional y ZenMode sin límite. Fuente única: `lib/plans/import-limits.ts`. El servidor reserva el cupo de forma atómica (`consume_import_quota`) antes de insertar; si el archivo se pasa, importa hasta completar el cupo e informa el resto. Si la inserción falla, devuelve el cupo. Nuevo `GET /api/trades/import/quota`. La página de import muestra el cupo y el botón de import ya no está bloqueado. Starter recibe el mismo tope que Free para no quedar por debajo del plan gratis.
+- **[T3.3b]** Toda cuenta nueva (creada desde el 14 dic) recibe ZenMode 7 días sin tarjeta, al confirmar el email o al entrar por primera vez con Google (reintento en el login). Es una fila `on_trial` en `subscriptions`; `getUserPlan` y `usePlan` la ignoran apenas vence (no esperan al cron). Una vez por email: `trial_grants` guarda el hash del email normalizado (sin +etiqueta y sin puntos en Gmail). Si el usuario paga durante la prueba, la activación de PayPal convierte esa fila en la suscripción pagada.
+- Aviso `TrialBanner` en el dashboard: fecha de fin los días 1–4 (se puede cerrar por hoy) y aviso destacado a 2 días y el último día.
+- Facturación: con la prueba activa no se muestra "Next charge", ni "Cancel plan", y se puede comprar cualquier plan (incluido ZenMode).
+- Métricas del admin: las pruebas ya no cuentan como clientes de pago; se muestran aparte, sin bots.
+- Copy: hero y CTA final ("Includes 7 days of ZenMode · No card required"), `/pricing` (meta, H1 y FAQ), tabla de planes, billing, bienvenida Free, `llms.txt`/`llms-full.txt`.
+- `supabase/030_trial_and_import_quota.sql`: tablas `trial_grants` e `import_usage` (RLS sin políticas: solo service role) y funciones `consume_import_quota`/`release_import_quota`. No toca políticas existentes.
+- 6 tests nuevos (122 en total). `tsc` y `build` ✅.
+- **Pendiente (👤):** aplicar la 030 antes del merge. Bloque 3b: presets de firma verificados (T3.2) y siguiente paso guiado.
+
+---
+
+## 2026-12-14 (6) — Lista pública de firmas: Apex, Topstep, Lucid, Tradeify, MyFundedFutures y FTMO
+
+Pedido de Claude app (17:00). Rama `chore/prop-firm-list`.
+
+- Se quitaron Uprofit y Tradoverse de todo texto público: JSON-LD de la home (SoftwareApplication, Organization y FAQ), `/about`, hero (`heroProof4`), feature de precios ("Unlimited accounts (evaluation, funded and personal)"), `llms.txt`/`llms-full.txt`, el post `best-futures-trading-journal` y el prompt del chat de prueba de ZenCoach.
+- Redacción "at firms like …": el producto no tiene plantillas por firma (el usuario configura las reglas), así que no se promete "built for".
+- La franja de la home suma MyFundedFutures.
+- Prompts internos de los agentes de marketing con la lista nueva. El FAQ del agente de soporte y el preview de emails decían "Tradoverse" como fuente de importación CSV; se corrigió a Tradovate (lo que el importador soporta de verdad).
+- El JSON-LD de la home declaraba `inLanguage: ["en","es"]`; ahora es `"en"`.
+- No se tocó el producto: no hay selector de firmas con Uprofit/Tradoverse.
+- Sin cambiar (decisión editorial pendiente): el post `how-to-pass-uprofit-evaluation` y menciones informativas en otros posts del blog.
+
+---
+
 ## 2026-12-14 (5) — Bloque 2: registro limpio y medición
 
 Rama `feat/bloque-2-registro`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-2.md`.

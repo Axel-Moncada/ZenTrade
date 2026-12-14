@@ -11,13 +11,16 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import { usePlan } from '@/lib/hooks/usePlan'
+import { importLimitReachedMessage } from '@/lib/plans/import-limits'
 
 type AccountSummary = { id: string; name: string; broker: string; initial_balance: number }
+type ImportQuotaState = { limit: number | null; remaining: number | null }
 
 export default function ImportPage() {
   const plan = usePlan()
   const [accounts, setAccounts] = useState<AccountSummary[]>([])
   const [selectedAccount, setSelectedAccount] = useState<string>('')
+  const [quota, setQuota] = useState<ImportQuotaState | null>(null)
   const router = useRouter()
   const supabase = createClient()
 
@@ -38,6 +41,15 @@ export default function ImportPage() {
   useEffect(() => {
     fetchAccounts()
   }, [fetchAccounts])
+
+  // T3.3a: cupo mensual de import (Free/Starter); el servidor es quien lo hace cumplir
+  useEffect(() => {
+    if (plan.loading) return
+    fetch('/api/trades/import/quota')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ImportQuotaState | null) => setQuota(data ?? { limit: null, remaining: null }))
+      .catch(() => setQuota({ limit: null, remaining: null }))
+  }, [plan.loading, plan.planKey])
 
   const handleImportSuccess = () => {
     setTimeout(() => {
@@ -61,21 +73,30 @@ export default function ImportPage() {
         </Link>
       </div>
 
-      {/* Plan check — mostrar upgrade wall para Free/Starter */}
-      {!plan.loading && !plan.isPro && !plan.isZenMode ? (
+      {/* T3.3a: Free y Starter importan hasta el tope mensual; al agotarlo, upgrade */}
+      {!plan.loading && quota && quota.limit !== null && quota.remaining === 0 ? (
         <div className="max-w-md mx-auto pt-8">
           <UpgradePrompt
             requiredPlan="pro"
             variant="card"
-            message={{ en: "CSV import requires Professional" }}
+            message={{ en: "Monthly CSV import limit reached" }}
           />
           <p className="text-center text-sm text-zen-text-muted mt-4">
-            {"On Starter you log every trade by hand."}<br />
-            {"Professional imports everything in 1 click from Rithmic, NinjaTrader and Tradovate."}
+            {importLimitReachedMessage(quota.limit, plan.planKey)}<br />
+            {"Your limit resets on the 1st of next month."}
           </p>
         </div>
-      ) : !plan.loading && (plan.isPro || plan.isZenMode) ? (
+      ) : !plan.loading && quota ? (
         <>
+          {quota.limit !== null && quota.remaining !== null && (
+            <Card className="p-4 border-zen-forest/40 bg-zen-surface/60 text-sm text-zen-anti-flash/80">
+              {`You can import ${quota.remaining} of ${quota.limit} trades this month on your plan. Manual logging is unlimited. `}
+              <Link href="/dashboard/billing" className="text-zen-caribbean-green hover:underline">
+                {"Professional imports without limits."}
+              </Link>
+            </Card>
+          )}
+
           {/* Account Selector */}
           <Card className="p-4 border-zen-forest/40 bg-zen-surface/60">
             <AccountSelector
@@ -91,6 +112,8 @@ export default function ImportPage() {
               accountId={selectedAccount}
               initialBalance={accounts.find(a => a.id === selectedAccount)?.initial_balance ?? 50000}
               onImportSuccess={handleImportSuccess}
+              quotaRemaining={quota.remaining}
+              onQuotaChange={(remaining) => setQuota((q) => (q ? { ...q, remaining } : q))}
             />
           )}
         </>

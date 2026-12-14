@@ -24,6 +24,10 @@ interface ImportCSVProps {
   accountId: string
   initialBalance: number
   onImportSuccess: () => void
+  /** T3.3a: trades que aún se pueden importar este mes. null o undefined = sin límite */
+  quotaRemaining?: number | null
+  /** Se llama con el cupo restante después de cada import */
+  onQuotaChange?: (remaining: number | null) => void
 }
 
 interface ParsedTrade {
@@ -115,7 +119,7 @@ const PLATFORM_VERIFIED: Record<PlatformType, boolean> = {
   custom: true,
 }
 
-export function ImportCSV({ accountId, initialBalance, onImportSuccess }: ImportCSVProps) {
+export function ImportCSV({ accountId, initialBalance, onImportSuccess, quotaRemaining, onQuotaChange }: ImportCSVProps) {
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
@@ -549,15 +553,22 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
       }
 
       if (data.imported > 0) void reportMilestone('first_trade', 'import')
-      setSuccess(`${data.imported} trades imported successfully`)
       setParsedData([])
-      onImportSuccess()
-    } catch (err: any) {
+      if (typeof data.remaining === 'number' || data.remaining === null) onQuotaChange?.(data.remaining)
+      if (data.skipped > 0) {
+        // Se llegó al tope del mes: se importó una parte y el resto no
+        setSuccess(`${data.imported} trades imported.`)
+        setError(`${data.skipped} trade(s) were not imported. ${data.limitMessage ?? ''}`)
+      } else {
+        setSuccess(`${data.imported} trades imported successfully`)
+        onImportSuccess()
+      }
+    } catch (err: unknown) {
       console.error('Error en handleImport:', err)
-      if (err.name === 'AbortError') {
+      if (err instanceof Error && err.name === 'AbortError') {
         setError('The import timed out. Try again with fewer trades.')
       } else {
-        setError(err.message || 'Unknown import error')
+        setError(err instanceof Error && err.message ? err.message : 'Unknown import error')
       }
     } finally {
       setIsUploading(false)
@@ -660,6 +671,11 @@ export function ImportCSV({ accountId, initialBalance, onImportSuccess }: Import
               <h3 className="text-lg font-semibold text-zen-anti-flash">
                 {parsedData.length} trades ready to import
               </h3>
+              {typeof quotaRemaining === 'number' && parsedData.length > quotaRemaining && (
+                <p className="text-xs text-amber-400 ml-2">
+                  {`Only the first ${quotaRemaining} will be imported: that's what's left of your monthly import limit.`}
+                </p>
+              )}
             </div>
             <Button
               onClick={handleImport}

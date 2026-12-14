@@ -26,9 +26,11 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] Pasar a inglés las herramientas internas que solo ve el fundador (admin, agentes de marketing, n8n, emails internos de aviso)
 - [ ] Fundador: aprobar el merge y desplegar el Bloque 1; verificar el sitio en Bing Webmaster Tools y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo `supabase/templates/*` en Supabase
 - [x] Bloque 2 — registro limpio y medición (2026-12-14, rama `feat/bloque-2-registro`): confirmación de email con botón (los escáneres quemaban el token), Turnstile vía Captcha de Supabase, bots fuera de métricas, Vercel Analytics, referrer e idioma, eventos de embudo una vez por usuario
-- [ ] 👤 Activar Bloque 2: migraciones 028 y 029, plantillas de email, Turnstile (Cloudflare → Vercel → Supabase, en ese orden) y Web Analytics. Pasos en `PROYECTO GENERAL/REPORTES/bloque-2.md`
+- [x] 👤 Activar Bloque 2 (hecho el 14 dic): migraciones 028 y 029, plantillas de email, Turnstile (Cloudflare → Vercel → Supabase, en ese orden) y Web Analytics. Pasos en `PROYECTO GENERAL/REPORTES/bloque-2.md`
 - [ ] Limpiar restos de Wompi (carpeta vacía `app/api/webhooks/wompi/` y enlace en métricas del admin)
-- [ ] Bloque 3 — activación (dashboard vacío en inglés, presets de firma); T3.3 espera decisión del fundador
+- [x] Bloque 3a — activación (2026-12-14, rama `feat/bloque-3-activacion`): T3.1 ya estaba (dashboard en inglés), T3.3a import CSV en Free/Starter con 30 trades/mes en servidor, T3.3b 7 días de ZenMode al registrarse (una vez por email)
+- [ ] 👤 Activar Bloque 3a: aplicar `supabase/030_trial_and_import_quota.sql` **antes** del merge
+- [ ] Bloque 3b — presets de firma con reglas verificadas (T3.2) y siguiente paso guiado tras crear la cuenta (T3.3)
 - [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
 - [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado
 

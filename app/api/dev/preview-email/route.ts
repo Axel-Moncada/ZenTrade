@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     pro: {
       features: [
         "Cuentas ilimitadas",
-        "Import CSV automático (Rithmic, NinjaTrader, Tradoverse)",
+        "Import CSV automático (Rithmic, NinjaTrader, Tradovate)",
         "Dashboard analítico completo con todos los KPIs",
         "Trading Plan exportable en PDF",
         "Equity curve + análisis de distribución",

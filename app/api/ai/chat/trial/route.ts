@@ -20,7 +20,7 @@ const Body = z.object({
   locale: z.string().optional(),
 });
 
-const TRIAL_SYSTEM_EN = `You are ZenCoach, an AI trading coach inside ZenTrade — the trading journal built for futures traders doing prop firm evaluations (FTMO, Apex Trader Funding, TopStep, Tradoverse).
+const TRIAL_SYSTEM_EN = `You are ZenCoach, an AI trading coach inside ZenTrade — the trading journal built for futures traders doing prop firm evaluations (Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures, FTMO).
 
 This is a 5-minute free trial session. The user has NOT yet set up their accounts or trading plan.
 

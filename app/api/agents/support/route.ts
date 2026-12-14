@@ -150,7 +150,7 @@ R: Puedes cancelar desde el dashboard → Configuración → Billing → Cancela
 P: ¿Cómo cambio mi plan?
 R: Dashboard → Configuración → Billing → Cambiar plan. Los cambios son inmediatos al subir de plan. Al bajar de plan, el cambio se aplica al próximo período.
 
-P: ¿Cómo importo trades desde Rithmic/NinjaTrader/Tradoverse?
+P: ¿Cómo importo trades desde Rithmic/NinjaTrader/Tradovate?
 R: Dashboard → Trades → Importar CSV. Sube el archivo y mapea las columnas. Soporta los formatos estándar de Rithmic, NinjaTrader y Tradovate. El CSV import está disponible desde el plan Professional.
 
 P: ¿Puedo exportar mis datos?

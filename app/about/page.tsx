@@ -30,7 +30,7 @@ const jsonLd = {
       name: "About ZenTrade",
       url: `${SITE_URL}/about`,
       description:
-        "ZenTrade is an AI trading journal founded in 2024. Built for futures traders working to pass evaluations at Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse.",
+        "ZenTrade is an AI trading journal founded in 2024. Built for futures traders working to pass evaluations at firms like Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO.",
       publisher: {
         "@type": "Organization",
         name: "ZenTrade",
@@ -99,7 +99,7 @@ const TIMELINE = [
     date: "2026",
     title: { en: "Public launch" },
     desc: {
-      en: "Open to everyone with 4 plans (Free to ZenMode), the Live Discipline Copilot and support for Apex, TopStep, FTMO, Uprofit and Tradoverse.",
+      en: "Open to everyone with 4 plans (Free to ZenMode), the Live Discipline Copilot and configurable evaluation rules for firms like Apex, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO.",
     },
   },
 ];
@@ -150,7 +150,7 @@ export default async function AboutPage() {
               {"The popular tools, like TradeZella, Edgewonk and Tradervue, are general-purpose journals built for every kind of trader, not around evaluation rules. We wanted the metrics that decide whether you get funded front and center, all the time."}
             </p>
             <p className="text-zen-anti-flash/70 leading-relaxed">
-              {"ZenTrade was built to close that gap: a trading journal designed from day one around the rules of Apex Trader Funding, TopStep, FTMO, Uprofit and Tradoverse, with AI that flags your costly patterns before they blow an evaluation."}
+              {"ZenTrade was built to close that gap: a trading journal designed from day one around the evaluation rules (consistency, trailing drawdown, daily loss) of firms like Apex Trader Funding, Topstep, Lucid, Tradeify, MyFundedFutures and FTMO, with AI that flags your costly patterns before they blow an evaluation."}
             </p>
           </div>
         </section>
