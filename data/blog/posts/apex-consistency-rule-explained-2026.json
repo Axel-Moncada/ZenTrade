@@ -12,7 +12,7 @@
     "apex payout consistency",
     "apex performance account rules"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-29",
   "updatedAt": "2026-11-19",
@@ -165,7 +165,7 @@
     },
     {
       "type": "p",
-      "text": "Zentrade's Professional plan shows a consistency score and best-day concentration next to your equity curve, so you see the ratio forming instead of discovering it at payout time. Pair it with our <a href=\"/blog/consistency-rule-prop-firm-explained\">general consistency rule guide</a> and the <a href=\"/blog/how-to-pass-apex-trader-funding\">Apex evaluation walkthrough</a>."
+      "text": "ZenTrade's Professional plan shows a consistency score and best-day concentration next to your equity curve, so you see the ratio forming instead of discovering it at payout time. Pair it with our <a href=\"/blog/consistency-rule-prop-firm-explained\">general consistency rule guide</a> and the <a href=\"/blog/how-to-pass-apex-trader-funding\">Apex evaluation walkthrough</a>."
     },
     {
       "type": "cta",

@@ -7,23 +7,23 @@ import PublicFooter from "@/components/landing/public-footer";
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
-  title: "Zentrade Pricing — Free Trading Journal, Paid Plans from $9/mo",
+  title: "ZenTrade Pricing — Free Trading Journal, Paid Plans from $9/mo",
   description:
-    "Zentrade has a free-forever plan. Starter $9/mo, Professional $29/mo and ZenMode with AI $59/mo. No credit card required to start.",
+    "ZenTrade has a free-forever plan. Starter $9/mo, Professional $29/mo and ZenMode with AI $59/mo. No credit card required to start.",
   keywords: [
-    "Zentrade pricing",
+    "ZenTrade pricing",
     "trading journal pricing",
     "free trading journal",
     "futures trading journal price",
     "prop firm trading journal",
-    "Zentrade vs TradeZella price",
+    "ZenTrade vs TradeZella price",
     "cheap trading journal",
   ],
   alternates: {
     canonical: `${SITE_URL}/pricing`,
   },
   openGraph: {
-    title: "Pricing | Zentrade — Trading Journal for Prop Firm Traders",
+    title: "Pricing | ZenTrade — Trading Journal for Prop Firm Traders",
     description:
       "Free plan available. Paid plans from $9/mo with prop firm metrics, a full analytics dashboard and AI that catches revenge trading.",
     url: `${SITE_URL}/pricing`,
@@ -37,15 +37,15 @@ const pricingFaqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How much does Zentrade cost?",
+      name: "How much does ZenTrade cost?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade has 4 plans: Free (free forever), Starter at $9/month, Professional at $29/month and ZenMode at $59/month. Annual plans are discounted: Starter $84/year, Professional $249/year and ZenMode $499/year. No credit card is required to start.",
+        text: "ZenTrade has 4 plans: Free (free forever), Starter at $9/month, Professional at $29/month and ZenMode at $59/month. Annual plans are discounted: Starter $84/year, Professional $249/year and ZenMode $499/year. No credit card is required to start.",
       },
     },
     {
       "@type": "Question",
-      name: "Does Zentrade have a free plan?",
+      name: "Does ZenTrade have a free plan?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Yes. The Free plan is free forever and includes 1 trading account, unlimited manual trade logging, a core KPI dashboard and a monthly calendar. It never expires and requires no credit card.",
@@ -53,10 +53,10 @@ const pricingFaqSchema = {
     },
     {
       "@type": "Question",
-      name: "Is Zentrade cheaper than TradeZella?",
+      name: "Is ZenTrade cheaper than TradeZella?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Zentrade paid plans start at $9/month and there is a free-forever plan. Zentrade is built specifically for futures traders in prop firm evaluations, with a live discipline copilot, revenge trading detection and a weekly Market Radar.",
+        text: "ZenTrade paid plans start at $9/month and there is a free-forever plan. ZenTrade is built specifically for futures traders in prop firm evaluations, with a live discipline copilot, revenge trading detection and a weekly Market Radar.",
       },
     },
     {

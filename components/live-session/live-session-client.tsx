@@ -122,7 +122,7 @@ export function LiveSessionClient({ accounts, initialData, instruments }: LiveSe
       notifiedRef.current.add(alert.id);
       beep();
       if (notifyEnabled && typeof Notification !== "undefined" && Notification.permission === "granted") {
-        new Notification(`Zentrade — ${alert.title}`, { body: alert.message, tag: alert.id });
+        new Notification(`ZenTrade — ${alert.title}`, { body: alert.message, tag: alert.id });
       }
     }
     // Si una alerta desaparece, puede volver a notificarse en el futuro

@@ -229,16 +229,16 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Helps You Stay Under the Daily Loss"
+      "text": "How ZenTrade Helps You Stay Under the Daily Loss"
     },
     {
       "type": "p",
-      "text": "Zentrade is built specifically for traders in prop firm evaluations. You can configure your daily loss limit when creating your account, and the platform tracks it automatically:"
+      "text": "ZenTrade is built specifically for traders in prop firm evaluations. You can configure your daily loss limit when creating your account, and the platform tracks it automatically:"
     },
     {
       "type": "table",
       "headers": [
-        "Zentrade Feature",
+        "ZenTrade Feature",
         "How It Helps",
         "Plan"
       ],
@@ -303,7 +303,7 @@
     },
     {
       "type": "cta",
-      "text": "Set up your prop firm evaluation in Zentrade with your exact daily loss parameters and track every trade in real time.",
+      "text": "Set up your prop firm evaluation in ZenTrade with your exact daily loss parameters and track every trade in real time.",
       "href": "/register",
       "buttonText": "Start free — no credit card"
     },
@@ -342,6 +342,6 @@
     "how-to-pass-apex-trader-funding",
     "best-prop-firms-futures-traders"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

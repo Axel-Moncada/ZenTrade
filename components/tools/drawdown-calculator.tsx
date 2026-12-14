@@ -122,8 +122,8 @@ export function DrawdownCalculator() {
         </dl>
         <div className="rounded-xl border border-zen-caribbean-green/20 bg-zen-rich-black/60 p-4 text-sm text-zen-anti-flash/80">
           {tr(
-            "Zentrade sigue tu piso en cada cuenta con cada trade y, en ZenMode, te avisa en vivo antes de llegar a él.",
-            "Zentrade tracks your floor on every account with every trade and, on ZenMode, warns you live before you get close."
+            "ZenTrade sigue tu piso en cada cuenta con cada trade y, en ZenMode, te avisa en vivo antes de llegar a él.",
+            "ZenTrade tracks your floor on every account with every trade and, on ZenMode, warns you live before you get close."
           )}{" "}
           <Link href="/register" className="font-semibold text-zen-caribbean-green hover:underline">
             {tr("Crea tu cuenta gratis →", "Create your free account →")}

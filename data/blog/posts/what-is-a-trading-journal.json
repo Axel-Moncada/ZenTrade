@@ -215,9 +215,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade calculates all of these KPIs automatically from your trade data. No spreadsheets, no manual formulas — just your numbers, updated in real time.",
+      "text": "ZenTrade calculates all of these KPIs automatically from your trade data. No spreadsheets, no manual formulas — just your numbers, updated in real time.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     },
     {
       "type": "h2",
@@ -232,7 +232,7 @@
       "headers": [
         "Feature",
         "Spreadsheet",
-        "Dedicated App (Zentrade)"
+        "Dedicated App (ZenTrade)"
       ],
       "rows": [
         [
@@ -312,15 +312,15 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Supports Funded Futures Traders Specifically"
+      "text": "How ZenTrade Supports Funded Futures Traders Specifically"
     },
     {
       "type": "p",
-      "text": "<strong>Zentrade</strong> is a trading journal built from the ground up for futures traders going through prop firm evaluations. Unlike generic trading journals, Zentrade's features map directly to the metrics that funded programs measure."
+      "text": "<strong>ZenTrade</strong> is a trading journal built from the ground up for futures traders going through prop firm evaluations. Unlike generic trading journals, ZenTrade's features map directly to the metrics that funded programs measure."
     },
     {
       "type": "p",
-      "text": "With Zentrade you can set up a separate account for each evaluation you are running — each with its own profit target, max daily loss limit, and consistency rule threshold. The dashboard then shows you your real-time standing against those benchmarks every day, so you are never surprised by a rule violation."
+      "text": "With ZenTrade you can set up a separate account for each evaluation you are running — each with its own profit target, max daily loss limit, and consistency rule threshold. The dashboard then shows you your real-time standing against those benchmarks every day, so you are never surprised by a rule violation."
     },
     {
       "type": "p",
@@ -328,7 +328,7 @@
     },
     {
       "type": "p",
-      "text": "Zentrade starts at $0 — the free plan lets you log trades and track your basic KPIs. For traders who are serious about passing their next evaluation, <a href='/blog/best-trading-journal-prop-firms'>see our full comparison of the best trading journals for prop firm traders</a>."
+      "text": "ZenTrade starts at $0 — the free plan lets you log trades and track your basic KPIs. For traders who are serious about passing their next evaluation, <a href='/blog/best-trading-journal-prop-firms'>see our full comparison of the best trading journals for prop firm traders</a>."
     },
     {
       "type": "h2",
@@ -351,7 +351,7 @@
         },
         {
           "q": "What is the best free trading journal for futures?",
-          "a": "Zentrade offers a free plan with manual trade logging and basic KPI tracking — no credit card required. For more advanced analytics including profit factor, equity curve, and consistency percentage, the Professional plan at $29/month includes everything a prop firm evaluation requires."
+          "a": "ZenTrade offers a free plan with manual trade logging and basic KPI tracking — no credit card required. For more advanced analytics including profit factor, equity curve, and consistency percentage, the Professional plan at $29/month includes everything a prop firm evaluation requires."
         },
         {
           "q": "Is a spreadsheet good enough as a trading journal?",
@@ -379,7 +379,7 @@
       "items": [
         "<a href=\"/blog/best-trading-journal-prop-firms\">Best trading journal for prop firms (2026)</a>",
         "<a href=\"/blog/how-to-track-emotions-trading\">How to track emotions in trading</a>",
-        "<a href=\"/vs/tradezella\">Zentrade vs TradeZella: direct comparison</a>"
+        "<a href=\"/vs/tradezella\">ZenTrade vs TradeZella: direct comparison</a>"
       ]
     },
     {
@@ -399,7 +399,7 @@
     },
     {
       "type": "cta",
-      "text": "Start journaling your trades today with Zentrade — the trading journal designed for futures traders in prop firm evaluations. Free plan available, no credit card needed.",
+      "text": "Start journaling your trades today with ZenTrade — the trading journal designed for futures traders in prop firm evaluations. Free plan available, no credit card needed.",
       "href": "/register",
       "buttonText": "Create Your Free Account"
     }
@@ -410,6 +410,6 @@
   ],
   "thumbnail": "/blog/setup-trading-escritorio-journal.jpg",
   "thumbnailAlt": "Trader using a trading journal on laptop and mobile to track futures trades for prop firm evaluation performance",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

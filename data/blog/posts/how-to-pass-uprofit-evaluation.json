@@ -12,7 +12,7 @@
     "uprofit futures",
     "uprofit challenge tips"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -148,11 +148,11 @@
     },
     {
       "type": "h2",
-      "text": "Tracking Uprofit in Zentrade"
+      "text": "Tracking Uprofit in ZenTrade"
     },
     {
       "type": "p",
-      "text": "Create the account in Zentrade with your program's starting balance, drawdown type and amount, profit target and consistency percentage. The journal tracks your floor, remaining room, target progress and best-day concentration after every trade, so the numbers you confirmed in Step 1 are checked every session."
+      "text": "Create the account in ZenTrade with your program's starting balance, drawdown type and amount, profit target and consistency percentage. The journal tracks your floor, remaining room, target progress and best-day concentration after every trade, so the numbers you confirmed in Step 1 are checked every session."
     },
     {
       "type": "cta",

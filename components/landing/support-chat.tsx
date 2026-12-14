@@ -83,7 +83,7 @@ export function SupportChat() {
                   <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-zen-caribbean-green border-2 border-[#070d07]" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-zen-anti-flash leading-tight">{tr("Soporte Zentrade", "Zentrade Support")}</p>
+                  <p className="text-sm font-bold text-zen-anti-flash leading-tight">{tr("Soporte ZenTrade", "ZenTrade Support")}</p>
                   <p className="text-[11px] text-zen-caribbean-green/80 leading-tight">{tr("En línea · Respuesta rápida", "Online · Fast replies")}</p>
                 </div>
               </div>
@@ -126,7 +126,7 @@ export function SupportChat() {
                       className="px-3.5 py-3 rounded-xl text-xs text-zen-anti-flash/70 leading-relaxed"
                       style={{ background: "rgba(0,193,124,0.06)", border: "1px solid rgba(0,193,124,0.1)" }}
                     >
-                      {tr("¿Tienes alguna duda sobre Zentrade? Escríbenos y te respondemos lo antes posible.", "Questions about Zentrade? Send us a message and we will get back to you fast.")}
+                      {tr("¿Tienes alguna duda sobre ZenTrade? Escríbenos y te respondemos lo antes posible.", "Questions about ZenTrade? Send us a message and we will get back to you fast.")}
                     </div>
 
                     {/* Honeypot */}

@@ -14,7 +14,7 @@
     "how does trailing drawdown work"
   ],
   "author": "Axel Moncada",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "publishedAt": "2026-05-23",
   "updatedAt": "2026-05-23",
   "category": "fondeo",
@@ -330,7 +330,7 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade tracks trailing and static drawdown floors in real time for FTMO, Apex, and TopStep accounts — updated after every trade, displayed on your dashboard.",
+      "text": "ZenTrade tracks trailing and static drawdown floors in real time for FTMO, Apex, and TopStep accounts — updated after every trade, displayed on your dashboard.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -392,9 +392,9 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade is the trading journal that shows your drawdown floor in real time — whether it is trailing or static. Set up your prop firm rules once, track every metric automatically.",
+      "text": "ZenTrade is the trading journal that shows your drawdown floor in real time — whether it is trailing or static. Set up your prop firm rules once, track every metric automatically.",
       "href": "/register",
-      "buttonText": "Try Zentrade Free"
+      "buttonText": "Try ZenTrade Free"
     }
   ]
 }

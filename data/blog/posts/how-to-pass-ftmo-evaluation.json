@@ -131,7 +131,7 @@
     {
       "type": "callout",
       "variant": "tip",
-      "text": "On a 1-Step challenge, check your best-day share every single day. If a strong day pushes it above 40%, keep your size normal and stop chasing another big day — let your total catch up. Zentrade lets you set a 50% consistency threshold on the account and shows your best-day share live."
+      "text": "On a 1-Step challenge, check your best-day share every single day. If a strong day pushes it above 40%, keep your size normal and stop chasing another big day — let your total catch up. ZenTrade lets you set a 50% consistency threshold on the account and shows your best-day share live."
     },
     {
       "type": "h2",
@@ -220,15 +220,15 @@
     },
     {
       "type": "p",
-      "text": "Zentrade is a trading journal built for prop firm traders. You set up each account with your FTMO numbers — profit target, max loss and consistency threshold — and your daily loss limit in your trading plan. The dashboard then shows where you stand on every metric after each trade. No manual formulas, no end-of-day surprises."
+      "text": "ZenTrade is a trading journal built for prop firm traders. You set up each account with your FTMO numbers — profit target, max loss and consistency threshold — and your daily loss limit in your trading plan. The dashboard then shows where you stand on every metric after each trade. No manual formulas, no end-of-day surprises."
     },
     {
       "type": "p",
-      "text": "On the ZenMode plan, Zentrade also flags revenge-trading patterns — a new trade within 30 minutes of a loss, or three or more losses in a row — and the Live Discipline Copilot warns you during the session as you get close to your daily loss limit."
+      "text": "On the ZenMode plan, ZenTrade also flags revenge-trading patterns — a new trade within 30 minutes of a loss, or three or more losses in a row — and the Live Discipline Copilot warns you during the session as you get close to your daily loss limit."
     },
     {
       "type": "cta",
-      "text": "Track your FTMO evaluation with Zentrade. Set up your account rules, monitor consistency daily, and pass with data — not just discipline.",
+      "text": "Track your FTMO evaluation with ZenTrade. Set up your account rules, monitor consistency daily, and pass with data — not just discipline.",
       "href": "/register",
       "buttonText": "Start Free — No Credit Card"
     },
@@ -253,7 +253,7 @@
         },
         {
           "q": "Does FTMO have a consistency rule?",
-          "a": "The standard 2-Step FTMO Challenge has no consistency rule. The 1-Step challenge has a Best Day Rule: no single day can account for more than 50% of your total profit. Zentrade calculates your best day's share of profit in real time; set your threshold to 50%."
+          "a": "The standard 2-Step FTMO Challenge has no consistency rule. The 1-Step challenge has a Best Day Rule: no single day can account for more than 50% of your total profit. ZenTrade calculates your best day's share of profit in real time; set your threshold to 50%."
         },
         {
           "q": "How is the FTMO max daily loss calculated?",
@@ -298,7 +298,7 @@
     },
     {
       "type": "cta",
-      "text": "Zentrade gives you the dashboard to pass your FTMO evaluation — consistency tracking, drawdown monitoring and, on ZenMode, revenge-trading alerts. Start with the free plan.",
+      "text": "ZenTrade gives you the dashboard to pass your FTMO evaluation — consistency tracking, drawdown monitoring and, on ZenMode, revenge-trading alerts. Start with the free plan.",
       "href": "/register",
       "buttonText": "Get Started Free"
     }
@@ -311,6 +311,6 @@
   ],
   "thumbnail": "/blog/trader-laptop-dual-monitor-oficina.jpg",
   "thumbnailAlt": "Trader at dual monitor office setup tracking FTMO evaluation metrics — consistency score, drawdown and profit factor",
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

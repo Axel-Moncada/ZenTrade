@@ -12,7 +12,7 @@
     "funded trader account",
     "prop firm rules explained"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -126,7 +126,7 @@
     },
     {
       "type": "p",
-      "text": "Zentrade is a trading journal built around prop firm rules. You create one account per evaluation with its drawdown type, profit target and consistency rule, then track your remaining room, best-day concentration and progress after every trade. A journal won't make a strategy profitable, but it makes the reasons attempts end visible."
+      "text": "ZenTrade is a trading journal built around prop firm rules. You create one account per evaluation with its drawdown type, profit target and consistency rule, then track your remaining room, best-day concentration and progress after every trade. A journal won't make a strategy profitable, but it makes the reasons attempts end visible."
     },
     {
       "type": "cta",

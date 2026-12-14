@@ -3,8 +3,8 @@ import icon from "@/data/assets/Favicon-2.png";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Zentrade — Trading Journal for Prop Firm Traders",
-    short_name: "Zentrade",
+    name: "ZenTrade — Trading Journal for Prop Firm Traders",
+    short_name: "ZenTrade",
     description: "AI trading journal for futures traders passing prop firm evaluations.",
     start_url: "/dashboard",
     display: "standalone",

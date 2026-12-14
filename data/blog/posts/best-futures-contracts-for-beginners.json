@@ -12,7 +12,7 @@
     "micro e-mini futures",
     "what futures to trade in a prop firm"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -150,7 +150,7 @@
     },
     {
       "type": "p",
-      "text": "In Zentrade you log the instrument on every trade, list your allowed instruments in your Trading Plan, and the dashboard breaks your results down by instrument. On Professional and ZenMode, the weekly AI report also looks at your results by trading hour. That's how you find out whether MNQ or MES actually suits your setups, instead of guessing."
+      "text": "In ZenTrade you log the instrument on every trade, list your allowed instruments in your Trading Plan, and the dashboard breaks your results down by instrument. On Professional and ZenMode, the weekly AI report also looks at your results by trading hour. That's how you find out whether MNQ or MES actually suits your setups, instead of guessing."
     },
     {
       "type": "cta",

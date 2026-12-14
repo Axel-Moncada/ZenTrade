@@ -1,44 +1,41 @@
-import { getAllPosts } from "@/lib/blog";
 import { NextResponse } from "next/server";
+import { z } from "zod";
+import { getUrlsToSubmit, submitToIndexNow } from "@/lib/seo/indexnow";
 
-const INDEXNOW_KEY = "334f8cd99c5442168464de9b300f8483";
-const SITE_URL = "https://zen-trader.com";
+const querySchema = z.object({
+  // all=1 → todas las URLs del sitemap; si no, solo las modificadas en los últimos `days` días
+  all: z.enum(["1"]).optional(),
+  days: z.coerce.number().int().min(1).max(365).default(2),
+});
 
 /**
- * Notifica a Bing/IndexNow con todas las URLs del blog publicadas.
- * Llamar después de cada deploy o una vez al día via cron.
- * GET /api/cron/indexnow
+ * Avisa a IndexNow de las URLs nuevas o modificadas.
+ * Cron diario (vercel.json) o a mano:
+ *   GET /api/cron/indexnow            → modificadas en los últimos 2 días
+ *   GET /api/cron/indexnow?all=1      → todo el sitemap
  * Header: Authorization: Bearer <CRON_SECRET>
  */
 export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
-  if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || auth !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const posts = getAllPosts();
-  const urls = [
-    SITE_URL,
-    `${SITE_URL}/blog`,
-    ...posts.map((p) => `${SITE_URL}/blog/${p.slug}`),
-  ];
-
-  const body = {
-    host: "zen-trader.com",
-    key: INDEXNOW_KEY,
-    keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
-    urlList: urls,
-  };
-
-  const res = await fetch("https://api.indexnow.org/IndexNow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify(body),
+  const { searchParams } = new URL(req.url);
+  const parsed = querySchema.safeParse({
+    all: searchParams.get("all") ?? undefined,
+    days: searchParams.get("days") ?? undefined,
   });
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid query" }, { status: 400 });
+  }
+
+  const urls = getUrlsToSubmit(parsed.data.all ? null : parsed.data.days);
+  const result = await submitToIndexNow(urls);
 
   return NextResponse.json({
-    status: res.status,
-    urls_submitted: urls.length,
-    urls,
+    status: result.status,
+    urls_submitted: result.submitted.length,
+    urls: result.submitted,
   });
 }

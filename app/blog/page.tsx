@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllPosts, categoryLabel, getBlogPostLang } from "@/lib/blog";
+import { getAllPosts, categoryLabel } from "@/lib/blog";
 
 // Revalida cada hora — posts programados aparecen sin redeploy
 export const revalidate = 3600;
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: "https://www.zen-trader.com/blog",
   },
   openGraph: {
-    title: "Trading Blog — Prop Firm Guides and Strategy | Zentrade",
+    title: "Trading Blog — Prop Firm Guides and Strategy | ZenTrade",
     description:
       "Practical guides on futures trading, prop firms and trading journals.",
     type: "website",
@@ -38,9 +38,7 @@ export default async function BlogPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const allPosts = getAllPosts();
-  // English-first: /blog solo muestra posts en inglés. Los de español están en /es/blog.
-  const posts = allPosts.filter((p) => getBlogPostLang(p) === "en");
+  const posts = getAllPosts();
   const featured = posts.filter((p) => p.featured);
   const rest = posts.filter((p) => !p.featured);
   const categories = Array.from(new Set(posts.map((p) => p.category)));
@@ -57,7 +55,7 @@ export default async function BlogPage() {
           <div className="flex items-center gap-4 mb-8">
             <div className="h-px flex-1 bg-zen-border-soft" />
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-zen-caribbean-green px-1">
-              Zentrade Blog
+              ZenTrade Blog
             </span>
             <div className="h-px flex-1 bg-zen-border-soft" />
           </div>
@@ -84,7 +82,7 @@ export default async function BlogPage() {
                 key={cat}
                 className="text-xs font-medium px-3 py-1.5 rounded-full bg-zen-surface border border-zen-border-soft text-zen-anti-flash/60 hover:border-zen-caribbean-green/30 hover:text-zen-caribbean-green transition-colors duration-200 cursor-default"
               >
-                {categoryLabel(cat, "en")}
+                {categoryLabel(cat)}
               </span>
             ))}
           </div>

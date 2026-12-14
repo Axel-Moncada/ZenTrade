@@ -51,7 +51,7 @@ export async function sendServerPurchase(p: ServerPurchase): Promise<void> {
           items: [
             {
               item_id: `${p.plan}-${p.interval}`,
-              item_name: `Zentrade ${p.plan} (${p.interval})`,
+              item_name: `ZenTrade ${p.plan} (${p.interval})`,
               price: p.value,
               quantity: 1,
             },

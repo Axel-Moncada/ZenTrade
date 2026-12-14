@@ -36,7 +36,7 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
       payment: 'Pago seguro',
       paymentSub: 'Procesado por PayPal',
       compatible: 'Hecho para las reglas de',
-      disclaimer: 'Marcas de sus respectivos dueños. Zentrade no está afiliado ni respaldado por estas empresas.',
+      disclaimer: 'Marcas de sus respectivos dueños. ZenTrade no está afiliado ni respaldado por estas empresas.',
     },
     en: {
       guarantee: '7-day refund window',
@@ -44,7 +44,7 @@ export function TrustBadges({ className = '', locale = 'es' }: TrustBadgesProps)
       payment: 'Secure payment',
       paymentSub: 'Powered by PayPal',
       compatible: 'Built for the rules of',
-      disclaimer: 'Trademarks belong to their owners. Zentrade is not affiliated with or endorsed by these firms.',
+      disclaimer: 'Trademarks belong to their owners. ZenTrade is not affiliated with or endorsed by these firms.',
     },
   }[locale];
 

@@ -12,7 +12,7 @@
     "mnq prop firm volatility",
     "trading news volatility futures"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -131,7 +131,7 @@
     },
     {
       "type": "p",
-      "text": "In Zentrade, ZenMode flags revenge-trading patterns (re-entering within 30 minutes of a loss, or three losses in a row), and the live Discipline Copilot reminds you of the 15-minute pause after a loss and warns you near your daily limit. Professional and ZenMode also get a weekly AI report that looks at emotions and trading hours."
+      "text": "In ZenTrade, ZenMode flags revenge-trading patterns (re-entering within 30 minutes of a loss, or three losses in a row), and the live Discipline Copilot reminds you of the 15-minute pause after a loss and warns you near your daily limit. Professional and ZenMode also get a weekly AI report that looks at emotions and trading hours."
     },
     {
       "type": "cta",

@@ -24,16 +24,16 @@ export interface ComparisonPageProps {
   rows: ComparisonRow[];
   /** Fecha y fuente de los datos del competidor (transparencia) */
   sourceNote: { text: string; href: string };
-  /** Lo que Zentrade agrega para traders de prop firms (sin afirmar lo que el otro no tiene) */
+  /** Lo que ZenTrade agrega para traders de prop firms (sin afirmar lo que el otro no tiene) */
   zentradeExtras: string[];
-  chooseZentrade: string[];
+  chooseZenTrade: string[];
   chooseCompetitor: string[];
   faq: ComparisonFaq[];
   blogHref?: string;
   jsonLd: Record<string, unknown>;
 }
 
-/** Página comparativa "Zentrade vs X" en inglés (English-first). Solo datos verificables. */
+/** Página comparativa "ZenTrade vs X" en inglés (English-first). Solo datos verificables. */
 export function ComparisonPage(props: ComparisonPageProps) {
   const { competitor } = props;
   return (
@@ -53,7 +53,7 @@ export function ComparisonPage(props: ComparisonPageProps) {
               2026 Comparison
             </div>
             <h1 className="text-4xl md:text-6xl font-bold text-zen-anti-flash leading-tight">
-              Zentrade vs <span className="text-zen-caribbean-green">{competitor}</span>
+              ZenTrade vs <span className="text-zen-caribbean-green">{competitor}</span>
             </h1>
             <p className="text-xl text-zen-anti-flash/70 max-w-2xl mx-auto leading-relaxed">{props.intro}</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
@@ -88,7 +88,7 @@ export function ComparisonPage(props: ComparisonPageProps) {
               <div className="grid grid-cols-3 bg-zen-surface-elevated border-b border-zen-border-soft">
                 <div className="p-4 text-xs font-semibold uppercase tracking-widest text-zen-anti-flash/50">Criteria</div>
                 <div className="p-4 text-xs font-semibold uppercase tracking-widest text-zen-caribbean-green border-l border-zen-border-soft text-center">
-                  Zentrade
+                  ZenTrade
                 </div>
                 <div className="p-4 text-xs font-semibold uppercase tracking-widest text-zen-anti-flash/50 border-l border-zen-border-soft text-center">
                   {competitor}
@@ -115,7 +115,7 @@ export function ComparisonPage(props: ComparisonPageProps) {
           </div>
         </section>
 
-        {/* ── Zentrade extras ── */}
+        {/* ── ZenTrade extras ── */}
         <section className="px-6 lg:px-8 py-16">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold text-zen-anti-flash mb-6 text-center">Built around prop firm rules</h2>
@@ -134,9 +134,9 @@ export function ComparisonPage(props: ComparisonPageProps) {
         <section className="px-6 lg:px-8 pb-20">
           <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
             <div className="bg-zen-surface border border-zen-caribbean-green/20 rounded-2xl p-6">
-              <h3 className="font-bold text-zen-caribbean-green mb-4">Choose Zentrade if you...</h3>
+              <h3 className="font-bold text-zen-caribbean-green mb-4">Choose ZenTrade if you...</h3>
               <ul className="space-y-2 text-sm text-zen-anti-flash/80">
-                {props.chooseZentrade.map((t) => (
+                {props.chooseZenTrade.map((t) => (
                   <li key={t} className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-zen-caribbean-green shrink-0 mt-0.5" />
                     {t}
@@ -161,7 +161,7 @@ export function ComparisonPage(props: ComparisonPageProps) {
         {/* ── CTA ── */}
         <section className="px-6 lg:px-8 pb-20">
           <div className="max-w-2xl mx-auto text-center space-y-4 bg-zen-surface border border-zen-caribbean-green/20 rounded-2xl p-10">
-            <h2 className="text-2xl font-bold text-zen-anti-flash">Try Zentrade free</h2>
+            <h2 className="text-2xl font-bold text-zen-anti-flash">Try ZenTrade free</h2>
             <p className="text-zen-anti-flash/60 text-sm">
               Set up your evaluation account, log your trades and see your prop firm metrics in minutes. No credit card required.
             </p>

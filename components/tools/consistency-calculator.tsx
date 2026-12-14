@@ -132,8 +132,8 @@ export function ConsistencyCalculator() {
 
         <div className="rounded-xl border border-zen-caribbean-green/20 bg-zen-rich-black/60 p-4 text-sm text-zen-anti-flash/80">
           {tr(
-            "Zentrade hace este cálculo solo con cada trade que registras, por cuenta, y te avisa en vivo antes de que un día grande te bloquee el payout.",
-            "Zentrade runs this check automatically on every trade you log, per account, and warns you live before one big day blocks your payout."
+            "ZenTrade hace este cálculo solo con cada trade que registras, por cuenta, y te avisa en vivo antes de que un día grande te bloquee el payout.",
+            "ZenTrade runs this check automatically on every trade you log, per account, and warns you live before one big day blocks your payout."
           )}{" "}
           <Link href="/register" className="font-semibold text-zen-caribbean-green hover:underline">
             {tr("Crea tu cuenta gratis →", "Create your free account →")}

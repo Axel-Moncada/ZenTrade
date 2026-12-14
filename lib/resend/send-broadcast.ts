@@ -36,7 +36,7 @@ function wrapEmail(bodyHtml: string, subject: string, unsubscribeLink: string, a
         <tr>
           <td style="background:#112510;padding:24px 40px;border-bottom:3px solid #00C17C;">
             <a href="${APP_URL}" style="text-decoration:none;">
-              <img src="${LOGO_URL}" alt="Zentrade" height="30" style="display:block;"/>
+              <img src="${LOGO_URL}" alt="ZenTrade" height="30" style="display:block;"/>
             </a>
           </td>
         </tr>
@@ -52,14 +52,14 @@ function wrapEmail(bodyHtml: string, subject: string, unsubscribeLink: string, a
         <tr>
           <td style="background:#112510;padding:22px 40px;border-top:1px solid #1d3a28;text-align:center;">
             <p style="margin:0 0 6px;color:rgba(242,243,244,0.45);font-size:12px;">
-              © ${new Date().getFullYear()} Zentrade · <a href="${APP_URL}" style="color:#00C17C;text-decoration:none;">zen-trader.com</a>
+              © ${new Date().getFullYear()} ZenTrade · <a href="${APP_URL}" style="color:#00C17C;text-decoration:none;">zen-trader.com</a>
             </p>
             <p style="margin:0 0 6px;color:rgba(242,243,244,0.35);font-size:11px;">
-              You're receiving this because you signed up for Zentrade or its newsletter.
+              You're receiving this because you signed up for ZenTrade or its newsletter.
               <a href="${unsubscribeLink}" style="color:rgba(242,243,244,0.6);text-decoration:underline;">Unsubscribe</a>
             </p>
             <p style="margin:0;color:rgba(242,243,244,0.28);font-size:11px;">
-              Zentrade · ${escapeHtml(address)}
+              ZenTrade · ${escapeHtml(address)}
             </p>
           </td>
         </tr>

@@ -12,7 +12,7 @@
     "topstep max loss limit",
     "how to track topstep combine"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -149,7 +149,7 @@
     },
     {
       "type": "p",
-      "text": "Zentrade's Professional plan includes profit factor, consistency score, equity curve and a calendar with emotional notes, so these answers are one view instead of a spreadsheet exercise. ZenMode adds the Live Discipline Copilot, which calls a 15-minute pause after every loss you log, plus revenge trading detection and an automated weekly report. For the drawdown side of the Combine, read <a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">Trailing Drawdown: FTMO vs Apex vs TopStep</a> and our <a href=\"/blog/how-to-pass-topstep-evaluation\">Topstep evaluation guide</a>."
+      "text": "ZenTrade's Professional plan includes profit factor, consistency score, equity curve and a calendar with emotional notes, so these answers are one view instead of a spreadsheet exercise. ZenMode adds the Live Discipline Copilot, which calls a 15-minute pause after every loss you log, plus revenge trading detection and an automated weekly report. For the drawdown side of the Combine, read <a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">Trailing Drawdown: FTMO vs Apex vs TopStep</a> and our <a href=\"/blog/how-to-pass-topstep-evaluation\">Topstep evaluation guide</a>."
     },
     {
       "type": "h2",
@@ -157,11 +157,11 @@
     },
     {
       "type": "p",
-      "text": "Zentrade does not yet import directly from TopstepX or ProjectX. A direct integration is in development and listed as coming soon, with no release date. Today you can log trades manually or, on Professional and ZenMode, import a CSV and map its columns."
+      "text": "ZenTrade does not yet import directly from TopstepX or ProjectX. A direct integration is in development and listed as coming soon, with no release date. Today you can log trades manually or, on Professional and ZenMode, import a CSV and map its columns."
     },
     {
       "type": "cta",
-      "text": "Set up a Topstep account in Zentrade and track your best-day percentage and drawdown distance every session.",
+      "text": "Set up a Topstep account in ZenTrade and track your best-day percentage and drawdown distance every session.",
       "href": "https://www.zen-trader.com/register",
       "buttonText": "Start Free"
     },
@@ -169,7 +169,7 @@
       "type": "faq",
       "faqItems": [
         {
-          "q": "Does Zentrade integrate with TopstepX?",
+          "q": "Does ZenTrade integrate with TopstepX?",
           "a": "Not yet. Direct TopstepX and ProjectX import is in development and marked coming soon, with no date. You can log trades manually or import CSV files on Professional and ZenMode."
         },
         {

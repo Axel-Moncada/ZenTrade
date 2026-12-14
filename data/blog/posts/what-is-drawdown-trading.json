@@ -245,7 +245,7 @@
     },
     {
       "type": "p",
-      "text": "Your current drawdown is the difference between your all-time equity high and your current equity. Without a journal, you can't know in real time how close you are to the limit. Zentrade automatically calculates your equity curve and available drawdown for each account you configure."
+      "text": "Your current drawdown is the difference between your all-time equity high and your current equity. Without a journal, you can't know in real time how close you are to the limit. ZenTrade automatically calculates your equity curve and available drawdown for each account you configure."
     },
     {
       "type": "divider"
@@ -279,7 +279,7 @@
     },
     {
       "type": "cta",
-      "text": "Set up your prop firm evaluation in Zentrade, configure drawdown limits, and monitor your equity curve in real time.",
+      "text": "Set up your prop firm evaluation in ZenTrade, configure drawdown limits, and monitor your equity curve in real time.",
       "href": "/register",
       "buttonText": "Start free — no credit card"
     },
@@ -317,6 +317,6 @@
     "max-daily-loss-prop-firms",
     "apex-trailing-drawdown-explained"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

@@ -12,7 +12,7 @@
     "topstep combine pass rate",
     "prop firm failure reasons"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-03",
   "updatedAt": "2026-11-19",
@@ -169,7 +169,7 @@
     },
     {
       "type": "p",
-      "text": "Zentrade is designed around this review loop: calendar journaling with emotional notes, profit factor and consistency score on Professional, and on ZenMode, AI revenge trading detection, risk rule alerts and a weekly report with emotional analysis."
+      "text": "ZenTrade is designed around this review loop: calendar journaling with emotional notes, profit factor and consistency score on Professional, and on ZenMode, AI revenge trading detection, risk rule alerts and a weekly report with emotional analysis."
     },
     {
       "type": "cta",

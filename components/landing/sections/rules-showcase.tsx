@@ -35,8 +35,8 @@ const RULES: Rule[] = [
   {
     title: { en: "Trailing drawdown", es: "Trailing drawdown" },
     body: {
-      en: "Your real floor moves with every new high. Zentrade recalculates it after every trade, so you always know how far you are from it.",
-      es: "Tu piso real sube con cada nuevo máximo. Zentrade lo recalcula después de cada trade para que siempre sepas a cuánto estás.",
+      en: "Your real floor moves with every new high. ZenTrade recalculates it after every trade, so you always know how far you are from it.",
+      es: "Tu piso real sube con cada nuevo máximo. ZenTrade lo recalcula después de cada trade para que siempre sepas a cuánto estás.",
     },
     panel: (l) => <DrawdownPanel l={l} />,
   },

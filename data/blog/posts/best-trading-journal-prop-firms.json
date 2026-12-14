@@ -1,15 +1,15 @@
 {
   "slug": "best-trading-journal-prop-firms",
-  "title": "Best Trading Journal for Prop Firms (2026): Zentrade vs TradeZella, TraderSync, Tradervue and Edgewonk",
-  "excerpt": "A 2026 comparison of the best trading journals for prop firm traders: Zentrade, TradeZella, TraderSync, Tradervue and Edgewonk. Pricing, free plans, prop firm rule tracking and who each one is for.",
+  "title": "Best Trading Journal for Prop Firms (2026): ZenTrade vs TradeZella, TraderSync, Tradervue and Edgewonk",
+  "excerpt": "A 2026 comparison of the best trading journals for prop firm traders: ZenTrade, TradeZella, TraderSync, Tradervue and Edgewonk. Pricing, free plans, prop firm rule tracking and who each one is for.",
   "seoTitle": "Best Trading Journal for Prop Firms (2026 Comparison)",
-  "seoDescription": "The best trading journal for prop firm traders in 2026, compared: Zentrade, TradeZella, TraderSync, Tradervue and Edgewonk. Pricing, free plans and prop firm rule tracking.",
+  "seoDescription": "The best trading journal for prop firm traders in 2026, compared: ZenTrade, TradeZella, TraderSync, Tradervue and Edgewonk. Pricing, free plans and prop firm rule tracking.",
   "keywords": [
     "best trading journal for prop firms",
     "trading journal for funded traders",
     "best futures trading journal 2025",
     "trading journal FTMO Apex TopStep",
-    "Zentrade vs TradeZella"
+    "ZenTrade vs TradeZella"
   ],
   "author": "Axel Moncada",
   "publishedAt": "2026-03-29",
@@ -31,12 +31,12 @@
   "content": [
     {
       "type": "p",
-      "text": "<strong>The best trading journal for prop firm traders is the one that tracks the rules your firm grades you on, not just your P&amp;L.</strong> For futures traders working through Apex, TopStep or FTMO evaluations, that means per-account tracking of the daily loss limit, trailing drawdown and consistency rule. Zentrade is built around those rules and has a free plan; TradeZella and TraderSync are broader journals with broker sync; Tradervue has a capped free plan; Edgewonk is a deep analytics tool with one annual plan."
+      "text": "<strong>The best trading journal for prop firm traders is the one that tracks the rules your firm grades you on, not just your P&amp;L.</strong> For futures traders working through Apex, TopStep or FTMO evaluations, that means per-account tracking of the daily loss limit, trailing drawdown and consistency rule. ZenTrade is built around those rules and has a free plan; TradeZella and TraderSync are broader journals with broker sync; Tradervue has a capped free plan; Edgewonk is a deep analytics tool with one annual plan."
     },
     {
       "type": "callout",
       "variant": "info",
-      "text": "Transparency: we built Zentrade, so we're not neutral. We list each competitor's real strengths, link to their pricing, and only describe features we could verify. Prices as listed on each vendor's pricing page or in reviews, November 2026. Prices change; check each vendor before buying."
+      "text": "Transparency: we built ZenTrade, so we're not neutral. We list each competitor's real strengths, link to their pricing, and only describe features we could verify. Prices as listed on each vendor's pricing page or in reviews, November 2026. Prices change; check each vendor before buying."
     },
     {
       "type": "h2",
@@ -72,7 +72,7 @@
       ],
       "rows": [
         [
-          "Zentrade",
+          "ZenTrade",
           "Yes, forever (1 account)",
           "$9/mo",
           "$59/mo",
@@ -119,11 +119,11 @@
     },
     {
       "type": "h3",
-      "text": "Zentrade: built around prop firm rules"
+      "text": "ZenTrade: built around prop firm rules"
     },
     {
       "type": "p",
-      "text": "Zentrade tracks each account's daily loss limit, trailing drawdown and consistency rule from the trades you log or import. Its ZenMode plan adds a Live Discipline Copilot: a floating window over your trading platform that warns you during the session as you approach your daily loss limit or drawdown, after a losing streak, or when you trade outside your plan. ZenMode also includes revenge trading detection, the ZenCoach AI coach and a weekly AI report. <strong>Limitations:</strong> no live broker sync (CSV import and manual entry only), and it's focused on futures."
+      "text": "ZenTrade tracks each account's daily loss limit, trailing drawdown and consistency rule from the trades you log or import. Its ZenMode plan adds a Live Discipline Copilot: a floating window over your trading platform that warns you during the session as you approach your daily loss limit or drawdown, after a losing streak, or when you trade outside your plan. ZenMode also includes revenge trading detection, the ZenCoach AI coach and a weekly AI report. <strong>Limitations:</strong> no live broker sync (CSV import and manual entry only), and it's focused on futures."
     },
     {
       "type": "h3",
@@ -159,7 +159,7 @@
     },
     {
       "type": "cta",
-      "text": "Try a journal built around prop firm rules. Zentrade has a free plan forever, no credit card.",
+      "text": "Try a journal built around prop firm rules. ZenTrade has a free plan forever, no credit card.",
       "href": "/register",
       "buttonText": "Start free"
     },
@@ -169,7 +169,7 @@
     },
     {
       "type": "p",
-      "text": "If your goal is passing an Apex or TopStep evaluation, prioritize a journal that shows your trailing drawdown floor and consistency rule per account, and that imports from the platform you trade on. Zentrade imports NinjaTrader, Rithmic and Tradovate files and tracks those rules on every account; TradeZella offers sync with Prop Firm Sync at a higher price. You can also check your numbers with our free <a href=\"/tools/consistency-rule-calculator\">consistency rule calculator</a> and <a href=\"/tools/trailing-drawdown-calculator\">trailing drawdown calculator</a>."
+      "text": "If your goal is passing an Apex or TopStep evaluation, prioritize a journal that shows your trailing drawdown floor and consistency rule per account, and that imports from the platform you trade on. ZenTrade imports NinjaTrader, Rithmic and Tradovate files and tracks those rules on every account; TradeZella offers sync with Prop Firm Sync at a higher price. You can also check your numbers with our free <a href=\"/tools/consistency-rule-calculator\">consistency rule calculator</a> and <a href=\"/tools/trailing-drawdown-calculator\">trailing drawdown calculator</a>."
     },
     {
       "type": "h2",
@@ -177,7 +177,7 @@
     },
     {
       "type": "p",
-      "text": "Yes. Zentrade's Free plan is free forever with 1 account and unlimited manual trade logging, and Tradervue has a free plan with a monthly trade cap. If you prefer a spreadsheet, download our free <a href=\"/trading-journal-template\">trading journal template</a>, which calculates your stats, drawdown and consistency rule."
+      "text": "Yes. ZenTrade's Free plan is free forever with 1 account and unlimited manual trade logging, and Tradervue has a free plan with a monthly trade cap. If you prefer a spreadsheet, download our free <a href=\"/trading-journal-template\">trading journal template</a>, which calculates your stats, drawdown and consistency rule."
     },
     {
       "type": "h2",
@@ -187,7 +187,7 @@
       "type": "ul",
       "items": [
         "Pick a journal that tracks your firm's rules per account, not just P&amp;L.",
-        "Zentrade is the lowest-cost option built around prop firm rules, with a free plan and live in-session alerts on ZenMode.",
+        "ZenTrade is the lowest-cost option built around prop firm rules, with a free plan and live in-session alerts on ZenMode.",
         "TradeZella and TraderSync are strong if you want broker sync and trade multiple markets, at a higher price.",
         "Tradervue offers a capped free plan; Edgewonk is a deep analytics tool on one annual plan.",
         "Whatever you choose, log every trade and review weekly."
@@ -201,15 +201,15 @@
       "items": [
         {
           "q": "What is the best trading journal for prop firms?",
-          "a": "For futures traders in prop firm evaluations, the best journal is one that tracks your daily loss limit, trailing drawdown and consistency rule per account. Zentrade is built for that and has a free plan; TradeZella and TraderSync are strong alternatives if you want broker sync and can pay more."
+          "a": "For futures traders in prop firm evaluations, the best journal is one that tracks your daily loss limit, trailing drawdown and consistency rule per account. ZenTrade is built for that and has a free plan; TradeZella and TraderSync are strong alternatives if you want broker sync and can pay more."
         },
         {
           "q": "Which trading journal is cheapest?",
-          "a": "Zentrade has a free-forever plan and paid plans from $9/month. TradeZella starts at $35/month, TraderSync and Tradervue at $29.95/month, and Edgewonk costs about $197/year (as listed in November 2026)."
+          "a": "ZenTrade has a free-forever plan and paid plans from $9/month. TradeZella starts at $35/month, TraderSync and Tradervue at $29.95/month, and Edgewonk costs about $197/year (as listed in November 2026)."
         },
         {
           "q": "Does any trading journal sync with Apex or TopStep?",
-          "a": "TradeZella offers a Prop Firm Sync feature for firms including Apex and TopStep. Zentrade doesn't sync live; it imports NinjaTrader, Rithmic and Tradovate CSV files and tracks the rules from your trades."
+          "a": "TradeZella offers a Prop Firm Sync feature for firms including Apex and TopStep. ZenTrade doesn't sync live; it imports NinjaTrader, Rithmic and Tradovate CSV files and tracks the rules from your trades."
         },
         {
           "q": "What metrics should a prop firm trading journal track?",
@@ -231,10 +231,10 @@
     {
       "type": "ul",
       "items": [
-        "<a href=\"/vs/tradezella\">Zentrade vs TradeZella</a>",
-        "<a href=\"/vs/tradersync\">Zentrade vs TraderSync</a>",
-        "<a href=\"/vs/tradervue\">Zentrade vs Tradervue</a>",
-        "<a href=\"/vs/edgewonk\">Zentrade vs Edgewonk</a>",
+        "<a href=\"/vs/tradezella\">ZenTrade vs TradeZella</a>",
+        "<a href=\"/vs/tradersync\">ZenTrade vs TraderSync</a>",
+        "<a href=\"/vs/tradervue\">ZenTrade vs Tradervue</a>",
+        "<a href=\"/vs/edgewonk\">ZenTrade vs Edgewonk</a>",
         "<a href=\"/blog/what-is-a-trading-journal\">What is a trading journal?</a>"
       ]
     },
@@ -262,6 +262,6 @@
     "what-is-a-trading-journal",
     "how-to-track-emotions-trading"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

@@ -1,6 +1,6 @@
-# Zentrade — Roadmap
+# ZenTrade — Roadmap
 
-Última actualización: **2026-12-13**
+Última actualización: **2026-12-14**
 Historial anterior (fases 0–9, marzo 2026): [`docs/archive/ROADMAP-2026-03.md`](docs/archive/ROADMAP-2026-03.md)
 Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -10,11 +10,23 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 
 - **En producción** en https://www.zen-trader.com (Vercel + Supabase).
 - **Cobro**: PayPal Subscriptions (`lib/paypal/`, modo según `PAYPAL_MODE`). Hay clientes de pago reales: uno lleva ~4 meses pagando y subió a Pro el 2026-11-18.
-- **Mercado objetivo**: traders de futuros en **EE.UU.** que buscan pasar evaluaciones de prop firms (Apex, TopStep, FTMO, Tradoverse, Uprofit). LATAM es secundario (rutas `/es/*`, posts en español).
-- **Idiomas**: **English-first** (desde 2026-11-22). UI bilingüe ES/EN (`lib/i18n/translations.ts`, default `en`; el español solo si el navegador está en español). Emails y errores de la API en inglés.
+- **Mercado objetivo**: traders de futuros en **EE.UU.** que buscan pasar evaluaciones de prop firms (Apex, Topstep, FTMO, Lucid, Tradeify).
+- **Idioma**: **solo inglés** desde 2026-12-14 (decisión del fundador). Sitio público, blog y emails ya están 100 % en inglés; falta quitar el español del dashboard (PR aparte).
 - **Planes**: Free · Starter $9 · Professional $29 · ZenMode $59 (anual: $84 / $249 / $499).
 - **Competidor de referencia**: TradeZella ($35/$59/$99 desde julio 2026). Sus quejas más comunes: sincronización con el broker rota, IA de auto-tagging poco fiable, no se puede probar gratis y renovaciones inesperadas.
 - **Posicionamiento**: *"The trading journal built to help you pass your prop firm evaluation"*. Especialista en prop firms y a 1/3 del precio de TradeZella.
+
+---
+
+## Plan SEO/GEO 2026-12-14 (`PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md`)
+
+- [x] **Bloque 1** — higiene técnica: 301 sin cadenas, sitio solo en inglés (`lang="en"`), `llms*.txt` dinámicos, revalidación cada hora, IndexNow con una clave, marca "ZenTrade" (PR `seo/bloque-1`, pendiente de merge y deploy)
+- [ ] Quitar el español del dashboard: selector de idioma del sidebar, `lib/i18n`, diccionarios `{ es, en }` (PR aparte, siguiente)
+- [ ] Fundador: aprobar el merge y desplegar el Bloque 1; verificar el sitio en Bing Webmaster Tools y correr `node scripts/indexnow.mjs`; reenviar el sitemap en GSC; pegar de nuevo `supabase/templates/*` en Supabase
+- [ ] Bloque 2 — registro limpio y medición (Turnstile, Web Analytics, UTM, eventos de embudo)
+- [ ] Bloque 3 — activación (dashboard vacío en inglés, presets de firma); T3.3 espera decisión del fundador
+- [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
+- [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado
 
 ---
 

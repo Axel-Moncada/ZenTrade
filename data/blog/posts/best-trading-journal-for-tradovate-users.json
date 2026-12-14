@@ -1,7 +1,7 @@
 {
   "slug": "best-trading-journal-for-tradovate-users",
   "title": "Best Trading Journal for Tradovate Users (and How to Import Your Trades)",
-  "excerpt": "Trade on Tradovate? Here is what a journal must do for prop firm traders, how to export your Tradovate trades to CSV, and how to get them into Zentrade without retyping everything.",
+  "excerpt": "Trade on Tradovate? Here is what a journal must do for prop firm traders, how to export your Tradovate trades to CSV, and how to get them into ZenTrade without retyping everything.",
   "seoTitle": "Best Trading Journal for Tradovate Users (2026): Import Trades via CSV",
   "seoDescription": "Looking for a Tradovate trading journal? Learn what to look for, how to export Tradovate trades as CSV, and how to track prop firm rules like drawdown and consistency.",
   "keywords": [
@@ -12,7 +12,7 @@
     "futures trading journal prop firm",
     "journal for Apex Tradovate"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-19",
   "updatedAt": "2026-11-19",
@@ -39,7 +39,7 @@
     },
     {
       "type": "p",
-      "text": "Tradovate is the execution platform behind many futures prop firm accounts, including Apex Trader Funding evaluations. That makes it the place where most evaluation trades happen, and a poor place to review them. This guide explains what to demand from a journal, how to export your Tradovate data, and where Zentrade fits today. We will be direct about one limit: Zentrade does not yet connect to Tradovate automatically."
+      "text": "Tradovate is the execution platform behind many futures prop firm accounts, including Apex Trader Funding evaluations. That makes it the place where most evaluation trades happen, and a poor place to review them. This guide explains what to demand from a journal, how to export your Tradovate data, and where ZenTrade fits today. We will be direct about one limit: ZenTrade does not yet connect to Tradovate automatically."
     },
     {
       "type": "h2",
@@ -95,7 +95,7 @@
           "Traders who want broker auto-sync and a large feature set"
         ],
         [
-          "Zentrade",
+          "ZenTrade",
           "Free plan; paid from $9/mo",
           "Manual entry on Starter; CSV import on Professional",
           "Consistency score, drawdown and profit factor; weekly AI report on ZenMode",
@@ -106,7 +106,7 @@
     {
       "type": "callout",
       "variant": "info",
-      "text": "Pricing for third-party tools changes often. Confirm current plans on each vendor's site before deciding. Zentrade pricing: Free, Starter $9/mo, Professional $29/mo, ZenMode $59/mo (annual billing is cheaper)."
+      "text": "Pricing for third-party tools changes often. Confirm current plans on each vendor's site before deciding. ZenTrade pricing: Free, Starter $9/mo, Professional $29/mo, ZenMode $59/mo (annual billing is cheaper)."
     },
     {
       "type": "h2",
@@ -140,11 +140,11 @@
     },
     {
       "type": "h2",
-      "text": "Importing Tradovate Trades into Zentrade Today"
+      "text": "Importing Tradovate Trades into ZenTrade Today"
     },
     {
       "type": "p",
-      "text": "Zentrade supports CSV import with column mapping on the Professional and ZenMode plans, and manual trade entry on every plan. You can export your Tradovate history as CSV and map the columns during import. A direct Tradovate connection that pulls trades automatically is in development and marked coming soon; we are not announcing a date."
+      "text": "ZenTrade supports CSV import with column mapping on the Professional and ZenMode plans, and manual trade entry on every plan. You can export your Tradovate history as CSV and map the columns during import. A direct Tradovate connection that pulls trades automatically is in development and marked coming soon; we are not announcing a date."
     },
     {
       "type": "p",
@@ -152,7 +152,7 @@
     },
     {
       "type": "cta",
-      "text": "Create a free Zentrade account, log your first Tradovate session and see your real numbers instead of guessing.",
+      "text": "Create a free ZenTrade account, log your first Tradovate session and see your real numbers instead of guessing.",
       "href": "https://www.zen-trader.com/register",
       "buttonText": "Start Free"
     },
@@ -179,11 +179,11 @@
       "type": "faq",
       "faqItems": [
         {
-          "q": "Does Zentrade connect directly to Tradovate?",
+          "q": "Does ZenTrade connect directly to Tradovate?",
           "a": "Not yet. A direct Tradovate integration is in development and listed as coming soon, with no release date. Today you can export your Tradovate trades to CSV and import them on the Professional or ZenMode plan, or log trades manually on any plan."
         },
         {
-          "q": "Which Zentrade plan includes CSV import?",
+          "q": "Which ZenTrade plan includes CSV import?",
           "a": "CSV import is included in Professional ($29/mo) and ZenMode ($59/mo). Starter ($9/mo) and Free use manual entry and CSV export."
         },
         {

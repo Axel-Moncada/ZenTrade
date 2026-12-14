@@ -26,7 +26,7 @@ export function AuthShell({ backHref, backLabel, title, subtitle, children }: Au
         </Link>
         <div className="bg-zen-surface-elevated rounded-3xl border border-zen-caribbean-green/30 shadow-[0px_0_100px_rgba(0,0,0,0.5)] p-5 sm:p-8">
           <div className="text-center mb-6">
-            <Image src={logoZen} alt="Zentrade" className="mx-auto mb-6 w-52 sm:w-64" />
+            <Image src={logoZen} alt="ZenTrade" className="mx-auto mb-6 w-52 sm:w-64" />
             <h1 className="text-xl sm:text-2xl font-bold text-zen-anti-flash mb-2">{title}</h1>
             <p className="text-sm text-zen-text-muted">{subtitle}</p>
           </div>

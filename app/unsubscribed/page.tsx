@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Unsubscribed | Zentrade",
+  title: "Unsubscribed | ZenTrade",
   robots: { index: false, follow: false },
 };
 
@@ -22,7 +22,7 @@ export default async function UnsubscribedPage({
         <p className="mt-3 text-[#B8C2C4]">
           {invalid
             ? "The link may be incomplete. Email support@zen-trader.com and we'll remove you right away."
-            : "You won't receive marketing emails from Zentrade anymore. Account emails, like password resets and receipts, will still arrive."}
+            : "You won't receive marketing emails from ZenTrade anymore. Account emails, like password resets and receipts, will still arrive."}
         </p>
         <Link href="/" className="mt-6 inline-block text-zen-caribbean-green hover:underline">
           Back to zen-trader.com

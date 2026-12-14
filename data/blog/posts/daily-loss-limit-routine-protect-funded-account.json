@@ -12,7 +12,7 @@
     "stop trading rules futures",
     "funded account risk management"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-06",
   "updatedAt": "2026-11-19",
@@ -142,7 +142,7 @@
     },
     {
       "type": "p",
-      "text": "Rules written in your head get bent. Rules with a record get kept. In Zentrade, the calendar with emotional notes (Professional and above) lets you see which days broke your rules and how you felt. On ZenMode, AI revenge trading detection flags a losing trade followed by a quick re-entry, and risk rule alerts help you watch your limits. Read the full guide on <a href=\"/blog/max-daily-loss-prop-firms\">managing max daily loss</a> and how <a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">trailing drawdown differs across firms</a>."
+      "text": "Rules written in your head get bent. Rules with a record get kept. In ZenTrade, the calendar with emotional notes (Professional and above) lets you see which days broke your rules and how you felt. On ZenMode, AI revenge trading detection flags a losing trade followed by a quick re-entry, and risk rule alerts help you watch your limits. Read the full guide on <a href=\"/blog/max-daily-loss-prop-firms\">managing max daily loss</a> and how <a href=\"/blog/trailing-drawdown-ftmo-vs-apex-vs-topstep\">trailing drawdown differs across firms</a>."
     },
     {
       "type": "cta",
@@ -170,8 +170,8 @@
           "a": "There is no universal number. Many traders use two or three consecutive losses as a cooling-off trigger. Choose yours in advance and test it in your journal data."
         },
         {
-          "q": "Does Zentrade enforce my daily loss limit?",
-          "a": "Zentrade is a journal, not a trading platform, so it cannot stop your orders. ZenMode includes risk rule alerts and AI revenge trading detection to help you notice breaches, and every plan helps you review them."
+          "q": "Does ZenTrade enforce my daily loss limit?",
+          "a": "ZenTrade is a journal, not a trading platform, so it cannot stop your orders. ZenMode includes risk rule alerts and AI revenge trading detection to help you notice breaches, and every plan helps you review them."
         }
       ]
     }

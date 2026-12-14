@@ -126,7 +126,7 @@
     },
     {
       "type": "p",
-      "text": "In practice: if your biggest winning day on a Performance Account is $1,200, you need more than $2,400 of net profit since your last approved payout before you can request the next one. Zentrade lets you set the consistency threshold on each account (choose 50% for an Apex Performance Account) and shows your best day's share of profit after every trade. You can also run the numbers with the free <a href=\"/tools/consistency-rule-calculator\">consistency rule calculator</a>."
+      "text": "In practice: if your biggest winning day on a Performance Account is $1,200, you need more than $2,400 of net profit since your last approved payout before you can request the next one. ZenTrade lets you set the consistency threshold on each account (choose 50% for an Apex Performance Account) and shows your best day's share of profit after every trade. You can also run the numbers with the free <a href=\"/tools/consistency-rule-calculator\">consistency rule calculator</a>."
     },
     {
       "type": "h2",
@@ -138,7 +138,7 @@
     },
     {
       "type": "p",
-      "text": "The most common reason traders fail the Apex evaluation is not strategy failure — it's position sizing inconsistency. Before you place your first trade, calculate your maximum risk based on the trailing drawdown. On the 50K evaluation with a $2,000 trailing drawdown, risking more than $200 per trade (10% of the drawdown) is aggressive. Define this number, write it in your trading plan in Zentrade, and do not deviate from it."
+      "text": "The most common reason traders fail the Apex evaluation is not strategy failure — it's position sizing inconsistency. Before you place your first trade, calculate your maximum risk based on the trailing drawdown. On the 50K evaluation with a $2,000 trailing drawdown, risking more than $200 per trade (10% of the drawdown) is aggressive. Define this number, write it in your trading plan in ZenTrade, and do not deviate from it."
     },
     {
       "type": "h3",
@@ -154,7 +154,7 @@
     },
     {
       "type": "p",
-      "text": "The traders who pass Apex evaluations consistently have one thing in common: they know their numbers at any point during the evaluation. They know their current equity, their trailing drawdown floor, their consistency percentage, and their daily P&L without needing to calculate it on the fly. A trading journal like <strong>Zentrade</strong> gives you this visibility in the dashboard — updated with every trade you log."
+      "text": "The traders who pass Apex evaluations consistently have one thing in common: they know their numbers at any point during the evaluation. They know their current equity, their trailing drawdown floor, their consistency percentage, and their daily P&L without needing to calculate it on the fly. A trading journal like <strong>ZenTrade</strong> gives you this visibility in the dashboard — updated with every trade you log."
     },
     {
       "type": "h3",
@@ -162,7 +162,7 @@
     },
     {
       "type": "p",
-      "text": "Separate your losses into two categories: strategy losses (trades that followed your plan but didn't work) and behavioral losses (trades taken outside your plan — revenge trading, FOMO entries, oversized positions). Strategy losses are acceptable and expected. Behavioral losses are the ones that fail evaluations. Use the emotional tagging system in Zentrade to track which category each losing trade belongs to. Over a week of data, the pattern becomes undeniable."
+      "text": "Separate your losses into two categories: strategy losses (trades that followed your plan but didn't work) and behavioral losses (trades taken outside your plan — revenge trading, FOMO entries, oversized positions). Strategy losses are acceptable and expected. Behavioral losses are the ones that fail evaluations. Use the emotional tagging system in ZenTrade to track which category each losing trade belongs to. Over a week of data, the pattern becomes undeniable."
     },
     {
       "type": "h3",
@@ -170,7 +170,7 @@
     },
     {
       "type": "p",
-      "text": "The Zentrade AI weekly report (Professional and ZenMode plans) lands every Monday morning with your best and worst trading hours, the emotions that show up before your losses, and specific recommendations based on your trading plan. Reviewing it before you open the platform means you start the week with a clear picture of what to fix — not just what happened."
+      "text": "The ZenTrade AI weekly report (Professional and ZenMode plans) lands every Monday morning with your best and worst trading hours, the emotions that show up before your losses, and specific recommendations based on your trading plan. Reviewing it before you open the platform means you start the week with a clear picture of what to fix — not just what happened."
     },
     {
       "type": "h2",
@@ -193,7 +193,7 @@
     },
     {
       "type": "p",
-      "text": "Apex allows trading on most CME and CBOT futures instruments. The most popular choices among funded traders are NQ (Nasdaq-100), ES (S&P 500), CL (Crude Oil), and GC (Gold), with micro contracts MES and MNQ used by traders who prefer tighter risk control. Zentrade has these instruments preconfigured with the correct contract multipliers, so your P&L calculations are always accurate."
+      "text": "Apex allows trading on most CME and CBOT futures instruments. The most popular choices among funded traders are NQ (Nasdaq-100), ES (S&P 500), CL (Crude Oil), and GC (Gold), with micro contracts MES and MNQ used by traders who prefer tighter risk control. ZenTrade has these instruments preconfigured with the correct contract multipliers, so your P&L calculations are always accurate."
     },
     {
       "type": "table",
@@ -251,11 +251,11 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Helps You Pass Apex Trader Funding"
+      "text": "How ZenTrade Helps You Pass Apex Trader Funding"
     },
     {
       "type": "p",
-      "text": "<strong>Zentrade</strong> is built for traders in prop firm evaluations like Apex Trader Funding. Each account shows your trailing drawdown floor, current balance, daily P&L and best-day share of profit, updated with every trade you log or import. The trading plan section lets you write down your rules — position size, daily loss stop, session hours — so you have a reference during every session, and the AI weekly report points out the behavioral patterns behind your losses."
+      "text": "<strong>ZenTrade</strong> is built for traders in prop firm evaluations like Apex Trader Funding. Each account shows your trailing drawdown floor, current balance, daily P&L and best-day share of profit, updated with every trade you log or import. The trading plan section lets you write down your rules — position size, daily loss stop, session hours — so you have a reference during every session, and the AI weekly report points out the behavioral patterns behind your losses."
     },
     {
       "type": "faq",
@@ -274,7 +274,7 @@
         },
         {
           "q": "Does Apex Trader Funding have a consistency rule?",
-          "a": "Not during the evaluation. On Performance Accounts, Apex applies a 50% consistency rule for payouts: your largest profitable day must be under 50% of your net profit since your last approved payout (updated March 2026; legacy accounts may still use 30%). Zentrade calculates this for you."
+          "a": "Not during the evaluation. On Performance Accounts, Apex applies a 50% consistency rule for payouts: your largest profitable day must be under 50% of your net profit since your last approved payout (updated March 2026; legacy accounts may still use 30%). ZenTrade calculates this for you."
         },
         {
           "q": "Can I trade NQ and ES in the Apex Trader Funding evaluation?",
@@ -282,7 +282,7 @@
         },
         {
           "q": "What trading journal should I use for Apex Trader Funding?",
-          "a": "Use one that tracks the trailing drawdown floor and the payout consistency rule per account, not just P&L. Zentrade does both, and on the ZenMode plan it also flags revenge-trading patterns: a new trade within 30 minutes of a loss, or three or more losses in a row."
+          "a": "Use one that tracks the trailing drawdown floor and the payout consistency rule per account, not just P&L. ZenTrade does both, and on the ZenMode plan it also flags revenge-trading patterns: a new trade within 30 minutes of a loss, or three or more losses in a row."
         }
       ]
     },
@@ -318,7 +318,7 @@
     },
     {
       "type": "cta",
-      "text": "Start tracking your Apex Trader Funding evaluation with Zentrade — built for the specific rules and metrics that matter in funded futures trading.",
+      "text": "Start tracking your Apex Trader Funding evaluation with ZenTrade — built for the specific rules and metrics that matter in funded futures trading.",
       "href": "/register",
       "buttonText": "Start free — no credit card"
     }
@@ -329,6 +329,6 @@
     "how-to-pass-ftmo-evaluation",
     "best-prop-firms-futures-traders"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

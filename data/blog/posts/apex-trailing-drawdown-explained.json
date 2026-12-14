@@ -12,7 +12,7 @@
     "apex liquidation threshold",
     "trailing drawdown futures"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -142,11 +142,11 @@
     },
     {
       "type": "h2",
-      "text": "Tracking It in Zentrade"
+      "text": "Tracking It in ZenTrade"
     },
     {
       "type": "p",
-      "text": "When you create an Apex account in Zentrade, you set the drawdown type and amount. The journal then tracks your floor and your remaining room after each logged trade, next to your profit target progress and, on Performance Accounts, the 50% consistency ratio. On ZenMode, the live Discipline Copilot warns you when your remaining drawdown gets low. More on Apex-specific tracking on our <a href=\"/apex-trader-funding\">Apex Trader Funding page</a>."
+      "text": "When you create an Apex account in ZenTrade, you set the drawdown type and amount. The journal then tracks your floor and your remaining room after each logged trade, next to your profit target progress and, on Performance Accounts, the 50% consistency ratio. On ZenMode, the live Discipline Copilot warns you when your remaining drawdown gets low. More on Apex-specific tracking on our <a href=\"/apex-trader-funding\">Apex Trader Funding page</a>."
     },
     {
       "type": "cta",

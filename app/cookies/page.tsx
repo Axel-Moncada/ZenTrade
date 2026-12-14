@@ -6,7 +6,7 @@ import LegalContent from "@/components/legal/legal-content";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: "How the Zentrade platform uses cookies.",
+  description: "How the ZenTrade platform uses cookies.",
   alternates: { canonical: "https://www.zen-trader.com/cookies" },
   robots: { index: true, follow: false },
 };

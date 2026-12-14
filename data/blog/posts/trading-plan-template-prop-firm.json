@@ -12,7 +12,7 @@
     "day trading plan example",
     "trading rules template"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-12-27",
   "updatedAt": "2026-11-22",
@@ -128,7 +128,7 @@
     },
     {
       "type": "p",
-      "text": "A plan in a notes app gets forgotten by the second losing trade. In Zentrade, the Trading Plan has these same sections: daily, weekly and monthly targets and limits, max risk per trade, max trades per day, max open positions, minimum reward-to-risk, entry and exit rules, allowed instruments, trading hours and days, and a pre-trade checklist. It's available on every plan; exporting it to PDF is included in Professional and ZenMode. On ZenMode, the live Discipline Copilot checks your logged trades against the plan during the session and alerts you when you're near your daily loss limit, past your trade cap, outside your hours or trading an instrument that isn't on your list."
+      "text": "A plan in a notes app gets forgotten by the second losing trade. In ZenTrade, the Trading Plan has these same sections: daily, weekly and monthly targets and limits, max risk per trade, max trades per day, max open positions, minimum reward-to-risk, entry and exit rules, allowed instruments, trading hours and days, and a pre-trade checklist. It's available on every plan; exporting it to PDF is included in Professional and ZenMode. On ZenMode, the live Discipline Copilot checks your logged trades against the plan during the session and alerts you when you're near your daily loss limit, past your trade cap, outside your hours or trading an instrument that isn't on your list."
     },
     {
       "type": "cta",

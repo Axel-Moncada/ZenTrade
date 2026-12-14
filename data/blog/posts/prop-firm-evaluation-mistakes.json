@@ -12,7 +12,7 @@
     "how to pass prop firm evaluation",
     "evaluation failed reasons"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -150,11 +150,11 @@
     },
     {
       "type": "h2",
-      "text": "How Zentrade Helps"
+      "text": "How ZenTrade Helps"
     },
     {
       "type": "p",
-      "text": "Zentrade tracks each evaluation as its own account with its drawdown, profit target and consistency rule. Your Trading Plan holds your limits, max trades and hours. ZenMode adds revenge-trading detection (re-entries within 30 minutes of a loss, or three losses in a row) and the live Discipline Copilot, which alerts you during the session when you're near your daily limit, past your trade cap or inside the 15-minute pause after a loss."
+      "text": "ZenTrade tracks each evaluation as its own account with its drawdown, profit target and consistency rule. Your Trading Plan holds your limits, max trades and hours. ZenMode adds revenge-trading detection (re-entries within 30 minutes of a loss, or three losses in a row) and the live Discipline Copilot, which alerts you during the session when you're near your daily limit, past your trade cap or inside the 15-minute pause after a loss."
     },
     {
       "type": "cta",

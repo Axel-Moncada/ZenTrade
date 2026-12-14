@@ -12,7 +12,7 @@
     "ftmo first payout",
     "ftmo scaling plan 90%"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -117,11 +117,11 @@
     },
     {
       "type": "h2",
-      "text": "Track It in Zentrade"
+      "text": "Track It in ZenTrade"
     },
     {
       "type": "p",
-      "text": "Create your FTMO account in Zentrade with its drawdown type, max loss and, for the 1-Step, the 50% consistency percentage. Put the daily loss limit in your Trading Plan. The journal tracks your remaining room, best-day concentration and progress after every trade, and your trade history stays available if you need to review how the account was traded."
+      "text": "Create your FTMO account in ZenTrade with its drawdown type, max loss and, for the 1-Step, the 50% consistency percentage. Put the daily loss limit in your Trading Plan. The journal tracks your remaining room, best-day concentration and progress after every trade, and your trade history stays available if you need to review how the account was traded."
     },
     {
       "type": "cta",

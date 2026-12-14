@@ -5,14 +5,14 @@ import { ComparisonPage, type ComparisonFaq } from "@/components/vs/comparison-p
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
-  title: "Zentrade vs TraderSync (2026): Pricing and Features for Prop Firm Traders",
+  title: "ZenTrade vs TraderSync (2026): Pricing and Features for Prop Firm Traders",
   description:
-    "Zentrade vs TraderSync for futures traders in prop firm evaluations. Compare pricing (free plan vs $29.95/mo), prop firm rule tracking and AI features.",
-  keywords: ["Zentrade vs TraderSync", "TraderSync alternative", "TraderSync pricing", "prop firm trading journal", "futures trading journal"],
+    "ZenTrade vs TraderSync for futures traders in prop firm evaluations. Compare pricing (free plan vs $29.95/mo), prop firm rule tracking and AI features.",
+  keywords: ["ZenTrade vs TraderSync", "TraderSync alternative", "TraderSync pricing", "prop firm trading journal", "futures trading journal"],
   alternates: { canonical: `${SITE_URL}/vs/tradersync` },
   openGraph: {
-    title: "Zentrade vs TraderSync — The Prop Firm Trader's Comparison",
-    description: "A free plan, paid plans from $9/mo and a journal built around prop firm rules. See how Zentrade compares to TraderSync.",
+    title: "ZenTrade vs TraderSync — The Prop Firm Trader's Comparison",
+    description: "A free plan, paid plans from $9/mo and a journal built around prop firm rules. See how ZenTrade compares to TraderSync.",
     type: "website",
     url: `${SITE_URL}/vs/tradersync`,
   },
@@ -20,20 +20,20 @@ export const metadata: Metadata = {
 
 const faq: ComparisonFaq[] = [
   {
-    q: "Is Zentrade cheaper than TraderSync?",
-    a: "Yes. Zentrade has a free-forever plan and paid plans at $9, $29 and $59 per month. TraderSync's plans are Pro at $29.95, Premium at $49.95 and Elite at $79.95 per month, with a 7-day free trial and no free plan (as listed in November 2026).",
+    q: "Is ZenTrade cheaper than TraderSync?",
+    a: "Yes. ZenTrade has a free-forever plan and paid plans at $9, $29 and $59 per month. TraderSync's plans are Pro at $29.95, Premium at $49.95 and Elite at $79.95 per month, with a 7-day free trial and no free plan (as listed in November 2026).",
   },
   {
     q: "Which is better for prop firm evaluations?",
-    a: "Zentrade is built around prop firm rules: each account tracks its daily loss limit, trailing drawdown and consistency rule, and the ZenMode Live Discipline Copilot warns you during your session before you break a rule. TraderSync is a broad journal for stocks, options, futures and crypto.",
+    a: "ZenTrade is built around prop firm rules: each account tracks its daily loss limit, trailing drawdown and consistency rule, and the ZenMode Live Discipline Copilot warns you during your session before you break a rule. TraderSync is a broad journal for stocks, options, futures and crypto.",
   },
   {
-    q: "Can I try Zentrade before paying?",
+    q: "Can I try ZenTrade before paying?",
     a: "Yes. The Free plan is free forever with no credit card. On paid plans, you can email support@zen-trader.com within 7 days of your first payment to request a refund.",
   },
   {
-    q: "Can I import my trades into Zentrade?",
-    a: "Yes, on the Professional plan: NinjaTrader, Rithmic and Tradovate files import directly, and any other platform works through the Zentrade CSV template.",
+    q: "Can I import my trades into ZenTrade?",
+    a: "Yes, on the Professional plan: NinjaTrader, Rithmic and Tradovate files import directly, and any other platform works through the ZenTrade CSV template.",
   },
 ];
 
@@ -48,7 +48,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Zentrade vs TraderSync", item: `${SITE_URL}/vs/tradersync` },
+        { "@type": "ListItem", position: 2, name: "ZenTrade vs TraderSync", item: `${SITE_URL}/vs/tradersync` },
       ],
     },
   ],
@@ -62,8 +62,8 @@ export default async function VsTradersyncPage() {
     <ComparisonPage
       isAuthenticated={!!user}
       competitor="TraderSync"
-      intro="TraderSync is a feature-rich journal for every market. Zentrade is built for futures traders working through prop firm evaluations. Here's how they compare."
-      verdict="If you trade futures at Apex, TopStep or FTMO and want your evaluation rules tracked, Zentrade costs less and lets you start free. If you trade stocks, options and crypto and want broker sync plus trade replay, TraderSync is a strong all-markets option."
+      intro="TraderSync is a feature-rich journal for every market. ZenTrade is built for futures traders working through prop firm evaluations. Here's how they compare."
+      verdict="If you trade futures at Apex, TopStep or FTMO and want your evaluation rules tracked, ZenTrade costs less and lets you start free. If you trade stocks, options and crypto and want broker sync plus trade replay, TraderSync is a strong all-markets option."
       rows={[
         { label: "Free plan", zentrade: "Yes, free forever", competitor: "No (7-day free trial)" },
         { label: "Cheapest paid plan", zentrade: "$9/mo (Starter)", competitor: "$29.95/mo (Pro)" },
@@ -84,7 +84,7 @@ export default async function VsTradersyncPage() {
         "CSV import from NinjaTrader, Rithmic and Tradovate (Professional)",
         "A free plan you can keep forever",
       ]}
-      chooseZentrade={[
+      chooseZenTrade={[
         "trade futures at a prop firm and need to track evaluation rules",
         "want to start free and pay $9/mo, not $29.95/mo",
         "want alerts during your session, not only after it",

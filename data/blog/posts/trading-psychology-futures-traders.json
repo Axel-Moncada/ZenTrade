@@ -97,7 +97,7 @@
     {
       "type": "callout",
       "variant": "warning",
-      "text": "Zentrade ZenMode automatically detects the revenge trading pattern: a losing trade followed by a new entry within 30 minutes, or 3 consecutive losses in the same session. The alert triggers before the third trade executes — when you still have margin to stop the cycle."
+      "text": "ZenTrade ZenMode automatically detects the revenge trading pattern: a losing trade followed by a new entry within 30 minutes, or 3 consecutive losses in the same session. The alert triggers before the third trade executes — when you still have margin to stop the cycle."
     },
     {
       "type": "h2",
@@ -201,8 +201,8 @@
           "a": "No, revenge trading isn't explicitly prohibited by name in any major prop firm's rules. However, the behavior it produces — violating the max daily loss limit — is absolutely prohibited and results in immediate evaluation termination. The problem isn't the label; it's the outcome: revenge trading cycles reliably produce daily loss limit violations in futures evaluations."
         },
         {
-          "q": "How does Zentrade help with trading psychology?",
-          "a": "Zentrade addresses trading psychology at multiple levels. In all plans, you can assign emotion tags to every trade, and the dashboard groups results by emotion — so you can see your average PnL when trading anxious vs. calm. In Professional and ZenMode, the weekly AI report includes emotional pattern analysis. In ZenMode, automatic revenge trading detection alerts you in real time before the pattern completes — before you've taken the third loss in the cycle."
+          "q": "How does ZenTrade help with trading psychology?",
+          "a": "ZenTrade addresses trading psychology at multiple levels. In all plans, you can assign emotion tags to every trade, and the dashboard groups results by emotion — so you can see your average PnL when trading anxious vs. calm. In Professional and ZenMode, the weekly AI report includes emotional pattern analysis. In ZenMode, automatic revenge trading detection alerts you in real time before the pattern completes — before you've taken the third loss in the cycle."
         },
         {
           "q": "What's the difference between trading psychology and trading discipline?",
@@ -243,7 +243,7 @@
     {
       "type": "cta",
       "href": "/register",
-      "buttonText": "Start Free on Zentrade — No Credit Card Required"
+      "buttonText": "Start Free on ZenTrade — No Credit Card Required"
     }
   ],
   "relatedSlugs": [
@@ -251,6 +251,6 @@
     "profit-factor-trading-explained",
     "best-trading-journal-prop-firms"
   ],
-  "authorJobTitle": "Founder, Zentrade",
+  "authorJobTitle": "Founder, ZenTrade",
   "lang": "en"
 }

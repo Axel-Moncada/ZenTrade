@@ -213,7 +213,7 @@ export function SidebarLayout({
       <header className="md:hidden fixed top-0 left-0 right-0 z-50 h-14 bg-zen-dark-green border-b border-zen-forest/30 flex items-center justify-between px-4">
         <Image
           src={LogoWhite}
-          alt="Zentrade"
+          alt="ZenTrade"
           width={120}
           height={36}
           className="h-7 w-auto"
@@ -246,7 +246,7 @@ export function SidebarLayout({
         <div className="flex items-center justify-between px-5 py-4 border-b border-zen-forest/30">
           <Image
             src={LogoWhite}
-            alt="Zentrade"
+            alt="ZenTrade"
             width={130}
             height={40}
             className="h-8 w-auto"
@@ -381,7 +381,7 @@ export function SidebarLayout({
             {!isCollapsed ? (
               <Image
                 src={LogoWhite}
-                alt="Zentrade Logo"
+                alt="ZenTrade Logo"
                 width={160}
                 height={96}
                 className="h-24 w-auto"
@@ -390,7 +390,7 @@ export function SidebarLayout({
             ) : (
               <Image
                 src={IsoWhite}
-                alt="Zentrade Logo"
+                alt="ZenTrade Logo"
                 width={144}
                 height={64}
                 className="h-auto w-36"

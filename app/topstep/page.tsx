@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 import PublicNavbar from "@/components/landing/public-navbar";
 import PublicFooter from "@/components/landing/public-footer";
 import { createClient } from "@/lib/supabase/server";
-import { getAllPosts, getBlogPostLang } from "@/lib/blog";
+import { getAllPosts, categoryLabel } from "@/lib/blog";
 
 const SITE_URL = "https://www.zen-trader.com";
 
 export const metadata: Metadata = {
   title: "Best Trading Journal for TopStep Evaluations",
   description:
-    "Zentrade tracks the TopStep Maximum Loss Limit, daily loss limit, profit target and 55% consistency target. The trading journal built for TopStep futures traders.",
+    "ZenTrade tracks the TopStep Maximum Loss Limit, daily loss limit, profit target and 55% consistency target. The trading journal built for TopStep futures traders.",
   keywords: [
     "TopStep trading journal",
     "best journal for TopStep",
@@ -25,10 +25,9 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/topstep`,
-    languages: { en: `${SITE_URL}/topstep`, es: `${SITE_URL}/es/topstep` },
   },
   openGraph: {
-    title: "Best Trading Journal for TopStep | Zentrade",
+    title: "Best Trading Journal for TopStep | ZenTrade",
     description:
       "Track your TopStep daily loss limit, drawdown and profit target in real time. Built for futures traders.",
     url: `${SITE_URL}/topstep`,
@@ -40,12 +39,12 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Zentrade for TopStep — AI Trading Journal",
+    name: "ZenTrade for TopStep — AI Trading Journal",
     description:
-      "Zentrade tracks the TopStep Maximum Loss Limit, daily loss limit, profit target and consistency target. The trading journal built for TopStep evaluations.",
+      "ZenTrade tracks the TopStep Maximum Loss Limit, daily loss limit, profit target and consistency target. The trading journal built for TopStep evaluations.",
     url: `${SITE_URL}/topstep`,
     inLanguage: "en",
-    publisher: { "@type": "Organization", name: "Zentrade", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "ZenTrade", url: SITE_URL },
   },
   {
     "@context": "https://schema.org",
@@ -64,7 +63,7 @@ const jsonLd = [
         name: "What should a trading journal track for TopStep?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Zentrade tracks TopStep's Maximum Loss Limit, your daily P&L and the 55% consistency target per account, updating after every trade so you know your real buffer before the next one.",
+          text: "ZenTrade tracks TopStep's Maximum Loss Limit, your daily P&L and the 55% consistency target per account, updating after every trade so you know your real buffer before the next one.",
         },
       },
       {
@@ -72,7 +71,7 @@ const jsonLd = [
         name: "How does TopStep calculate the daily loss limit?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "On the Trading Combine the Daily Loss Limit is optional: if you add it at checkout it is $1,000 on the 50K ($2,000 on 100K, $3,000 on 150K). Separately, the Maximum Loss Limit ($2,000 on the 50K) trails your end-of-day balance. Zentrade tracks your daily P&L against the limit you set. Check Topstep's help center for current terms.",
+          text: "On the Trading Combine the Daily Loss Limit is optional: if you add it at checkout it is $1,000 on the 50K ($2,000 on 100K, $3,000 on 150K). Separately, the Maximum Loss Limit ($2,000 on the 50K) trails your end-of-day balance. ZenTrade tracks your daily P&L against the limit you set. Check Topstep's help center for current terms.",
         },
       },
       {
@@ -80,7 +79,7 @@ const jsonLd = [
         name: "Does TopStep have a consistency rule?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, a consistency target. On the Combine your best day should be no more than 55% of your total profit (updated September 2026). If it is higher, the Combine is not failed: your profit target rises to your best day divided by 0.55. Zentrade shows your best day's share of profit live.",
+          text: "Yes, a consistency target. On the Combine your best day should be no more than 55% of your total profit (updated September 2026). If it is higher, the Combine is not failed: your profit target rises to your best day divided by 0.55. ZenTrade shows your best day's share of profit live.",
         },
       },
     ],
@@ -107,14 +106,10 @@ const ZENTRADE_FEATURES = [
 const TOPSTEP_SLUGS = [
   "topstepx-trading-journal-track-topstep-combine",
   "how-to-pass-topstep-evaluation",
-  "como-pasar-topstep-evaluacion",
   "max-daily-loss-prop-firms",
-  "max-daily-loss-como-respetar",
   "trailing-drawdown-ftmo-vs-apex-vs-topstep",
   "what-is-drawdown-trading",
-  "que-es-drawdown-trading",
   "best-prop-firms-futures-traders",
-  "mejores-empresas-fondeo-futuros",
 ];
 
 export default async function TopStepPage() {
@@ -122,7 +117,7 @@ export default async function TopStepPage() {
   const { data: { user } } = await supabase.auth.getUser();
 
   const allPosts = getAllPosts();
-  const posts = allPosts.filter((p) => TOPSTEP_SLUGS.includes(p.slug) && getBlogPostLang(p) === "en");
+  const posts = allPosts.filter((p) => TOPSTEP_SLUGS.includes(p.slug));
 
   return (
     <div className="min-h-screen bg-zen-rich-black">
@@ -152,7 +147,7 @@ export default async function TopStepPage() {
           </h1>
           <p className="text-zen-text-muted text-xl max-w-2xl mx-auto mb-8">
             TopStep&apos;s Maximum Loss Limit trails your end-of-day balance, and the daily loss limit can end your day early.
-            Zentrade shows your live P&L against both after every single trade.
+            ZenTrade shows your live P&L against both after every single trade.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link href="/register">
@@ -201,10 +196,10 @@ export default async function TopStepPage() {
         {/* Features */}
         <section className="mb-20 rounded-2xl border border-zen-caribbean-green/20 bg-zen-surface p-8 lg:p-12">
           <h2 className="text-2xl font-bold text-zen-anti-flash mb-2">
-            What Zentrade tracks for your TopStep account
+            What ZenTrade tracks for your TopStep account
           </h2>
           <p className="text-zen-text-muted mb-8">
-            Losing the Maximum Loss Limit buffer is the evaluation killer. Zentrade puts a
+            Losing the Maximum Loss Limit buffer is the evaluation killer. ZenTrade puts a
             live counter in front of you so you never accidentally cross it.
           </p>
           <ul className="space-y-3">
@@ -278,7 +273,7 @@ export default async function TopStepPage() {
                   className="rounded-xl border border-zen-border-soft bg-zen-surface hover:border-zen-caribbean-green/40 transition-colors p-5 group"
                 >
                   <span className="text-xs font-semibold text-zen-caribbean-green uppercase tracking-wider">
-                    {post.lang === "en" || post.author === "Zentrade Team" ? "EN" : "ES"}
+                    {categoryLabel(post.category)}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-zen-anti-flash group-hover:text-zen-caribbean-green transition-colors leading-snug">
                     {post.title}
@@ -296,7 +291,7 @@ export default async function TopStepPage() {
             Ready to pass your TopStep evaluation?
           </h2>
           <p className="text-zen-text-muted mb-8 max-w-xl mx-auto">
-            Set up your TopStep account in Zentrade with your plan size. Your loss
+            Set up your TopStep account in ZenTrade with your plan size. Your loss
             limits will be right in front of you — no surprises, no spreadsheets.
           </p>
           <Link href="/register">

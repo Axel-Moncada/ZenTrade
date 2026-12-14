@@ -27,10 +27,10 @@ export async function POST(request: NextRequest) {
     }
 
     const { error } = await resend.emails.send({
-      from: "Zentrade Support <noreply@zen-trader.com>",
+      from: "ZenTrade Support <noreply@zen-trader.com>",
       to: ["support@zen-trader.com"],
       replyTo: email,
-      subject: `Consulta de ${name} — Zentrade`,
+      subject: `Consulta de ${name} — ZenTrade`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
           <h2 style="color: #00c17c; margin-bottom: 4px;">Nueva consulta desde el chat</h2>

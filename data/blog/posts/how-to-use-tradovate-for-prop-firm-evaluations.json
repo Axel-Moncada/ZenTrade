@@ -12,7 +12,7 @@
     "tradovate funded account",
     "tradovate tips"
   ],
-  "author": "Zentrade Team",
+  "author": "ZenTrade Team",
   "lang": "en",
   "publishedAt": "2026-11-22",
   "updatedAt": "2026-11-22",
@@ -97,7 +97,7 @@
     {
       "type": "callout",
       "variant": "info",
-      "text": "Honest note: Zentrade's import has a Tradovate CSV preset on the Professional and ZenMode plans, but we haven't verified it against every Tradovate export format yet. If a file doesn't import cleanly, the custom column mapping or manual entry (available on every plan) works. A direct Tradovate connection is coming soon, with no date yet."
+      "text": "Honest note: ZenTrade's import has a Tradovate CSV preset on the Professional and ZenMode plans, but we haven't verified it against every Tradovate export format yet. If a file doesn't import cleanly, the custom column mapping or manual entry (available on every plan) works. A direct Tradovate connection is coming soon, with no date yet."
     },
     {
       "type": "h2",

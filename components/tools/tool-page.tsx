@@ -74,7 +74,7 @@ export function ToolPage(props: ToolPageProps) {
           <section className="space-y-4 rounded-2xl border border-zen-caribbean-green/20 bg-zen-surface p-10 text-center">
             <h2 className="text-2xl font-bold text-zen-anti-flash">Stop calculating by hand</h2>
             <p className="text-sm text-zen-anti-flash/60">
-              Zentrade tracks your consistency rule, trailing drawdown and daily loss limit on every account automatically.
+              ZenTrade tracks your consistency rule, trailing drawdown and daily loss limit on every account automatically.
               Free plan forever, no credit card.
             </p>
             <CTAButton size="lg" />

@@ -42,18 +42,18 @@ export default function PublicFooter() {
     {
       title: "Prop Firms",
       links: [
-        { label: "Apex Trader Funding", href: isEs ? "/es/apex-trader-funding" : "/apex-trader-funding" },
-        { label: "TopStep", href: isEs ? "/es/topstep" : "/topstep" },
-        { label: "FTMO", href: isEs ? "/es/ftmo" : "/ftmo" },
+        { label: "Apex Trader Funding", href: "/apex-trader-funding" },
+        { label: "TopStep", href: "/topstep" },
+        { label: "FTMO", href: "/ftmo" },
       ],
     },
     {
       title: isEs ? "Comparar" : "Compare",
       links: [
-        { label: "Zentrade vs TradeZella", href: isEs ? "/es/vs/tradezella" : "/vs/tradezella" },
-        { label: "Zentrade vs Edgewonk", href: isEs ? "/es/vs/edgewonk" : "/vs/edgewonk" },
-        { label: "Zentrade vs TraderSync", href: "/vs/tradersync" },
-        { label: "Zentrade vs Tradervue", href: "/vs/tradervue" },
+        { label: "ZenTrade vs TradeZella", href: "/vs/tradezella" },
+        { label: "ZenTrade vs Edgewonk", href: "/vs/edgewonk" },
+        { label: "ZenTrade vs TraderSync", href: "/vs/tradersync" },
+        { label: "ZenTrade vs Tradervue", href: "/vs/tradervue" },
       ],
     },
     {
@@ -148,7 +148,7 @@ export default function PublicFooter() {
               href="https://x.com/ZenTrader_IA"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Zentrade en X (Twitter)"
+              aria-label="ZenTrade en X (Twitter)"
               className="text-zen-text-muted hover:text-zen-caribbean-green transition-colors"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
