@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { releaseHeldTrades } from "@/lib/sync/sync-user";
 
 /**
  * ZenMode gratis para el creador mientras sea afiliado activo (decisión del fundador, 2026-12-16).
@@ -45,6 +46,7 @@ export async function grantPartnerAccess(userId: string): Promise<PartnerAccessR
     console.error("[affiliates] error dando ZenMode al afiliado:", writeError.message);
     return "error";
   }
+  releaseHeldTrades(userId);
   return "granted";
 }
 

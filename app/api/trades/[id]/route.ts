@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { updateTradeSchema } from '@/lib/validations/trade.schema';
+import { splitSyncedUpdate } from '@/lib/sync/rules';
 import { ZodError } from 'zod';
 
 interface RouteContext {
@@ -74,7 +75,36 @@ export async function PATCH(
     const tradeId = params.id;
 
     // Parsear y validar el body
-    const body = await request.json();
+    let body = await request.json();
+
+    // Trades sincronizados: los datos de la plataforma no se editan; notas, emociones y capturas sí
+    const { data: current, error: readError } = await supabase
+      .from('trades')
+      .select('source, instrument_id, trade_date, contracts, side, result, entry_time, exit_time')
+      .eq('id', tradeId)
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (readError) {
+      console.error('Error reading trade:', readError.message);
+      return NextResponse.json({ error: 'Could not update the trade' }, { status: 500 });
+    }
+    if (!current) {
+      return NextResponse.json({ error: 'Trade not found' }, { status: 404 });
+    }
+    if (current.source !== 'manual') {
+      const { changed, editable } = splitSyncedUpdate(current, body);
+      if (changed.length > 0) {
+        return NextResponse.json(
+          {
+            error: "This trade was imported from your platform, so its size, result, date and times can't be edited.",
+            code: 'SYNCED_TRADE_READ_ONLY',
+            fields: changed,
+          },
+          { status: 403 }
+        );
+      }
+      body = editable;
+    }
     const validatedData = updateTradeSchema.parse(body);
 
     // Actualizar el trade (el trigger recalculará PNL si cambió algo relevante)
@@ -133,7 +163,8 @@ export async function DELETE(
     const params = await context.params;
     const tradeId = params.id;
 
-    // Eliminar el trade
+    // Eliminar el trade. Si vino de la plataforma, sus ejecuciones se conservan marcadas como usadas:
+    // el trade no reaparece en la siguiente sincronización.
     const { error: deleteError } = await supabase
       .from('trades')
       .delete()

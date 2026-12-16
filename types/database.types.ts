@@ -268,6 +268,11 @@ export interface Database {
           entry_time: string | null;
           exit_time: string | null;
           screenshot_urls: string[] | null;
+          source: string;
+          external_ref: string[] | null;
+          entry_price: number | null;
+          exit_price: number | null;
+          commission: number | null;
           created_at: string;
           updated_at: string;
         };
@@ -288,6 +293,11 @@ export interface Database {
           entry_time?: string | null;
           exit_time?: string | null;
           screenshot_urls?: string[] | null;
+          source?: string;
+          external_ref?: string[] | null;
+          entry_price?: number | null;
+          exit_price?: number | null;
+          commission?: number | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -308,6 +318,11 @@ export interface Database {
           entry_time?: string | null;
           exit_time?: string | null;
           screenshot_urls?: string[] | null;
+          source?: string;
+          external_ref?: string[] | null;
+          entry_price?: number | null;
+          exit_price?: number | null;
+          commission?: number | null;
           created_at?: string;
           updated_at?: string;
         };

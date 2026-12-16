@@ -10,6 +10,11 @@ import {
 import { REF_COOKIE, REF_MAX_AGE, REF_PARAM, parseRefSlug } from "@/lib/affiliates/rules";
 
 export async function middleware(request: NextRequest) {
+  // API del Add-On: se autentica con su propio token, sin sesión ni cookies
+  if (["/api/sync/executions", "/api/sync/ping"].includes(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   });

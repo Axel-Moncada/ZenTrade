@@ -2,6 +2,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { cancelSubscription, getSubscription } from '@/lib/paypal/client';
 import { PAYPAL_PRICES_USD } from '@/lib/paypal/prices';
 import { sendServerPurchase } from '@/lib/analytics/measurement-protocol';
+import { releaseHeldTrades } from '@/lib/sync/sync-user';
 import type { PlanKey, BillingInterval } from '@/lib/lemonsqueezy/client';
 
 /**
@@ -109,6 +110,7 @@ export async function activatePayPalSubscription(input: ActivationInput): Promis
       console.error('[paypal] error actualizando suscripción existente:', error);
       return { ok: false, reason: 'DB_ERROR' };
     }
+    releaseHeldTrades(userId);
     return { ok: true, userId, plan: resolved.plan, interval, periodEnd: periodEnd.toISOString(), alreadyActive };
   }
 
@@ -154,6 +156,7 @@ export async function activatePayPalSubscription(input: ActivationInput): Promis
     }
   }
 
+  releaseHeldTrades(userId); // trades del auto-sync que esperaban un plan superior
   console.log(`[paypal] ✓ activada ${userId} → ${finalPlan} (${interval}) hasta ${periodEnd.toISOString()}`);
 
   // Conversión desde el servidor: llega aunque el usuario no vuelva a Billing
