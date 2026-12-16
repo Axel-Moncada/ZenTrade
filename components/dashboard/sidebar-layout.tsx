@@ -26,7 +26,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { LogoutButton } from "@/components/logout-button";
-import { LandingControls } from "@/components/landing/landing-controls";
 import { useI18n } from "@/lib/i18n/context";
 import LogoWhite from "@/data/assets/Logo-white.png";
 import IsoWhite from "@/data/assets/Iso-white.png";
@@ -260,11 +259,6 @@ export function SidebarLayout({
           </button>
         </div>
 
-        {/* Controles de idioma/tema */}
-        <div className="px-5 py-3 border-b border-zen-forest/20">
-          <LandingControls />
-        </div>
-
         {/* Nav items */}
         <div className="flex-1 overflow-y-auto px-3 py-3">
           <nav className="space-y-0.5">
@@ -398,12 +392,6 @@ export function SidebarLayout({
               />
             )}
           </div>
-
-          {!isCollapsed && (
-            <div className="flex justify-center mt-10">
-              <LandingControls />
-            </div>
-          )}
         </div>
 
         {/* Nav */}

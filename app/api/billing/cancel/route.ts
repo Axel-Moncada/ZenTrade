@@ -1,42 +1,20 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
-import { supabaseAdmin } from '@/lib/supabase/admin';
-import { cancelSubscription } from '@/lib/paypal/client';
+import { cancelPlanForUser } from '@/lib/paypal/cancel-plan';
 
 export async function POST() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const { data: sub } = await supabaseAdmin
-    .from('subscriptions')
-    .select('id, processor_subscription_id')
-    .eq('user_id', user.id)
-    .in('status', ['active', 'on_trial'])
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  const result = await cancelPlanForUser(user.id);
+  if (result.ok) return NextResponse.json({ success: true, ends_at: result.endsAt });
 
-  if (!sub) return NextResponse.json({ error: 'No active subscription' }, { status: 404 });
-
-  // Cancelar en PayPal si hay subscription ID
-  if (sub.processor_subscription_id?.startsWith('I-')) {
-    try {
-      await cancelSubscription(sub.processor_subscription_id);
-    } catch (err) {
-      console.error('[billing/cancel] error cancelando en PayPal:', err);
-    }
+  if (result.reason === 'NO_SUBSCRIPTION') {
+    return NextResponse.json({ error: 'No active subscription' }, { status: 404 });
   }
-
-  const { error } = await supabaseAdmin
-    .from('subscriptions')
-    .update({ status: 'cancelled', updated_at: new Date().toISOString() })
-    .eq('id', sub.id);
-
-  if (error) {
-    console.error('[billing/cancel]', error);
-    return NextResponse.json({ error: 'Could not cancel the subscription' }, { status: 500 });
-  }
-
-  return NextResponse.json({ success: true });
+  return NextResponse.json(
+    { error: "We couldn't confirm the cancellation. Please try again, or email support@zen-trader.com and we'll cancel it for you." },
+    { status: result.reason === 'PAYPAL_ERROR' ? 502 : 500 }
+  );
 }

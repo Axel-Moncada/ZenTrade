@@ -154,9 +154,11 @@ export async function cancelSubscription(subscriptionId: string): Promise<void> 
     },
     body: JSON.stringify({ reason: 'Canceled by the user from ZenTrade' }),
   });
-  // 422 = ya estaba cancelada — no es error
-  if (!res.ok && res.status !== 422) {
-    throw new Error(`PayPal cancelSubscription error: ${res.status}`);
+  if (res.ok) return;
+  // Puede que ya estuviera cancelada: solo es éxito si PayPal confirma que no cobrará más
+  const { status } = await getSubscription(subscriptionId);
+  if (status !== 'CANCELLED' && status !== 'EXPIRED') {
+    throw new Error(`PayPal cancelSubscription error: ${res.status} (subscription ${status})`);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database.types";
-import { isLiveSubscription } from "@/lib/trial/trial-status";
+import { ACCESS_STATUSES, isLiveSubscription } from "@/lib/trial/trial-status";
 
 type SubscriptionRow = Pick<
   Database["public"]["Tables"]["subscriptions"]["Row"],
@@ -16,8 +16,6 @@ export interface UserPlan {
   isPro: boolean;
   isZenMode: boolean;
 }
-
-const ACTIVE_STATUSES = ["active", "on_trial"] as const;
 
 // Si el usuario tiene varias suscripciones activas (ej: starter + zenmode),
 // se elige la de mayor jerarquía. Orden: zenmode > pro > starter > free.
@@ -40,9 +38,9 @@ export async function getUserPlan(
     .from("subscriptions")
     .select("plan_key, status, current_period_end")
     .eq("user_id", userId)
-    .in("status", ACTIVE_STATUSES) as { data: SubscriptionRow[] | null; error: unknown };
+    .in("status", ACCESS_STATUSES) as { data: SubscriptionRow[] | null; error: unknown };
 
-  // Una prueba de ZenMode vencida no da acceso aunque el cron aún no la haya expirado
+  // Una prueba vencida o un plan cancelado cuyo período terminó no da acceso aunque el cron aún no la haya expirado
   const live = subscriptions?.filter(isLiveSubscription) ?? [];
 
   if (error || live.length === 0) {

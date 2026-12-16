@@ -36,9 +36,10 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 - **Conversión sin mentiras**: todo cambio de UI o copy se piensa para convertir (CTA claro, fricción mínima, beneficio concreto), pero **nunca prometas algo que el código no hace**. Verifica cada feature, integración, precio o plazo antes de escribirlo; lo que no existe va como *Coming soon*. (FTC: publicidad engañosa = multas y chargebacks.)
 - **Cobro y reembolsos**: los planes de pago se cobran **desde el día 1**. Desde 2026-12-14, toda cuenta nueva recibe **7 días de ZenMode sin tarjeta** (`lib/trial/`, status `on_trial`) y luego baja a Free; en el copy se dice "7 days of ZenMode" / "Your ZenMode trial", nunca "free trial" de un plan de pago. El cliente puede **solicitar un reembolso por escrito** a support@zen-trader.com **dentro de los 7 días** siguientes a su primer pago y el fundador decide caso por caso. Nunca escribas "free trial", "money-back guarantee" ni "no questions asked". La frase aprobada: *"Not happy? Email us within 7 days of your first payment to request a refund."*
 - Desktop-first, pero usable en móvil.
-- Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `031_affiliates_v2.sql`). Antes de un merge, confirma con una consulta que la migración está aplicada en producción.
+- Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `032_cancelled_access.sql`). Antes de un merge, confirma con una consulta que la migración está aplicada en producción.
 - **Import CSV con tope (2026-12-14)**: Free y Starter importan hasta 30 trades por mes (`lib/plans/import-limits.ts`, única fuente); se hace cumplir en `/api/trades/import` con `consume_import_quota`. Professional y ZenMode sin límite.
 - **Afiliados (2026-12-16)**: link `?ref=<slug>`, 30 % por 12 meses, 30 días de ZenMode para el referido y ZenMode gratis para el afiliado activo. Reglas en `lib/affiliates/rules.ts`. No hay descuentos de precio.
+- **Acceso a planes**: para saber si una suscripción da acceso usa `ACCESS_STATUSES` + `isLiveSubscription` (`lib/trial/trial-status.ts`). `cancelled` conserva el plan hasta `current_period_end`; para cortarlo ya, usa `expired`. La misma regla está en `enforce_account_limit` (SQL).
 - **Soporte automático**: la base de conocimiento del agente está en `lib/support/agent-prompt.ts`. Si cambian precios, planes o políticas, actualízala: responde sola a clientes.
 - **Auth con captcha (2026-12-14)**: registro, login y recuperar contraseña pasan `captchaToken` (Cloudflare Turnstile) a Supabase Auth. Todo formulario nuevo que llame a `signUp`, `signInWithPassword`, `signInWithOtp` o `resetPasswordForEmail` debe usar `<TurnstileWidget>` y `captchaTokenField`, o fallará cuando el captcha de Supabase esté activo.
 - **Enlaces de email**: van a `/auth/confirm` (botón + POST). Nunca canjees un token con un GET: los escáneres de correo lo queman.
@@ -59,11 +60,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 4. No implementes features que no estén en el `ROADMAP.md` sin acordarlo antes.
 5. Actualiza `CHANGELOG.md` y `ROADMAP.md` (ver la regla de documentación arriba).
 
-## Tema visual (Dark/Light Mode)
-- Dark mode es el **default**: no modifiques los estilos existentes de dark mode.
-- Light mode es una capa adicional que se activa con la clase `.light-mode` en `<html>` (overrides en `app/globals.css`).
-- Usa las clases `zen-*` (`bg-zen-surface`, `text-zen-anti-flash`, `zen-caribbean-green`, etc.); ya tienen su mapeo a light mode.
-- El switch Dark/Light está en el sidebar del layout privado. La preferencia se guarda en `localStorage` con la key `zentrade-theme`.
-- Transición suave: `transition-colors duration-300` en el root layout.
-- Solo aplica dentro de la zona autenticada: no toques las páginas públicas ni las de auth.
-- Light mode: moderno, colorido y profesional para trading (no genérico).
+## Tema visual (solo dark mode)
+- Desde 2026-12-16 ZenTrade es **solo dark mode** (decisión del fundador). No hay interruptor ni preferencia guardada: no agregues estilos ni opciones de light mode.
+- Usa las clases `zen-*` (`bg-zen-surface`, `text-zen-anti-flash`, `zen-caribbean-green`, etc.).
+- Las reglas `.light-mode` de `app/globals.css` quedaron sin uso; nada aplica esa clase.

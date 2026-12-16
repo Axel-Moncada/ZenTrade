@@ -1,4 +1,5 @@
 import { isLiveSubscription } from '@/lib/trial/trial-status';
+import { PARTNER_VARIANT } from '@/lib/affiliates/partner-access';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import BillingDashboard from '@/components/billing/billing-dashboard';
@@ -22,6 +23,8 @@ export type ActiveSubscription = {
   billing_interval: 'monthly' | 'annual';
   current_period_end: string | null;
   customer_portal_url: string | null;
+  /** ZenMode gratis de un afiliado: no tiene cobros ni se cancela */
+  is_partner: boolean;
 } | null;
 
 // ── Plan config ───────────────────────────────────────────────────────────────
@@ -103,21 +106,25 @@ export default async function BillingPage({ searchParams }: PageProps) {
 
   const { data: latestSubscription } = await supabase
     .from('subscriptions')
-    .select('plan_key, status, billing_interval, current_period_end, customer_portal_url')
+    .select('plan_key, status, billing_interval, current_period_end, customer_portal_url, variant_id')
     .eq('user_id', user.id)
-    .in('status', ['active', 'on_trial', 'past_due'])
+    .in('status', ['active', 'on_trial', 'past_due', 'cancelled'])
     .order('created_at', { ascending: false })
     .limit(1)
     .maybeSingle();
 
-  // Una prueba de ZenMode vencida (el cron la expira al día siguiente) ya no se muestra
-  const subscription = latestSubscription && isLiveSubscription(latestSubscription) ? latestSubscription : null;
+  // Una prueba vencida o un plan cancelado cuyo período terminó ya no se muestra
+  let subscription: ActiveSubscription = null;
+  if (latestSubscription && isLiveSubscription(latestSubscription)) {
+    const { variant_id, ...rest } = latestSubscription;
+    subscription = { ...rest, is_partner: variant_id === PARTNER_VARIANT } as ActiveSubscription;
+  }
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       <BillingDashboard
         plans={PLAN_CONFIGS}
-        subscription={subscription as ActiveSubscription}
+        subscription={subscription}
         successParam={params.success}
         canceledParam={params.canceled}
         paypalSubscriptionId={params.subscription_id}

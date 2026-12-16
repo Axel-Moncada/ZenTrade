@@ -6,6 +6,30 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (4) — Cancelación de planes: acceso hasta el final del período y confirmación de PayPal
+
+Rama `fix/cancelacion-de-planes`. Aprobado por Axel.
+
+- Quien cancela conserva su plan hasta `current_period_end`. Regla única: `ACCESS_STATUSES` + `isLiveSubscription` (`lib/trial/trial-status.ts`); la usan `getUserPlan`, `usePlan`, Billing, reporte semanal, emails masivos y admin.
+- `lib/paypal/cancel-plan.ts`: solo marca 'cancelled' si PayPal lo confirma; si falla, el cliente ve el error y el plan sigue igual. Antes de cancelar guarda la fecha del próximo cobro según PayPal. Un 422 de PayPal ya no se toma como éxito sin comprobar el estado.
+- Con el pago vencido, "Cancel plan" respondía "No active subscription": corregido.
+- Billing muestra "Cancelled · Access until <fecha>" y permite volver a comprar el plan. El ZenMode gratis de un afiliado no muestra cobro ni botón de cancelar.
+- Un pago viejo reenviado por PayPal ya no reactiva un plan cancelado, salvo que PayPal siga cobrando.
+- `supabase/032_cancelled_access.sql`: el límite de cuentas de la base sigue la misma regla, y los overrides manuales ya retirados pasan a 'expired'. Sin cambios de RLS.
+- 6 tests nuevos (142 en total).
+- **Pendiente (👤):** aplicar la 032 antes del merge y revisar las cancelaciones anteriores en PayPal.
+- **Sin cubrir:** un cliente reembolsado también conserva el acceso hasta el final del período.
+
+---
+
+## 2026-12-16 (3) — Solo dark mode
+
+Rama `feat/solo-dark-mode`.
+
+- Solo dark mode (decisión de Axel): se quitó el interruptor del menú (escritorio y móvil) y el script que aplicaba el tema guardado. Las reglas `.light-mode` de `globals.css` quedan sin uso.
+
+---
+
 ## 2026-12-16 (2) — Checkout, soporte y errores en inglés; política de cookies corregida
 
 Rama `fix/english-checkout-y-cookies`. Aprobado por Axel ("todo en inglés, solo público gringo").

@@ -314,6 +314,10 @@ export default function ProfilePage() {
                   <Badge className="bg-zen-danger/15 text-zen-danger border border-zen-danger/30 text-xs">
                     {"Payment past due"}
                   </Badge>
+                ) : plan.status === "cancelled" ? (
+                  <Badge className="bg-zen-anti-flash/10 text-zen-anti-flash/50 border-0 text-xs">
+                    {"Cancelled"}
+                  </Badge>
                 ) : plan.status === "paused" ? (
                   <Badge className="bg-zen-anti-flash/10 text-zen-anti-flash/50 border-0 text-xs">
                     {"Paused"}
@@ -328,7 +332,7 @@ export default function ProfilePage() {
                 </p>
               ) : plan.currentPeriodEnd ? (
                 <p className="text-sm text-zen-anti-flash/50">
-                  {plan.status === "cancelled" ? "Ends on" : "Renews on"}{" "}
+                  {plan.status === "cancelled" || plan.status === "on_trial" ? "Ends on" : "Renews on"}{" "}
                   <span className="text-zen-anti-flash/80 font-medium">
                     {format(new Date(plan.currentPeriodEnd), ("MMMM d, yyyy"), {
                       locale: enUS,

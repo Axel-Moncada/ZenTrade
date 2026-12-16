@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Database } from "@/types/database.types";
-import { isLiveSubscription } from "@/lib/trial/trial-status";
+import { ACCESS_STATUSES, isLiveSubscription } from "@/lib/trial/trial-status";
 
 type Subscription = Database["public"]["Tables"]["subscriptions"]["Row"];
 type PlanKey = Subscription["plan_key"];
@@ -35,8 +35,6 @@ const FREE_PLAN: Omit<PlanInfo, "loading" | "error"> = {
   isZenMode: false,
 };
 
-const ACTIVE_STATUSES: SubscriptionStatus[] = ["active", "on_trial"];
-
 export function usePlan(): PlanInfo {
   const [info, setInfo] = useState<PlanInfo>({
     ...FREE_PLAN,
@@ -65,7 +63,7 @@ export function usePlan(): PlanInfo {
         .from("subscriptions")
         .select("plan_key, status, billing_interval, current_period_end")
         .eq("user_id", user.id)
-        .in("status", ACTIVE_STATUSES);
+        .in("status", ACCESS_STATUSES);
 
       if (subError) {
         console.error("[usePlan] Error fetching subscription:", subError);
@@ -75,7 +73,7 @@ export function usePlan(): PlanInfo {
         return;
       }
 
-      // Una prueba de ZenMode vencida no cuenta aunque el cron aún no la haya expirado
+      // Una prueba vencida o un plan cancelado cuyo período terminó no cuenta aunque el cron aún no la haya expirado
       const live = (subscriptions ?? []).filter(isLiveSubscription);
 
       if (live.length === 0) {
@@ -91,15 +89,13 @@ export function usePlan(): PlanInfo {
         (a, b) => PLAN_PRIORITY[b.plan_key as PlanKey] - PLAN_PRIORITY[a.plan_key as PlanKey]
       )[0];
 
-      const isActive = ACTIVE_STATUSES.includes(subscription.status);
-
       if (isMounted) {
         setInfo({
           planKey: subscription.plan_key,
           status: subscription.status,
           billingInterval: subscription.billing_interval,
           currentPeriodEnd: subscription.current_period_end,
-          isActive,
+          isActive: true,
           isFree: false,
           isStarter: subscription.plan_key === "starter",
           isPro: subscription.plan_key === "pro",

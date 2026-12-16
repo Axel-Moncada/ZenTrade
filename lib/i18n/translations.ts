@@ -19,8 +19,6 @@ const translations = {
     },
     sidebar: {
       user: 'User',
-      darkMode: 'Dark Mode',
-      lightMode: 'Light Mode',
       language: 'Language',
     },
 
@@ -612,7 +610,7 @@ const translations = {
             heading: '2. Essential Cookies',
             body: [
               'These cookies are strictly necessary for the operation of the Service. Without them, ZenTrade cannot function correctly and they cannot be disabled.',
-              'They include: authentication session cookie (keeps you logged in), CSRF security token (prevents request forgery attacks), and interface preferences (dark/light theme and selected language).',
+              'They include: authentication session cookie (keeps you logged in) and CSRF security token (prevents request forgery attacks).',
             ],
           },
           {
