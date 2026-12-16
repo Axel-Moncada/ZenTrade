@@ -1,5 +1,6 @@
 'use client'
 
+import { parseISODate } from '@/lib/utils/date-helpers'
 import { useCallback, useEffect, useState } from 'react'
 import { Account } from '@/types/accounts'
 import { Withdrawal } from '@/types/withdrawal'
@@ -71,9 +72,10 @@ export default function WithdrawalsPage() {
 
       const withdrawalsResponse = await fetch('/api/withdrawals')
       const withdrawalsData = await withdrawalsResponse.json()
-      if (withdrawalsResponse.ok) {
-        setWithdrawals(withdrawalsData.withdrawals || [])
+      if (!withdrawalsResponse.ok) {
+        throw new Error('Could not load your withdrawals. Please reload the page.')
       }
+      setWithdrawals(withdrawalsData.withdrawals || [])
 
       setLoading(false)
     } catch (err: unknown) {
@@ -177,7 +179,7 @@ export default function WithdrawalsPage() {
               <p className="text-xs text-zen-anti-flash/50 mb-0.5">{t.withdrawals.lastWithdrawal}</p>
               <p className="text-xl font-bold text-zen-anti-flash">
                 {withdrawals.length > 0
-                  ? new Date(withdrawals[0].withdrawal_date).toLocaleDateString('en-US')
+                  ? parseISODate(withdrawals[0].withdrawal_date).toLocaleDateString('en-US')
                   : 'N/A'
                 }
               </p>
@@ -239,10 +241,10 @@ export default function WithdrawalsPage() {
                       </div>
                       <div className="min-w-0">
                         <p className="font-medium text-zen-anti-flash truncate">
-                          {(withdrawal as { account?: { name?: string } }).account?.name || 'Cuenta'}
+                          {(withdrawal as { account?: { name?: string } }).account?.name || 'Account'}
                         </p>
                         <p className="text-xs text-zen-anti-flash/50">
-                          {new Date(withdrawal.withdrawal_date).toLocaleDateString('en-US')}
+                          {parseISODate(withdrawal.withdrawal_date).toLocaleDateString('en-US')}
                         </p>
                         {withdrawal.notes && (
                           <p className="text-xs text-zen-anti-flash/40 mt-0.5 truncate">{withdrawal.notes}</p>

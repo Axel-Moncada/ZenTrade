@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
       .from('withdrawals')
       .select(`
         *,
-        account:accounts(name, broker, currency)
+        account:accounts(name, broker)
       `)
       .eq('user_id', user.id)
       .order('withdrawal_date', { ascending: false })

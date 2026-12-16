@@ -555,7 +555,7 @@ export function SidebarLayout({
       </main>
 
       <OnboardingTour hasCompletedTour={hasCompletedTour} />
-      <ZenCoachWidget />
+      <ZenCoachWidget showTeaser={hasCompletedTour && !pathname.startsWith("/dashboard/live-session")} />
     </div>
   );
 }

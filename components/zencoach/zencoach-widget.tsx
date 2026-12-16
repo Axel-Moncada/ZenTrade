@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { usePlan } from '@/lib/hooks/usePlan';
 import { useI18n } from '@/lib/i18n/context';
 import { createClient } from '@/lib/supabase/client';
-import { X, Send, ImagePlus, Loader2, ChevronDown, CheckCircle2, PhoneOff, ArrowRight, Zap } from 'lucide-react';
+import { MessageCircle, X, Send, ImagePlus, Loader2, ChevronDown, CheckCircle2, PhoneOff, ArrowRight, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ZenLogo from '@/data/assets/Favicon-2.png';
 
 const TRIAL_STORAGE_KEY = 'zentrade-zencoach-trial-used';
+const TEASER_STORAGE_KEY = 'zentrade-zencoach-teaser-dismissed';
 const TRIAL_DURATION = 5 * 60; // 5 minutes in seconds
 
 interface Account {
@@ -59,6 +60,13 @@ const COPY = {
     trialCta: "Upgrade to ZenMode — $59/mo",
     trialAlreadyUsed: "You've already used your free trial.",
     tryTrial: 'Try ZenCoach free (5 min)',
+    askCoach: 'Ask ZenCoach',
+    // La prueba de 5 min no lee los trades del usuario: solo ZenMode puede prometer ese análisis
+    teaserTitle: "What's costing you money?",
+    teaserBody: 'Ask ZenCoach. It reads your trades and answers.',
+    teaserTrialTitle: 'Stuck on your evaluation?',
+    teaserTrialBody: 'Ask your AI trading coach. Free for 5 minutes.',
+    dismissTeaser: 'Dismiss',
     upgradeToUnlock: 'Upgrade to ZenMode to unlock',
     trialTimeLeft: 'Trial',
   },
@@ -93,7 +101,12 @@ function formatTime(seconds: number): string {
   return `${m}:${s}`;
 }
 
-export function ZenCoachWidget() {
+interface ZenCoachWidgetProps {
+  /** Burbuja junto al botón: oculta durante el tour y en la sesión en vivo */
+  showTeaser?: boolean;
+}
+
+export function ZenCoachWidget({ showTeaser = true }: ZenCoachWidgetProps) {
   const plan = usePlan();
   const { locale } = useI18n();
   const c = COPY.en;
@@ -120,6 +133,7 @@ export function ZenCoachWidget() {
   const [trialSeconds, setTrialSeconds] = useState(TRIAL_DURATION);
   const [trialStarted, setTrialStarted] = useState(false);
   const [trialAlreadyUsed, setTrialAlreadyUsed] = useState(false);
+  const [teaserDismissed, setTeaserDismissed] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -131,6 +145,15 @@ export function ZenCoachWidget() {
   useEffect(() => {
     if (messages.length > 0) scrollToBottom();
   }, [messages, scrollToBottom]);
+
+  useEffect(() => {
+    setTeaserDismissed(localStorage.getItem(TEASER_STORAGE_KEY) === 'true');
+  }, []);
+
+  function dismissTeaser() {
+    localStorage.setItem(TEASER_STORAGE_KEY, 'true');
+    setTeaserDismissed(true);
+  }
 
   // Check trial state
   useEffect(() => {
@@ -173,6 +196,7 @@ export function ZenCoachWidget() {
 
   function openWidget() {
     setIsOpen(true);
+    dismissTeaser();
     if (isTrial && !trialAlreadyUsed) {
       startTrial();
     } else if (isZenMode) {
@@ -358,25 +382,55 @@ export function ZenCoachWidget() {
 
   const isChat = view === 'chat' || view === 'trial_chat';
   const timerWarning = trialSeconds < 60;
+  const canTryTrial = isTrial && !trialAlreadyUsed;
+  const teaserVisible = showTeaser && !teaserDismissed && (isZenMode || canTryTrial);
 
   return (
     <>
       {/* Floating button */}
       {!isOpen && (
-        <button
-          onClick={openWidget}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 group flex flex-col items-center"
-          title="ZenCoach AI"
-        >
-          <div className="w-14 h-14 rounded-full bg-zen-caribbean-green shadow-lg shadow-zen-caribbean-green/30 flex items-center justify-center hover:scale-105 transition-transform">
-            <Image src={ZenLogo} alt="ZenCoach" width={32} height={32} className="rounded-sm" />
-          </div>
-          {isTrial && !trialAlreadyUsed && (
-            <span className="mt-1.5 text-[10px] font-semibold text-zen-caribbean-green bg-zen-dark-green/80 border border-zen-caribbean-green/30 px-2 py-0.5 rounded-full whitespace-nowrap">
-              {c.tryTrial}
-            </span>
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-start gap-3">
+          {teaserVisible && (
+            <div className="relative hidden sm:block rounded-2xl rounded-tr-sm border border-zen-caribbean-green/40 bg-[#0d1810] shadow-xl shadow-black/40">
+              <button
+                type="button"
+                onClick={openWidget}
+                className="block max-w-[260px] rounded-2xl py-3 pl-4 pr-9 text-left hover:bg-zen-caribbean-green/5 transition-colors"
+              >
+                <span className="block text-sm font-semibold text-zen-anti-flash">
+                  {isZenMode ? c.teaserTitle : c.teaserTrialTitle}
+                </span>
+                <span className="mt-0.5 block text-xs text-zen-anti-flash/70">
+                  {isZenMode ? c.teaserBody : c.teaserTrialBody}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={dismissTeaser}
+                aria-label={c.dismissTeaser}
+                className="absolute right-1.5 top-1.5 rounded-lg p-1.5 text-zen-anti-flash/50 hover:text-zen-anti-flash transition-colors"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={openWidget}
+            className="group flex flex-col items-center"
+            title="ZenCoach AI"
+          >
+            <span className="relative w-14 h-14 rounded-full bg-zen-caribbean-green shadow-lg shadow-zen-caribbean-green/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Image src={ZenLogo} alt="" width={32} height={32} className="rounded-sm" />
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-zen-caribbean-green bg-[#0d1810]">
+                <MessageCircle className="h-3 w-3 text-zen-caribbean-green" />
+              </span>
+            </span>
+            <span className="mt-1.5 text-[11px] font-semibold text-zen-caribbean-green bg-[#0d1810] border border-zen-caribbean-green/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+              {canTryTrial ? c.tryTrial : c.askCoach}
+            </span>
+          </button>
+        </div>
       )}
 
       {/* Mobile overlay */}
