@@ -39,7 +39,8 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] 👤 Probar el Add-On en Sim101 y en una evaluación (lista en `integrations/ninjatrader/README.md`) y exportar el zip
 - [x] Un reembolso completo termina el plan y cancela la suscripción (2026-12-16, rama `feat/reembolso-corta-acceso`)
 - [ ] Bloque A, segunda entrega: pagos manuales (A5) y panel del afiliado (A6)
-- [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`)
+- [ ] Lanzar el auto-sync: zip en `public/downloads`, `ADDON_DOWNLOAD` en `lib/sync/addon.ts`, capturas de instalación, agente de soporte y textos de planes
+- [ ] Auto-sync con NinjaTrader 8, PR A, B y C hechos; falta probar y lanzar (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`)
   - [x] PR A: backend (en revisión)
   - [ ] PR B: Add-On de NinjaScript (👤 probar en Sim101 y en una evaluación Rithmic)
   - [ ] PR C: `/dashboard/integrations`, badge NT8 y avisos de la prueba de 14 días

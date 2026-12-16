@@ -14,6 +14,7 @@ const translations = {
       liveSession: 'Live Session',
       profile: 'Profile',
       backtesting: 'Backtesting',
+      integrations: 'Integrations',
       billing: 'Billing',
       admin: 'Admin',
     },

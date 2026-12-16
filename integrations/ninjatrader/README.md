@@ -30,7 +30,7 @@ Hazlo **sin posiciones abiertas**: al compilar, NinjaTrader recarga los scripts.
 1. Sube `ClientVersion` en `ZenTradeSync.cs` y corre `check.ps1`.
 2. Con el archivo ya compilado en NinjaTrader: **Tools → Export → NinjaScript Add-On**, marca **Export compiled assembly**, agrega `ZenTradeSync` y exporta.
 3. Guarda el zip como `public/downloads/zentrade-sync-nt8-vX.Y.Z.zip`.
-4. Calcula el checksum: `Get-FileHash -Algorithm SHA256 <zip>`.
+4. Calcula el checksum: `Get-FileHash -Algorithm SHA256 <zip>`, y llena `ADDON_DOWNLOAD` en `lib/sync/addon.ts`. Eso abre la página a todos los usuarios.
 5. Antes de probar ese zip en el mismo equipo, borra el `.cs` de `AddOns\` y vuelve a compilar. Si quedan los dos, las clases se repiten.
 
 ## Prueba de aceptación (Sim101 y una evaluación)

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { createClient } from '@/lib/supabase/client';
 import { emotionLabel } from '@/lib/constants/trade-labels';
 import { ScreenshotLightbox } from './screenshot-lightbox';
+import { SourceBadge } from './source-badge';
 
 const EMOTIONS_CONFIG: Record<string, { color: string }> = {
   disciplinado: { color: 'bg-zen-caribbean-green/20 text-zen-caribbean-green border-zen-caribbean-green/40' },
@@ -114,6 +115,7 @@ export function TradeCard({ trade, onEdit, onDelete }: TradeCardProps) {
               <><TrendingDown className="h-3 w-3 mr-1" /> SHORT</>
             )}
           </Badge>
+          <SourceBadge source={trade.source} />
         </div>
 
         <div className="flex items-center gap-2">
