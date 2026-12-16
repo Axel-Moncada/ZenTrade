@@ -36,6 +36,7 @@ export default function PublicFooter() {
         { label: l.footerLinkPricing, href: "/#pricing" },
         { label: l.footerLinkDashboard, href: "/dashboard" },
         { label: "Blog", href: "/blog" },
+        { label: "Partner program", href: "/partners" },
       ],
     },
     {

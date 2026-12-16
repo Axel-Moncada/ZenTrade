@@ -1,77 +1,38 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { createClient } from '@/lib/supabase/server';
-import { supabaseAdmin } from '@/lib/supabase/admin';
+import { NextResponse, type NextRequest } from "next/server";
+import { z } from "zod";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { isAdminSession } from "@/lib/affiliates/require-admin";
+import { grantPartnerAccessByEmail } from "@/lib/affiliates/partner-access";
+import { parseRefSlug } from "@/lib/affiliates/rules";
 
-function isAdmin(email: string): boolean {
-  const adminEmails = (process.env.ADMIN_EMAILS ?? '')
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-  return adminEmails.includes(email.toLowerCase());
-}
-
-// GET — Listar todos los códigos con stats de conversiones
-export async function GET(_req: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user?.email || !isAdmin(user.email)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
-  }
-
-  const { data: codes, error } = await supabaseAdmin
-    .from('affiliate_codes')
-    .select('*, affiliate_conversions(id, commission_cents, discounted_amount_cents, created_at)')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    return NextResponse.json({ error: 'Could not load codes' }, { status: 500 });
-  }
-
-  return NextResponse.json({ codes });
-}
-
-// POST — Crear nuevo código
-const CreateSchema = z.object({
-  code:               z.string().min(3).max(20).regex(/^[A-Z0-9_]+$/, 'Uppercase letters, numbers and underscores only'),
-  name:               z.string().min(1, 'Nombre requerido'),
-  discount_percent:   z.number().int().min(0).max(100),
-  commission_percent: z.number().int().min(0).max(100),
-  max_uses:           z.number().int().positive().nullable(),
-  notes:              z.string().optional(),
+const createSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .refine((s) => parseRefSlug(s) !== null, "Link: 3-40 letters, numbers or hyphens"),
+  email: z.string().trim().toLowerCase().email(),
+  paypal_email: z.string().trim().toLowerCase().email().nullable(),
+  channel_url: z.string().trim().url().max(300).nullable(),
 });
 
+/** POST: crea un afiliado ya activo (creadores invitados por el fundador). */
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  if (!(await isAdminSession())) return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  const parsed = createSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
 
-  if (!user?.email || !isAdmin(user.email)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
-  }
-
-  const body = await req.json() as unknown;
-  const parsed = CreateSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Invalid data', details: parsed.error.issues },
-      { status: 400 },
-    );
-  }
-
-  const { data, error } = await supabaseAdmin
-    .from('affiliate_codes')
-    .insert(parsed.data)
-    .select()
-    .single();
-
+  const { error } = await supabaseAdmin
+    .from("affiliate_codes")
+    .insert({ ...parsed.data, status: "active", is_active: true, activated_at: new Date().toISOString() });
   if (error) {
-    if (error.code === '23505') {
-      return NextResponse.json({ error: 'That code already exists' }, { status: 409 });
+    if (error.code === "23505") {
+      return NextResponse.json({ error: "That link or email is already in use" }, { status: 409 });
     }
-    console.error('[admin/affiliates POST]', error);
-    return NextResponse.json({ error: 'Could not create the code' }, { status: 500 });
+    console.error("[admin/affiliates POST]", error.message);
+    return NextResponse.json({ error: "Could not create the affiliate" }, { status: 500 });
   }
-
-  return NextResponse.json({ code: data }, { status: 201 });
+  const access = await grantPartnerAccessByEmail(parsed.data.email).catch(() => "error" as const);
+  return NextResponse.json({ access }, { status: 201 });
 }

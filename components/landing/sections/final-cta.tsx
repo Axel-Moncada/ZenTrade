@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import { track } from "@/lib/analytics/track";
+import { useReferral } from "@/components/landing/use-referral";
 import { SIGNUP_HREF } from "@/components/landing/sections/replay-hero";
 
 const COPY = {
@@ -18,6 +19,7 @@ const COPY = {
 export default function FinalCta() {
   const { locale } = useI18n();
   const c = COPY.en;
+  const referral = useReferral();
   return (
     <section className="border-t border-zen-anti-flash/[0.06]">
       <div className="mx-auto flex max-w-[880px] flex-col items-center gap-5 px-4 pb-28 pt-24 text-center sm:px-6">
@@ -32,7 +34,7 @@ export default function FinalCta() {
         >
           {c.cta}
         </Link>
-        <span className="text-sm text-[#8FA0A3]">{c.note}</span>
+        <span className="text-sm text-[#8FA0A3]">{referral ? c.note.replace("7 days", `${referral.trialDays} days`) : c.note}</span>
       </div>
     </section>
   );

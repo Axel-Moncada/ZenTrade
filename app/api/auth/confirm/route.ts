@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion } from "@/lib/analytics/save-signup-attribution";
-import { grantSignupTrial } from "@/lib/trial/signup-trial";
+import { applySignupBenefits } from "@/lib/affiliates/signup";
+import { REF_COOKIE } from "@/lib/affiliates/rules";
 import { defaultDestination, emailLinkSchema, safeNextPath } from "@/lib/auth/email-link";
 
 function baseUrlOf(request: NextRequest): string {
@@ -66,11 +67,13 @@ export async function POST(request: NextRequest) {
   let target = `${baseUrl}${safeNextPath(next, defaultDestination(type))}`;
 
   if ((type === "signup" || type === "email") && data.user) {
+    let isNewSignup = false;
     try {
       const method = await trackSignupCompletion(
         data.user,
         parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value)
       );
+      isNewSignup = method !== null;
       if (method) {
         const url = new URL(target);
         url.searchParams.set("signup", method);
@@ -79,9 +82,9 @@ export async function POST(request: NextRequest) {
     } catch (e) {
       console.error("[auth/confirm] signup tracking failed:", e);
     }
-    // T3.3b: 7 días de ZenMode al confirmar el email (una vez por email)
+    // Referido (?ref=) y prueba de ZenMode: 7 días, o 30 si viene de un afiliado (una vez por email)
     try {
-      await grantSignupTrial(data.user);
+      await applySignupBenefits(data.user, { refCookie: request.cookies.get(REF_COOKIE)?.value, isNewSignup });
     } catch (e) {
       console.error("[auth/confirm] trial grant failed:", e);
     }

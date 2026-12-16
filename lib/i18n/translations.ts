@@ -615,6 +615,7 @@ const translations = {
             heading: '3. Analytics and Performance Cookies',
             body: [
               'Vercel Analytics may collect anonymous, aggregated data about site performance (load times, error rates, pages visited) to help us improve the Service. This data does not include personally identifiable information.',
+              'If you arrive through a partner link, a referral cookie (zt_ref) remembers that partner for 90 days so we can credit them and apply your extra ZenMode days if you create an account.',
             ],
           },
           {

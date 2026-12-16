@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase/admin';
 import { verifyWebhookSignature } from '@/lib/paypal/client';
 import type { PayPalWebhookEvent } from '@/lib/paypal/client';
 import { activatePayPalSubscription } from '@/lib/paypal/activate-subscription';
+import { recordCommission, voidCommission } from '@/lib/affiliates/commissions';
 import type { PlanKey, BillingInterval } from '@/lib/lemonsqueezy/client';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -51,6 +52,11 @@ export async function POST(req: NextRequest) {
       break;
     case 'PAYMENT.SALE.COMPLETED':
       await handlePaymentCompleted(resource);
+      if (!(await runCommissionStep(() => recordCommission(resource)))) return commissionRetry();
+      break;
+    case 'PAYMENT.SALE.REFUNDED':
+    case 'PAYMENT.SALE.REVERSED':
+      if (!(await runCommissionStep(() => voidCommission(resource)))) return commissionRetry();
       break;
     case 'BILLING.SUBSCRIPTION.CANCELLED':
     case 'BILLING.SUBSCRIPTION.EXPIRED':
@@ -63,6 +69,21 @@ export async function POST(req: NextRequest) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+async function runCommissionStep(step: () => Promise<void>): Promise<boolean> {
+  try {
+    await step();
+    return true;
+  } catch (err) {
+    console.error('[paypal-webhook] comisión de afiliado:', err);
+    return false;
+  }
+}
+
+/** 500: PayPal reintenta el evento. Los pasos son idempotentes por ID de venta. */
+function commissionRetry() {
+  return NextResponse.json({ error: 'Commission not recorded' }, { status: 500 });
 }
 
 async function handleActivated(resource: Record<string, unknown>) {

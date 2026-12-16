@@ -10,6 +10,7 @@ export const SITE_URL = "https://www.zen-trader.com";
 const STATIC_PAGES: Array<{ path: string; lastModified: string }> = [
   { path: "", lastModified: "2026-12-14" },
   { path: "/pricing", lastModified: "2026-11-22" },
+  { path: "/partners", lastModified: "2026-12-16" },
   { path: "/about", lastModified: "2026-11-22" },
   { path: "/vs/tradezella", lastModified: "2026-11-22" },
   { path: "/vs/edgewonk", lastModified: "2026-11-22" },

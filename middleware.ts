@@ -7,6 +7,7 @@ import {
   parseAttribution,
   serializeAttribution,
 } from "@/lib/analytics/attribution";
+import { REF_COOKIE, REF_MAX_AGE, REF_PARAM, parseRefSlug } from "@/lib/affiliates/rules";
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -58,6 +59,23 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);
+  }
+
+  // Link de afiliado (?ref=slug): último clic gana. Solo se guarda si el afiliado existe y está activo,
+  // porque otros sitios agregan su propio ?ref= (p. ej. Product Hunt) y borrarían el del creador.
+  const refSlug = parseRefSlug(request.nextUrl.searchParams.get(REF_PARAM));
+  if (refSlug && request.method === "GET" && !request.nextUrl.pathname.startsWith("/api")) {
+    const { data, error } = await supabase.rpc("get_active_affiliate", { p_slug: refSlug });
+    if (error) console.error("[middleware] get_active_affiliate:", error.message);
+    if (Array.isArray(data) && data.length > 0) {
+      supabaseResponse.cookies.set(REF_COOKIE, refSlug, {
+        path: "/",
+        maxAge: REF_MAX_AGE,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        httpOnly: false, // el aviso "Invited by" la lee para no llamar a la API en cada visita
+      });
+    }
   }
 
   // Atribución de la pauta (UTM, gclid, fbclid, país, referrer, idioma) en cookie first-party
