@@ -59,6 +59,20 @@ export async function grantSignupTrial(user: TrialUser, days: number = TRIAL_DAY
   }
   if (existing && existing.length > 0) return { granted: false, reason: "HAS_SUBSCRIPTION" };
 
+  return grantTrial({ id: user.id, email: user.email }, days);
+}
+
+export type TrialSource = "signup" | "reactivation";
+
+/**
+ * Crea la prueba sin revisar si la cuenta es elegible: eso lo decide quien llama.
+ * `trial_grants` impide dar dos pruebas al mismo email.
+ */
+export async function grantTrial(
+  user: { id: string; email: string },
+  days: number = TRIAL_DAYS,
+  source: TrialSource = "signup"
+): Promise<TrialGrantResult> {
   const now = new Date();
   const endsAt = new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
   const emailHash = emailHashForTrial(user.email);
@@ -66,7 +80,14 @@ export async function grantSignupTrial(user: TrialUser, days: number = TRIAL_DAY
   // La clave primaria del hash hace que solo una llamada gane, aunque lleguen dos a la vez
   const { error: grantError } = await supabaseAdmin
     .from("trial_grants")
-    .insert({ email_hash: emailHash, user_id: user.id, plan_key: TRIAL_PLAN, ends_at: endsAt });
+    // En el registro no se envía `source` (la base pone 'signup'): así funciona también sin la migración 034
+    .insert({
+      email_hash: emailHash,
+      user_id: user.id,
+      plan_key: TRIAL_PLAN,
+      ends_at: endsAt,
+      ...(source !== "signup" && { source }),
+    });
   if (grantError) {
     if (grantError.code === "23505") return { granted: false, reason: "ALREADY_USED" };
     console.error("[trial] error registrando la prueba:", grantError.message);

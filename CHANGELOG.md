@@ -6,6 +6,21 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (10) — Primeros 10 pagos: reactivación de usuarios (T10.2)
+
+Rama `feat/reactivacion-usuarios`. Spec: `TAREAS-PRIMEROS-10-PAGOS-2026-12-16.md`. Meta: 10 suscripciones pagas; el resto de bloques se congela 4 semanas.
+
+- `npm run reactivate` (`scripts/reactivate-users.ts`): 7 días de ZenMode a cuentas reales anteriores al 14 dic y lista en CSV para los correos que Axel manda a mano. Sin `--apply` solo simula.
+- **Por tandas** (`--limit N`), distinto a la spec: los correos salen de a poco, y activar a todos a la vez gastaría los días antes de escribirles.
+- Excluye bots, cuentas sin confirmar, planes vigentes, pruebas ya dadas, bajas de email y admins.
+- `supabase/034_trial_source.sql`: `trial_grants.source` (`signup` o `reactivation`). Sin cambios de RLS.
+- Los CSV de `REPORTES/` tienen emails de clientes: quedan en `.gitignore`.
+- Dependencia de desarrollo nueva: `tsx`. 7 tests nuevos.
+- Simulación del 16 dic: 62 cuentas, 4 con trades y 21 que nunca iniciaron sesión.
+- **Pendiente (👤):** aplicar la 034 antes de correr con `--apply`, y la dirección postal antes de mandar correos.
+
+---
+
 ## 2026-12-16 (9) — Retiros que no cargaban y burbuja de ZenCoach
 
 Rama `fix/retiros-y-burbuja-chat`. Sin migraciones.

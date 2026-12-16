@@ -18,6 +18,20 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
+## Primeros 10 pagos (prioridad hasta mediados de enero de 2027)
+
+Spec: `PROYECTO GENERAL/TAREAS-PRIMEROS-10-PAGOS-2026-12-16.md`. Congelado mientras tanto: multi-activo, cuenta con IA desde una captura, A5/A6, Bloque 3b y Bloque 4.
+
+- [x] T10.2: script de reactivación y lista para Axel (2026-12-16, rama `feat/reactivacion-usuarios`)
+- [ ] 👤 Aplicar `supabase/034_trial_source.sql`
+- [ ] 👤 Dirección postal para los correos (`COMPANY_POSTAL_ADDRESS`)
+- [ ] 👤 Domingo 20 dic: `npm run reactivate -- --apply --limit N` y mandar los correos ese mismo día
+- [ ] T10.1: correos durante la prueba de 7 días
+- [ ] Terminar las pruebas del auto-sync y publicarlo
+- [ ] T10.3: plan Founding a $39/mes, 20 cupos
+
+---
+
 ## Plan SEO/GEO 2026-12-14 (`PROYECTO GENERAL/TAREAS-SEO-GEO-2026-12-14.md`)
 
 - [x] **Bloque 1** — higiene técnica: 301 sin cadenas, sitio solo en inglés (`lang="en"`), `llms*.txt` dinámicos, revalidación cada hora, IndexNow con una clave, marca "ZenTrade" (PR `seo/bloque-1`, pendiente de merge y deploy)
