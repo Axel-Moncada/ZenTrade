@@ -5,10 +5,10 @@ import { getUnsubscribedSet, unsubscribeUrl } from '@/lib/email/unsubscribe';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const LOGO_URL = 'https://rsunvtanukainhbtnmlu.supabase.co/storage/v1/object/public/logo/logo-hori-white.png';
-const APP_URL  = 'https://www.zen-trader.com';
+export const APP_URL  = 'https://www.zen-trader.com';
 
 // CAN-SPAM: todo email comercial lleva dirección postal física y una baja que funcione
-function postalAddress(): string {
+export function postalAddress(): string {
   const address = process.env.COMPANY_POSTAL_ADDRESS?.trim();
   if (!address) {
     throw new Error('COMPANY_POSTAL_ADDRESS is not set: US law (CAN-SPAM) requires a postal address in marketing emails.');
@@ -18,7 +18,7 @@ function postalAddress(): string {
 
 const escapeHtml = (v: string) => v.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] ?? ch));
 
-function wrapEmail(bodyHtml: string, subject: string, unsubscribeLink: string, address: string): string {
+export function wrapEmail(bodyHtml: string, subject: string, unsubscribeLink: string, address: string): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>

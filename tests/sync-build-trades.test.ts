@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildTrades, type BuiltTrade, type Fill, type SkippedFills } from "@/lib/sync/build-trades";
-import { getSyncAccess, parseRootSymbol, splitSyncedUpdate } from "@/lib/sync/rules";
+import { getSyncAccess, guessFirm, parseRootSymbol, splitSyncedUpdate, syncSource } from "@/lib/sync/rules";
 
 let nextId = 1;
 const MNQ = { contract: "MNQ 03-27", rootSymbol: "MNQ", pointValue: 2 };
@@ -156,6 +156,13 @@ describe("Reglas del auto-sync", () => {
     }
     expect(getSyncAccess("pro", start, day(400))).toEqual({ allowed: true, accountLimit: 3, trialEndsAt: null });
     expect(getSyncAccess("zenmode", start, day(400))).toEqual({ allowed: true, accountLimit: null, trialEndsAt: null });
+  });
+
+  it("reconoce la plataforma de origen y la firma", () => {
+    expect(syncSource("manual")).toBeNull();
+    expect(syncSource("ninjatrader")?.short).toBe("NT8");
+    expect(guessFirm("PA-APEX-12345-01")).toBe("Apex Trader Funding");
+    expect(guessFirm("Sim101")).toBeNull();
   });
 
   it("saca el símbolo raíz", () => {

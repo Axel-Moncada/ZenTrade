@@ -27,6 +27,8 @@ import { usePlan } from "@/lib/hooks/usePlan";
 import { createClient } from "@/lib/supabase/client";
 import { EMOTION_LABELS, EMOTION_VALUES, emotionLabel } from "@/lib/constants/trade-labels";
 import { ACCOUNT_TYPE_LABELS } from "@/types/accounts";
+import { syncSource } from "@/lib/sync/rules";
+import { SyncedTradeFacts } from "./synced-trade-facts";
 
 const TIME_SLOTS = Array.from({ length: 48 }, (_, i) => {
   const h = Math.floor(i / 2).toString().padStart(2, "0");
@@ -98,6 +100,7 @@ export function TradeForm({
     };
   });
 
+  const syncedTrade = editingTrade && syncSource(editingTrade.source) ? editingTrade : null;
   const plan = usePlan();
   const canUseTimes = plan.loading || plan.isPro || plan.isZenMode;
   const [selectedEmotion, setSelectedEmotion] = useState<string>("");
@@ -231,7 +234,7 @@ export function TradeForm({
         <Select
           value={formData.account_id}
           onValueChange={handleAccountChange}
-          disabled={loadingAccounts}
+          disabled={loadingAccounts || syncedTrade !== null}
         >
           <SelectTrigger
             className="
@@ -270,6 +273,10 @@ export function TradeForm({
         onSubmit={handleSubmit}
         className="space-y-4 bg-zen-surface/60 border-zen-forest/40 p-4 rounded-lg border"
       >
+        {syncedTrade ? (
+          <SyncedTradeFacts trade={syncedTrade} />
+        ) : (
+        <>
         {/* Instrumento y Lado */}
         <div className="grid grid-cols-2 gap-4">
           <div>
@@ -416,6 +423,9 @@ export function TradeForm({
             />
           </div>
         </div>
+
+        </>
+        )}
 
         {/* Razón de Salida */}
         <div>

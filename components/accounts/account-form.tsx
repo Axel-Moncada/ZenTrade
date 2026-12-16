@@ -22,19 +22,22 @@ import { reportMilestone } from "@/lib/analytics/report-milestone";
 interface AccountFormProps {
   account?: Account;
   mode: "create" | "edit";
+  /** Datos precargados al crear, y a dónde volver */
+  defaults?: { name?: string; broker?: string; platform?: string };
+  returnTo?: string;
 }
 
-export function AccountForm({ account, mode }: AccountFormProps) {
+export function AccountForm({ account, mode, defaults, returnTo = "/dashboard/accounts" }: AccountFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [planLimitReached, setPlanLimitReached] = useState(false);
 
   const [formData, setFormData] = useState({
-    name: account?.name || "",
+    name: account?.name || defaults?.name || "",
     account_type: account?.account_type || "evaluation",
-    broker: account?.broker || "",
-    platform: account?.platform || "",
+    broker: account?.broker || defaults?.broker || "",
+    platform: account?.platform || defaults?.platform || "",
     initial_balance: account?.initial_balance?.toString() || "",
     starting_balance:
       account?.starting_balance?.toString() ||
@@ -106,7 +109,7 @@ export function AccountForm({ account, mode }: AccountFormProps) {
       }
 
       if (mode === "create") void reportMilestone("account_created");
-      router.push("/dashboard/accounts");
+      router.push(returnTo);
       router.refresh();
     } catch (err) {
       setError("Connection error");

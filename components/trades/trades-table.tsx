@@ -21,6 +21,7 @@ import { parseISODate } from '@/lib/utils/date-helpers'
 import { formatSignedMoney } from '@/lib/utils/format-money'
 import { cn } from '@/lib/utils'
 import { Checkbox } from '@/components/ui/checkbox'
+import { SourceBadge } from './source-badge'
 
 interface TradesTableProps {
   trades: Trade[]
@@ -248,7 +249,10 @@ export function TradesTable({ trades, onTradeClick, selectedTrades = [], onSelec
                 )}
                 <TableCell onClick={() => onTradeClick?.(trade)}>
                   <div className="flex flex-col">
-                    <span className="font-medium text-zen-anti-flash">{trade.instrument?.symbol}</span>
+                    <span className="flex items-center gap-1.5 font-medium text-zen-anti-flash">
+                      {trade.instrument?.symbol}
+                      <SourceBadge source={trade.source} />
+                    </span>
                     <span className="text-xs text-zen-caribbean-green">{trade.instrument?.name}</span>
                   </div>
                 </TableCell>

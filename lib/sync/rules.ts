@@ -5,6 +5,8 @@ import type { Database } from "@/types/database.types";
 type PlanKey = Database["public"]["Tables"]["subscriptions"]["Row"]["plan_key"];
 
 export const SYNC_TRIAL_DAYS = 14;
+/** Días que faltan cuando se avisa que la prueba termina (día 11) */
+export const SYNC_TRIAL_REMINDER_DAYS = 3;
 export const MAX_EXECUTIONS_PER_REQUEST = 200;
 export const MAX_SYNC_BODY_BYTES = 256 * 1024;
 export const MAX_REQUESTS_PER_MINUTE = 60;
@@ -34,6 +36,29 @@ export function getSyncAccess(plan: PlanKey, trialStartedAt: string | null, now:
   }
   const end = new Date(trialStartedAt).getTime() + SYNC_TRIAL_DAYS * 86_400_000;
   return { allowed: now < end, accountLimit, trialEndsAt: new Date(end).toISOString() };
+}
+
+/** Días que quedan, hacia arriba; 0 = terminó. */
+export function syncTrialDaysLeft(trialEndsAt: string, now: number = Date.now()): number {
+  return Math.max(0, Math.ceil((new Date(trialEndsAt).getTime() - now) / 86_400_000));
+}
+
+const SYNC_SOURCES: Record<string, { short: string; name: string }> = {
+  ninjatrader: { short: "NT8", name: "NinjaTrader" },
+};
+
+/** Plataforma de la que llegó un trade; null = cargado a mano o por CSV. */
+export function syncSource(source: string | null | undefined): { short: string; name: string } | null {
+  if (!source || source === "manual") return null;
+  return SYNC_SOURCES[source] ?? { short: "Auto", name: "your platform" };
+}
+
+/** Firma según el nombre de la cuenta, para precargar una cuenta nueva. Solo prefijos inequívocos. */
+export function guessFirm(externalAccount: string): string | null {
+  const name = externalAccount.trim().toUpperCase();
+  if (/^(PA-?)?APEX/.test(name)) return "Apex Trader Funding";
+  if (name.startsWith("TPT")) return "Take Profit Trader";
+  return null;
 }
 
 const SYMBOL_JUNK = /[^A-Za-z0-9._ -]/g;

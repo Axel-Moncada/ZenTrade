@@ -27,6 +27,7 @@ create table trades (
   followed_plan boolean default true, emotions text[], notes text,
   entry_time varchar check (entry_time ~ '^\\d{2}:\\d{2}$'), exit_time varchar check (exit_time ~ '^\\d{2}:\\d{2}$'),
   created_at timestamptz not null default now());
+create table email_unsubscribes (email text primary key);
 create table daily_summaries (
   user_id uuid, account_id uuid, summary_date date, total_trades integer, net_pnl numeric, notes text,
   unique (user_id, account_id, summary_date));
@@ -102,6 +103,8 @@ class Query implements PromiseLike<Result> {
   }
   eq(c: string, v: unknown) { this.filters.push(`${c} = ${this.bind(v)}`); return this; }
   neq(c: string, v: unknown) { this.filters.push(`${c} <> ${this.bind(v)}`); return this; }
+  gte(c: string, v: unknown) { this.filters.push(`${c} >= ${this.bind(v)}`); return this; }
+  lt(c: string, v: unknown) { this.filters.push(`${c} < ${this.bind(v)}`); return this; }
   is(c: string, _v: null) { this.filters.push(`${c} is null`); return this; }
   not(c: string, _op: string, _v: null) { this.filters.push(`${c} is not null`); return this; }
   in(c: string, v: readonly unknown[]) { this.filters.push(`${c} = any(${this.bind([...v])})`); return this; }

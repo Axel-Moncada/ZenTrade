@@ -5,11 +5,14 @@ import { AccountForm } from "@/components/accounts/account-form";
 import { UpgradePrompt } from "@/components/shared/upgrade-prompt";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { usePlan } from "@/lib/hooks/usePlan";
 
 export default function NewAccountPage() {
   const plan = usePlan();
+  const params = useSearchParams();
+  const fromIntegrations = params.get("from") === "integrations";
   const [accountCount, setAccountCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -67,7 +70,17 @@ export default function NewAccountPage() {
           </p>
         </div>
       ) : (
-        <AccountForm mode="create" />
+        <AccountForm
+          mode="create"
+          {...(fromIntegrations && {
+            returnTo: "/dashboard/integrations",
+            defaults: {
+              name: params.get("name")?.slice(0, 60),
+              broker: params.get("broker")?.slice(0, 60),
+              platform: "NinjaTrader",
+            },
+          })}
+        />
       )}
     </div>
   );

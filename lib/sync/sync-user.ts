@@ -189,23 +189,40 @@ async function syncLink(userId: string, link: LinkRow, timezone: string): Promis
   return { created, waiting };
 }
 
-/** Se puede llamar las veces que haga falta: cada ejecución se usa una sola vez. */
-export async function syncUserTrades(userId: string): Promise<SyncResult> {
+async function readActiveLinks(userId: string): Promise<LinkRow[]> {
   const { data, error } = await supabaseAdmin
     .from("external_account_links")
     .select("source, external_account, account_id, ignored")
     .eq("user_id", userId)
     .order("linked_at");
   if (error) throw new Error(`external_account_links: ${error.message}`);
+  return (data as LinkRow[]).filter((l) => !l.ignored);
+}
 
-  const links = (data as LinkRow[]).filter((l) => !l.ignored);
+/** Si bajó de plan, siguen activas las primeras cuentas que vinculó. */
+const activeLinkCount = (access: SyncAccess, linked: number): number =>
+  access.allowed ? (access.accountLimit ?? linked) : 0;
+
+async function countHeld(userId: string, linked: LinkRow[], active: number): Promise<number> {
+  const held = await Promise.all(linked.slice(active).map((l) => countOpenExecutions(userId, l)));
+  return held.reduce((a, b) => a + b, 0);
+}
+
+/** Ejecuciones de cuentas vinculadas que esperan un plan superior. */
+export async function countHeldExecutions(userId: string, access: SyncAccess): Promise<number> {
+  const linked = (await readActiveLinks(userId)).filter((l) => l.account_id);
+  return countHeld(userId, linked, activeLinkCount(access, linked.length));
+}
+
+/** Se puede llamar las veces que haga falta: cada ejecución se usa una sola vez. */
+export async function syncUserTrades(userId: string): Promise<SyncResult> {
+  const links = await readActiveLinks(userId);
   const pendingLink = links.filter((l) => !l.account_id).map((l) => l.external_account);
   const linked = links.filter((l) => l.account_id);
   if (linked.length === 0) return { created: 0, pendingLink, heldForUpgrade: 0, waiting: false };
 
   const access = await getUserSyncAccess(userId);
-  // Si bajó de plan, siguen activas las primeras que vinculó
-  const activeCount = access.allowed ? (access.accountLimit ?? linked.length) : 0;
+  const activeCount = activeLinkCount(access, linked.length);
 
   let created = 0;
   let waiting = false;
@@ -214,8 +231,7 @@ export async function syncUserTrades(userId: string): Promise<SyncResult> {
     created += result.created;
     waiting = waiting || result.waiting;
   }
-  const held = await Promise.all(linked.slice(activeCount).map((l) => countOpenExecutions(userId, l)));
-  return { created, pendingLink, heldForUpgrade: held.reduce((a, b) => a + b, 0), waiting };
+  return { created, pendingLink, heldForUpgrade: await countHeld(userId, linked, activeCount), waiting };
 }
 
 /**

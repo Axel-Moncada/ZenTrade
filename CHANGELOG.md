@@ -6,6 +6,21 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (8) — Auto-sync con NinjaTrader 8: pantallas (PR C)
+
+Rama `feat/sync-pantallas`. El PR B (#34) ya está en producción. Sin migraciones.
+
+- `/dashboard/integrations`: crear y revocar el token, pasos de instalación, estado de la conexión y cuentas detectadas (vincular, crear una nueva con datos precargados o ignorar).
+- **Interruptor de lanzamiento:** `ADDON_DOWNLOAD` en `lib/sync/addon.ts`. Mientras sea `null`, la página y su enlace solo los ve un admin. Al publicar el zip se llena con versión, enlace y SHA-256.
+- Etiqueta "NT8" en la tabla y en el modal del día. Al editar un trade sincronizado, los datos de mercado se muestran en solo lectura.
+- Aviso de la prueba en el dashboard (Free y Starter): días restantes, destacado desde el día 11, y ejecuciones retenidas al terminar.
+- Email del día 11 (`lib/sync/trial-reminder.ts`), dentro del cron `send-scheduled-emails`. Respeta las bajas y no se envía a quien ya tiene un plan con auto-sync ni a quien no sincronizó trades.
+- 181 tests.
+- **Frente a la spec:** el aviso final cuenta ejecuciones retenidas, no trades. "CSV import stays free" aclara el tope de 30 trades al mes. Los pasos van sin capturas hasta probar la instalación.
+- **Falta (👤):** la prueba en NinjaTrader y exportar el zip.
+
+---
+
 ## 2026-12-16 (7) — Auto-sync con NinjaTrader 8: Add-On (PR B)
 
 Rama `feat/sync-addon-nt8`. El PR A (#33) y la migración 033 ya están en producción. Sin migraciones nuevas.

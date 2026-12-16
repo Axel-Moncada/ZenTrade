@@ -9,7 +9,15 @@ const ACCOUNT = "00000000-0000-4000-8000-0000000000a1";
 const ACCOUNT_2 = "00000000-0000-4000-8000-0000000000a2";
 const OTHER_ACCOUNT = "00000000-0000-4000-8000-0000000000b1";
 
-const h = vi.hoisted(() => ({ db: null as PGlite | null }));
+const h = vi.hoisted(() => ({
+  db: null as PGlite | null,
+  sendEmail: vi.fn(async (_email: { to: string; html: string }, _options: unknown) => ({ error: null })),
+}));
+vi.mock("resend", () => ({
+  Resend: class {
+    emails = { send: h.sendEmail };
+  },
+}));
 vi.mock("@/lib/supabase/admin", () => ({ supabaseAdmin: fakeSupabase(() => h.db!) }));
 vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({
@@ -25,6 +33,8 @@ import { DELETE as revokeToken } from "@/app/api/sync/tokens/[id]/route";
 import { PATCH as updateLink } from "@/app/api/sync/accounts/[id]/route";
 import { PATCH as editTrade } from "@/app/api/trades/[id]/route";
 import { syncUserTrades } from "@/lib/sync/sync-user";
+import { getSyncStatus, getSyncSummary } from "@/lib/sync/status";
+import { reminderWindow, sendSyncTrialReminders } from "@/lib/sync/trial-reminder";
 
 let token = "";
 const url = "https://www.zen-trader.com/api/sync";
@@ -168,10 +178,53 @@ describe("API de auto-sync sobre la migración 033", () => {
     await expireTrial();
     expect(await (await send([exec("buy", 1, 100), exec("sell", 1, 120)])).json()).toMatchObject({ accepted: 2, heldForUpgrade: 2 });
     expect(await results()).toEqual([19]);
+    expect(await getSyncSummary(USER)).toMatchObject({ daysLeft: 0, syncedTrades: 1, heldExecutions: 2 });
 
     await setPlan("pro");
     await syncUserTrades(USER); // lo que ejecuta releaseHeldTrades al activarse el plan
     expect(await results()).toEqual([19, 39]);
+    expect(await getSyncSummary(USER)).toMatchObject({ daysLeft: null, syncedTrades: 2, heldExecutions: 0 });
+  });
+
+  it("estado de la página: sin usar, y con cuentas, token y días de prueba", async () => {
+    expect(await getSyncStatus(USER)).toMatchObject({ daysLeft: null, accounts: [], lastExecutionAt: null, tokens: [{ last_used_at: null }] });
+    await send([exec("buy", 1, 100)]);
+    const status = await getSyncStatus(USER);
+    expect(status).toMatchObject({ daysLeft: 14, heldExecutions: 0, accounts: [{ external_account: "APEX-1", account_id: null }] });
+    expect(status.lastExecutionAt).not.toBeNull();
+    expect(status.tokens[0].last_used_at).not.toBeNull();
+    expect((await getSyncStatus(OTHER)).accounts).toEqual([]);
+  });
+
+  it("aviso del día 11: lo recibe quien usó la prueba, no quien ya paga ni quien se dio de baja", async () => {
+    vi.stubEnv("COMPANY_POSTAL_ADDRESS", "1 Test St");
+    vi.stubEnv("EMAIL_UNSUBSCRIBE_SECRET", "test");
+    h.sendEmail.mockClear();
+    const now = new Date(); // relativo a hoy: los días restantes usan el reloj real
+    const start = () => query("update profiles set sync_trial_started_at = $1", [reminderWindow(now).from]);
+    await start();
+    expect(await sendSyncTrialReminders(now)).toBe(0); // sin trades sincronizados
+    await send([exec("buy", 1, 100), exec("sell", 1, 110)]);
+    await link(ACCOUNT);
+    expect(await sendSyncTrialReminders(now)).toBe(1);
+    expect(h.sendEmail.mock.calls[0][0]).toMatchObject({ to: "a@x.com" });
+    expect(h.sendEmail.mock.calls[0][0].html).toContain("<strong>1 trade</strong>");
+
+    await query("insert into email_unsubscribes values ('a@x.com')");
+    expect(await sendSyncTrialReminders(now)).toBe(0);
+    await query("delete from email_unsubscribes");
+    await setPlan("pro");
+    expect(await sendSyncTrialReminders(now)).toBe(0);
+    vi.unstubAllEnvs();
+  });
+
+  it("aviso del día 11: cada inicio de prueba entra en un solo día del cron", () => {
+    const started = "2026-12-16T23:59:00.000Z";
+    const hits = Array.from({ length: 20 }, (_, d) => new Date(Date.UTC(2026, 11, 16 + d, 14))).filter((now) => {
+      const { from, to } = reminderWindow(now);
+      return started >= from && started < to;
+    });
+    expect(hits.map((d) => d.toISOString().slice(0, 10))).toEqual(["2026-12-27"]);
   });
 
   it("límite de cuentas por plan, y nunca la cuenta de otro usuario", async () => {

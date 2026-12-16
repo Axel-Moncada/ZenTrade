@@ -21,6 +21,7 @@ import {
   Menu,
   X,
   Radio,
+  Plug,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -37,6 +38,7 @@ interface SidebarLayoutProps {
   userName?: string;
   isAdmin?: boolean;
   hasCompletedTour?: boolean;
+  showIntegrations?: boolean;
   children: React.ReactNode;
 }
 
@@ -45,6 +47,7 @@ export function SidebarLayout({
   userName,
   isAdmin,
   hasCompletedTour = true,
+  showIntegrations = false,
   children,
 }: SidebarLayoutProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -100,6 +103,9 @@ export function SidebarLayout({
     { href: "/dashboard/trading-plan", label: t.nav.tradingPlan, icon: Target, tourId: "nav-trading-plan" },
     { href: "/dashboard/live-session", label: t.nav.liveSession, icon: Radio, tourId: undefined },
     { href: "/dashboard/backtesting", label: t.nav.backtesting, icon: FlipHorizontal2, tourId: undefined },
+    ...(showIntegrations
+      ? [{ href: "/dashboard/integrations", label: t.nav.integrations, icon: Plug, tourId: undefined }]
+      : []),
   ];
 
   // ── Shared nav content (usado en sidebar desktop y drawer mobile) ─────────

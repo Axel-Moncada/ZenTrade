@@ -31,6 +31,11 @@ export interface Trade {
   entry_time: string | null;
   exit_time: string | null;
   screenshot_urls: string[] | null;
+  /** 'manual' (a mano o CSV) o la plataforma de auto-sync */
+  source: string;
+  entry_price: number | null;
+  exit_price: number | null;
+  commission: number | null;
   created_at: string;
   updated_at: string;
 }

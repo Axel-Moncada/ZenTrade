@@ -27,6 +27,10 @@ function makeTrade(overrides: Partial<TradeWithInstrument> = {}): TradeWithInstr
     exit_time: null,
     screenshot_urls: null,
     created_at: '2024-01-15T10:00:00Z',
+    source: 'manual',
+    entry_price: null,
+    exit_price: null,
+    commission: null,
     updated_at: '2024-01-15T10:00:00Z',
     instrument: {
       symbol: 'ES',
