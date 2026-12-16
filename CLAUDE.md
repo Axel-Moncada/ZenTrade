@@ -39,6 +39,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 - Migraciones SQL en `supabase/NNN_nombre.sql` (numeración consecutiva; la última es `031_affiliates_v2.sql`). Antes de un merge, confirma con una consulta que la migración está aplicada en producción.
 - **Import CSV con tope (2026-12-14)**: Free y Starter importan hasta 30 trades por mes (`lib/plans/import-limits.ts`, única fuente); se hace cumplir en `/api/trades/import` con `consume_import_quota`. Professional y ZenMode sin límite.
 - **Afiliados (2026-12-16)**: link `?ref=<slug>`, 30 % por 12 meses, 30 días de ZenMode para el referido y ZenMode gratis para el afiliado activo. Reglas en `lib/affiliates/rules.ts`. No hay descuentos de precio.
+- **Soporte automático**: la base de conocimiento del agente está en `lib/support/agent-prompt.ts`. Si cambian precios, planes o políticas, actualízala: responde sola a clientes.
 - **Auth con captcha (2026-12-14)**: registro, login y recuperar contraseña pasan `captchaToken` (Cloudflare Turnstile) a Supabase Auth. Todo formulario nuevo que llame a `signUp`, `signInWithPassword`, `signInWithOtp` o `resetPasswordForEmail` debe usar `<TurnstileWidget>` y `captchaTokenField`, o fallará cuando el captcha de Supabase esté activo.
 - **Enlaces de email**: van a `/auth/confirm` (botón + POST). Nunca canjees un token con un GET: los escáneres de correo lo queman.
 - **Nada de reseñas, ratings ni testimonios inventados** en el sitio ni en el schema (regla de la FTC de 2024 y política de Google). Solo datos reales (`lib/reviews/`).

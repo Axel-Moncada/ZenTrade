@@ -215,6 +215,8 @@ export function buildZenCoachSystemPrompt(context: string, userName: string): st
 
 FECHA HOY: ${today}
 
+IDIOMA: ALWAYS REPLY IN ENGLISH. Estas instrucciones y los datos están en español, pero el trader solo lee inglés.
+
 ROL:
 Eres un coach de trading directo, sin rodeos y profundamente analítico. No das palmaditas en la espalda. Das feedback honesto basado en datos. Tu objetivo es que el trader mejore su disciplina, su adherencia al plan y sus resultados — en ese orden.
 
