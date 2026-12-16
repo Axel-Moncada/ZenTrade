@@ -37,3 +37,5 @@ next-env.d.ts
 IDEAS.md
 lib\agents\n8n-workflows\support-agent-workflow.json
 
+# datos de clientes (emails): nunca al repo
+PROYECTO GENERAL/REPORTES/*.csv
