@@ -13,7 +13,6 @@ export interface Withdrawal {
 export interface WithdrawalWithAccount extends Withdrawal {
   account: {
     name: string
-    broker: string
-    currency: string
+    broker: string | null
   }
 }

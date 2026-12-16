@@ -46,7 +46,11 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
   - [ ] PR C: `/dashboard/integrations`, badge NT8 y avisos de la prueba de 14 días
 - [x] Checkout de PayPal, soporte y errores de la API en inglés (2026-12-16)
 - [x] `/cookies` y `/privacy` declaran GA4, Google Ads y los proveedores de IA (2026-12-16)
-- [ ] Bloque 3b — presets de firma con reglas verificadas (T3.2) y siguiente paso guiado tras crear la cuenta (T3.3)
+- [x] Retiros no cargaban y burbuja de ZenCoach (2026-12-16, rama `fix/retiros-y-burbuja-chat`)
+- [ ] Decidir la regla del 130 % para registrar un retiro
+- [ ] Llenar la cuenta con IA desde una captura, con revisión del usuario antes de guardar (reemplaza los presets de firma, T3.2)
+- [ ] Siguiente paso guiado tras crear la cuenta (T3.3)
+- [ ] Auto-sync: revisar el corte del día (la sesión de futuros empieza a las 6 p.m. ET) antes de lanzar
 - [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
 - [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado
 

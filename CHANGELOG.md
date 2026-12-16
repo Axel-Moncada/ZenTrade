@@ -6,6 +6,18 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (9) — Retiros que no cargaban y burbuja de ZenCoach
+
+Rama `fix/retiros-y-burbuja-chat`. Sin migraciones.
+
+- **Retiros:** `GET /api/withdrawals` pedía `accounts.currency`, columna que no existe en producción, y la página ocultaba el error. Ahora carga y, si falla, lo dice. La fecha ya no sale un día antes.
+- **ZenCoach:** burbuja junto al botón y etiqueta fija debajo. Con ZenMode: "What's costing you money?". En la prueba de 5 min: "Stuck on your evaluation?", porque esa prueba no lee los trades. Se oculta al cerrarla o abrir el chat, en móvil, durante el tour y en Live Session.
+- **Auto-sync, primera prueba real:** 26 ejecuciones de 2 cuentas de Apex coinciden con NinjaTrader.
+- **Decisiones de Axel:** solo mercado EE.UU.; sin presets fijos de firmas (T3.2), en su lugar llenar la cuenta con IA desde una captura; contactar afiliados y A5/A6, después de Navidad.
+- **Pendiente de decidir:** un retiro solo se puede registrar si el saldo supera el 130 % del inicial (`initial_balance * 1.30`).
+
+---
+
 ## 2026-12-16 (8) — Auto-sync con NinjaTrader 8: pantallas (PR C)
 
 Rama `feat/sync-pantallas`. El PR B (#34) ya está en producción. Sin migraciones.
