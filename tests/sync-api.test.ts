@@ -106,12 +106,12 @@ describe("API de auto-sync sobre la migración 033", () => {
 
   it("guarda, espera el vínculo, arma los trades al vincular y no duplica al reenviar", async () => {
     const batch = [exec("buy", 2, 100), exec("sell", 1, 105), exec("sell", 1, 110)];
-    expect(await (await send(batch)).json()).toEqual({ accepted: 3, duplicates: 0, pendingLink: ["APEX-1"], heldForUpgrade: 0 });
+    expect(await (await send(batch)).json()).toEqual({ accepted: 3, duplicates: 0, pendingLink: ["APEX-1"], heldForUpgrade: 0, recheckInSeconds: null });
     expect(await results()).toEqual([]);
 
     expect(await (await link(ACCOUNT)).json()).toMatchObject({ success: true, created: 1 });
     expect(await results()).toEqual([28]); // 15 pts × $2 − $2
-    expect(await (await send(batch)).json()).toEqual({ accepted: 0, duplicates: 3, pendingLink: [], heldForUpgrade: 0 });
+    expect(await (await send(batch)).json()).toEqual({ accepted: 0, duplicates: 3, pendingLink: [], heldForUpgrade: 0, recheckInSeconds: null });
     expect(await results()).toEqual([28]);
 
     const [trade] = await query<Record<string, unknown>>("select *, trade_date::text as day from trades");

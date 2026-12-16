@@ -18,7 +18,7 @@ const executionSchema = z.object({
   /** Dólares por punto y tamaño del tick según la plataforma */
   pointValue: z.number().finite().positive(),
   tickSize: z.number().finite().positive(),
-  /** Posición de la cuenta después de la ejecución: + long, − short, 0 flat */
+  /** Posición después de la ejecución: + long, − short, 0 flat. La calcula el Add-On (no es Execution.Position) */
   positionAfter: z.number().int().min(-1_000_000).max(1_000_000).nullish(),
   executedAt: z.string().datetime({ offset: true, message: "executedAt must be an ISO 8601 date with a time zone" }),
 });

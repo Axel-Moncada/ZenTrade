@@ -22,8 +22,8 @@ function fill(side: "buy" | "sell", quantity: number, price: number, extra: Part
     ...extra,
   };
 }
-const trades = (fills: Fill[]) => buildTrades(fills).filter((i): i is BuiltTrade => !("skip" in i));
-const skips = (fills: Fill[]) => buildTrades(fills).filter((i): i is SkippedFills => "skip" in i);
+const trades = (fills: Fill[]) => buildTrades(fills).items.filter((i): i is BuiltTrade => !("skip" in i));
+const skips = (fills: Fill[]) => buildTrades(fills).items.filter((i): i is SkippedFills => "skip" in i);
 
 describe("Armado de trades", () => {
   it("un long simple, neto de comisiones", () => {
@@ -60,7 +60,7 @@ describe("Armado de trades", () => {
   });
 
   it("una posición abierta no genera trade todavía", () => {
-    expect(buildTrades([fill("buy", 2, 100), fill("sell", 1, 101)])).toEqual([]);
+    expect(buildTrades([fill("buy", 2, 100), fill("sell", 1, 101)])).toEqual({ items: [], waiting: false });
   });
 
   it("no mezcla instrumentos ni vencimientos", () => {
@@ -105,6 +105,42 @@ describe("Armado de trades", () => {
     expect(trades(f)).toHaveLength(1);
     expect(trades(f)[0]).toMatchObject({ side: "short", result: 19 });
     expect(skips(f)[0].skip).toBe("missing_executions");
+  });
+
+  it("ordena por posición las ejecuciones del mismo instante, lleguen como lleguen", () => {
+    const at = "2026-12-16T15:30:00.000Z";
+    const same = (side: "buy" | "sell", qty: number, price: number, positionAfter: number) =>
+      fill(side, qty, price, { positionAfter, executedAt: at });
+    const open = [same("sell", 1, 100, -1), same("sell", 1, 100, -2), same("sell", 2, 99, -4)];
+    const close = [same("buy", 1, 90, -3), same("buy", 2, 91, -1), same("buy", 1, 92, 0)].map((f) => ({
+      ...f,
+      executedAt: "2026-12-16T15:40:00.000Z",
+    }));
+    const reversed = [...open, ...close].reverse().map((f, id) => ({ ...f, id }));
+    expect(skips(reversed)).toEqual([]);
+    expect(trades(reversed)).toMatchObject([{ side: "short", contracts: 4, result: 64 }]); // 34 pts × $2 − $4
+  });
+
+  it("varios ciclos en el mismo instante usan todas las ejecuciones", () => {
+    const at = { executedAt: "2026-12-16T15:30:00.000Z" };
+    const f = [
+      fill("sell", 1, 101, { ...at, positionAfter: 0 }),
+      fill("buy", 1, 102, { ...at, positionAfter: 0 }),
+      fill("buy", 1, 100, { ...at, positionAfter: 1 }),
+      fill("sell", 1, 103, { ...at, positionAfter: -1 }),
+    ];
+    expect(skips(f)).toEqual([]);
+    expect(trades(f).map((t) => t.side).sort()).toEqual(["long", "short"]);
+  });
+
+  it("ante un hueco recién recibido espera; pasado un minuto, lo descarta", () => {
+    const receivedAt = "2026-12-16T15:30:00.000Z";
+    const f = [fill("buy", 1, 100, { positionAfter: 1, receivedAt }), fill("sell", 1, 120, { positionAfter: 1, receivedAt })];
+    const now = Date.parse(receivedAt);
+    expect(buildTrades(f, now + 5_000)).toEqual({ items: [], waiting: true });
+    expect(buildTrades(f, now + 61_000).items[0]).toMatchObject({ skip: "missing_executions" });
+    const late = fill("buy", 1, 110, { positionAfter: 2, receivedAt, executedAt: new Date(Date.parse(f[0].executedAt) + 1).toISOString() });
+    expect(buildTrades([...f, late, fill("sell", 1, 120, { positionAfter: 0, receivedAt })], now).items).toHaveLength(1);
   });
 });
 

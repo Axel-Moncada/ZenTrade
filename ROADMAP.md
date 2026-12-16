@@ -35,7 +35,8 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [ ] 👤 Prueba real de afiliados con un link `test` (registro con y sin cookie)
 - [x] Cancelación: acceso hasta el final del período pagado y éxito solo si PayPal lo confirma (2026-12-16, rama `fix/cancelacion-de-planes`)
 - [x] Aplicar `supabase/032_cancelled_access.sql` y revisar las cancelaciones anteriores (16 dic: no había ninguna)
-- [ ] 👤 Aplicar `supabase/033_broker_sync.sql` **antes** del merge del PR A de auto-sync
+- [x] 👤 Aplicar `supabase/033_broker_sync.sql` (2026-12-16)
+- [ ] 👤 Probar el Add-On en Sim101 y en una evaluación (lista en `integrations/ninjatrader/README.md`) y exportar el zip
 - [x] Un reembolso completo termina el plan y cancela la suscripción (2026-12-16, rama `feat/reembolso-corta-acceso`)
 - [ ] Bloque A, segunda entrega: pagos manuales (A5) y panel del afiliado (A6)
 - [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`)
