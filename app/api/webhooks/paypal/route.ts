@@ -5,6 +5,7 @@ import { getSubscription, verifyWebhookSignature } from '@/lib/paypal/client';
 import type { PayPalWebhookEvent } from '@/lib/paypal/client';
 import { activatePayPalSubscription } from '@/lib/paypal/activate-subscription';
 import { recordCommission, voidCommission } from '@/lib/affiliates/commissions';
+import { endAccessAfterRefund } from '@/lib/paypal/refund-access';
 import type { PlanKey, BillingInterval } from '@/lib/lemonsqueezy/client';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -52,11 +53,14 @@ export async function POST(req: NextRequest) {
       break;
     case 'PAYMENT.SALE.COMPLETED':
       await handlePaymentCompleted(resource);
-      if (!(await runCommissionStep(() => recordCommission(resource)))) return commissionRetry();
+      if (!(await runStep('registrar comisión', () => recordCommission(resource)))) return retryLater();
       break;
     case 'PAYMENT.SALE.REFUNDED':
     case 'PAYMENT.SALE.REVERSED':
-      if (!(await runCommissionStep(() => voidCommission(resource)))) return commissionRetry();
+      if (!(await runStep('anular comisión', () => voidCommission(resource)))) return retryLater();
+      if (!(await runStep('terminar plan reembolsado', () =>
+        endAccessAfterRefund(resource, event.event_type === 'PAYMENT.SALE.REVERSED' ? 'reversal' : 'refund')
+      ))) return retryLater();
       break;
     case 'BILLING.SUBSCRIPTION.CANCELLED':
     case 'BILLING.SUBSCRIPTION.EXPIRED':
@@ -71,19 +75,19 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ ok: true });
 }
 
-async function runCommissionStep(step: () => Promise<void>): Promise<boolean> {
+async function runStep(name: string, step: () => Promise<void>): Promise<boolean> {
   try {
     await step();
     return true;
   } catch (err) {
-    console.error('[paypal-webhook] comisión de afiliado:', err);
+    console.error(`[paypal-webhook] falló: ${name}`, err);
     return false;
   }
 }
 
-/** 500: PayPal reintenta el evento. Los pasos son idempotentes por ID de venta. */
-function commissionRetry() {
-  return NextResponse.json({ error: 'Commission not recorded' }, { status: 500 });
+/** 500: PayPal reintenta el evento. Los pasos son idempotentes. */
+function retryLater() {
+  return NextResponse.json({ error: 'Event not fully processed' }, { status: 500 });
 }
 
 async function handleActivated(resource: Record<string, unknown>) {
@@ -120,9 +124,9 @@ async function handlePaymentCompleted(resource: Record<string, unknown>) {
     return;
   }
 
-  // PayPal puede reenviar un pago viejo después de cancelar: solo se reactiva si PayPal sigue cobrando.
+  // PayPal puede reenviar un pago viejo después de cancelar o reembolsar: solo se reactiva si PayPal sigue cobrando.
   // Si la consulta falla, la excepción devuelve 500 y PayPal reintenta.
-  if (sub.status === 'cancelled' && (await getSubscription(billingAgreementId)).status !== 'ACTIVE') return;
+  if (['cancelled', 'expired'].includes(sub.status as string) && (await getSubscription(billingAgreementId)).status !== 'ACTIVE') return;
 
   const newEnd = new Date();
   newEnd.setDate(newEnd.getDate() + (sub.billing_interval === 'monthly' ? 30 : 365));

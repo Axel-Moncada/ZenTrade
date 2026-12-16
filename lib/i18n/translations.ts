@@ -554,7 +554,7 @@ const translations = {
       },
       refunds: {
         title: 'Refund Policy',
-        date: 'November 22, 2026',
+        date: 'December 16, 2026',
         subtitle: 'This policy explains our approach to refunds in a transparent manner.',
         sections: [
           {
@@ -569,6 +569,7 @@ const translations = {
             body: [
               'If ZenTrade is not the right fit for you, you can request a refund in writing within 7 calendar days of your first payment. Email support@zen-trader.com with the subject "Refund Request" from the email on your account and tell us why.',
               'Every request is reviewed individually, and ZenTrade decides at its discretion whether to grant a full refund, a partial refund or no refund. We reply within 48 business hours.',
+              'If we refund your payment in full, your subscription is cancelled and your paid plan ends right away. Your account moves to the Free plan and you keep your data.',
               'Requests sent after the 7-day window and renewal charges are not eligible for a refund, except for the cases in section 3.',
             ],
           },

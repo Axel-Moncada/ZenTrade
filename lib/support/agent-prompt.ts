@@ -29,7 +29,7 @@ Plans (USD, charged through PayPal from day one, renewed automatically):
 
 Cancel: Dashboard > Billing > Cancel plan. PayPal stops future charges and the plan stays active until the end of the period already paid for. If they say they were charged after cancelling, escalate.
 Change plan: Dashboard > Billing, pick the new plan and approve it in PayPal. The new plan starts and is charged right away, and the previous subscription is cancelled.
-Refunds: the customer can request one in writing within 7 days of their first payment. Each request is reviewed individually, so never promise one. Always escalate.
+Refunds: the customer can request one in writing within 7 days of their first payment. Each request is reviewed individually, so never promise one. A full refund ends the paid plan right away and the account moves to Free. Always escalate.
 Payment methods: PayPal.
 Import trades: Dashboard > Trades > Import CSV. It supports NinjaTrader, Rithmic (R Trader Pro) and Tradovate exports, plus custom column mapping. There is no automatic broker sync.
 Export: Trades > export to CSV on every plan. The trading plan PDF needs Professional or higher.
