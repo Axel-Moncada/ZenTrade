@@ -43,6 +43,7 @@ export default async function MetricsPage() {
     { count: recentSignups },
     { count: tradesThisWeek },
     { data: botProfiles },
+    { data: trialEmailRows },
   ] = await Promise.all([
     supabaseAdmin.auth.admin.listUsers({ perPage: 1000 }),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }),
@@ -52,6 +53,7 @@ export default async function MetricsPage() {
     supabaseAdmin.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)).eq('is_suspected_bot', false),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)),
     supabaseAdmin.from('profiles').select('id').eq('is_suspected_bot', true),
+    supabaseAdmin.from('trial_emails').select('kind').limit(1000), // T10.1: vacío si falta la migración 035
   ])
 
   // Usuarios reales = sin las cuentas marcadas como bot (no se borran, solo no cuentan)
@@ -61,6 +63,14 @@ export default async function MetricsPage() {
   const activeLastMonth = realUsers.filter(u =>
     u.last_sign_in_at && new Date(u.last_sign_in_at) > new Date(daysAgo(30))
   ).length
+
+  const trialEmailKinds = [
+    { kind: 'e0', label: 'Bienvenida' },
+    { kind: 'e3', label: 'Día 3' },
+    { kind: 'e5', label: 'Quedan 2 días' },
+    { kind: 'e7', label: 'Termina' },
+    { kind: 'e8', label: 'Por qué no siguió' },
+  ].map((k) => ({ ...k, sent: ((trialEmailRows ?? []) as { kind: string }[]).filter((r) => r.kind === k.kind).length }))
 
   // T3.3b: las pruebas de ZenMode (on_trial) no son clientes de pago: van aparte y sin bots
   type SubRow = { user_id: string; plan_key: string; status: string; current_period_end: string | null; variant_id: string | null }
@@ -139,6 +149,20 @@ export default async function MetricsPage() {
               <p className="text-xs text-zen-text-muted mt-1">
                 {totalUsers > 0 ? Math.round((count / totalUsers) * 100) : 0}% del total
               </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Correos de la prueba (T10.1) ──────────────────────────────────── */}
+      <div>
+        <h2 className="text-lg font-semibold text-zen-anti-flash mb-4">Correos de la prueba de ZenMode</h2>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {trialEmailKinds.map((k) => (
+            <div key={k.kind} className="bg-zen-surface/60 border border-zen-forest/30 rounded-xl p-5">
+              <p className="text-xs text-zen-text-muted">{k.label}</p>
+              <p className="text-3xl font-bold text-zen-anti-flash mt-2">{fmt(k.sent)}</p>
+              <p className="text-xs text-zen-text-muted mt-1">enviados</p>
             </div>
           ))}
         </div>

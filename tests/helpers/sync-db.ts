@@ -87,7 +87,7 @@ class Query implements PromiseLike<Result> {
   private params: unknown[] = [];
   private orders: string[] = [];
   private page = "";
-  private write: { kind: "insert" | "update"; rows: Row[]; conflict?: string } | null = null;
+  private write: { kind: "insert" | "update" | "delete"; rows: Row[]; conflict?: string } | null = null;
   private one: "no" | "maybe" | "single" = "no";
 
   constructor(private db: () => PGlite, private table: string) {}
@@ -114,10 +114,12 @@ class Query implements PromiseLike<Result> {
   single() { this.one = "single"; return this; }
   insert(rows: Row | Row[]) { this.write = { kind: "insert", rows: [rows].flat() }; return this; }
   upsert(rows: Row[], opts: { onConflict: string }) { this.write = { kind: "insert", rows, conflict: opts.onConflict }; return this; }
+  delete() { this.write = { kind: "delete", rows: [] }; return this; }
   update(row: Row) { this.write = { kind: "update", rows: [row] }; return this; }
 
   private sql(): string {
     const where = () => (this.filters.length ? ` where ${this.filters.join(" and ")}` : "");
+    if (this.write?.kind === "delete") return `delete from ${this.table}${where()} returning ${this.columns}`;
     if (this.write?.kind === "update") {
       const set = Object.entries(this.write.rows[0]).map(([k, v]) => `${k} = ${this.bind(v)}`).join(", ");
       return `update ${this.table} set ${set}${where()} returning ${this.columns}`;

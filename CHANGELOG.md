@@ -6,6 +6,21 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (11) — Correos durante la prueba de ZenMode (T10.1)
+
+Rama `feat/correos-prueba`.
+
+- 5 correos de Axel, en texto simple: al empezar, día 3 (cambia si ya hay trades), 2 días antes, al terminar y una pregunta al día siguiente. El primero sale al confirmar el email; el resto, en el cron diario `send-scheduled-emails`.
+- Cada uno sale una sola vez (`supabase/035_trial_emails.sql`). Se cortan si la persona paga. No reciben nada las reactivadas ni las marcadas como bot; las bajas no reciben los 3 promocionales.
+- Los promocionales llevan dirección postal y baja en un clic. Sin `COMPANY_POSTAL_ADDRESS` no salen.
+- Remitente y respuestas: `info@zen-trader.com` (decisión de Axel; la spec decía `axel@`).
+- Los referidos con 30 días reciben la misma secuencia, contada desde el final.
+- Conteo por tipo en `/dashboard/admin/metrics`.
+- Archivos: `lib/trial/trial-email-copy.ts` (textos y calendario), `lib/trial/trial-emails.ts` (envío). 13 tests nuevos.
+- **Pendiente (👤):** aplicar la 035; mientras no exista la tabla, no sale ningún correo.
+
+---
+
 ## 2026-12-16 (10) — Primeros 10 pagos: reactivación de usuarios (T10.2)
 
 Rama `feat/reactivacion-usuarios`. Spec: `TAREAS-PRIMEROS-10-PAGOS-2026-12-16.md`. Meta: 10 suscripciones pagas; el resto de bloques se congela 4 semanas.

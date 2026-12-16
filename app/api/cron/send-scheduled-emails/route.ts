@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { sendBroadcast } from '@/lib/resend/send-broadcast';
 import { sendSyncTrialReminders } from '@/lib/sync/trial-reminder';
+import { sendDueTrialEmails } from '@/lib/trial/trial-emails';
 
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get('authorization');
@@ -10,6 +11,7 @@ export async function GET(req: NextRequest) {
   }
 
   const syncReminders = await sendSyncTrialReminders();
+  const trialEmails = await sendDueTrialEmails();
   const now = new Date().toISOString();
 
   const { data: pending, error } = await supabaseAdmin
@@ -19,7 +21,7 @@ export async function GET(req: NextRequest) {
     .lte('scheduled_at', now);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  if (!pending?.length) return NextResponse.json({ sent: 0, syncReminders });
+  if (!pending?.length) return NextResponse.json({ sent: 0, syncReminders, trialEmails });
 
   let totalSent = 0;
 
@@ -47,5 +49,5 @@ export async function GET(req: NextRequest) {
     console.log(`[send-scheduled] "${email.subject_es}" → ${result.sent} enviados`);
   }
 
-  return NextResponse.json({ sent: totalSent, emails: pending.length, syncReminders });
+  return NextResponse.json({ sent: totalSent, emails: pending.length, syncReminders, trialEmails });
 }
