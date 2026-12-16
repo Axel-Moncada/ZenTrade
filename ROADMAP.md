@@ -34,10 +34,14 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [x] 👤 Activar Bloque A: migración 031, eventos de reembolso en PayPal y merge (2026-12-16)
 - [ ] 👤 Prueba real de afiliados con un link `test` (registro con y sin cookie)
 - [x] Cancelación: acceso hasta el final del período pagado y éxito solo si PayPal lo confirma (2026-12-16, rama `fix/cancelacion-de-planes`)
-- [ ] 👤 Aplicar `supabase/032_cancelled_access.sql` **antes** del merge y revisar en PayPal las cancelaciones anteriores
+- [x] Aplicar `supabase/032_cancelled_access.sql` y revisar las cancelaciones anteriores (16 dic: no había ninguna)
+- [ ] 👤 Aplicar `supabase/033_broker_sync.sql` **antes** del merge del PR A de auto-sync
 - [x] Un reembolso completo termina el plan y cancela la suscripción (2026-12-16, rama `feat/reembolso-corta-acceso`)
 - [ ] Bloque A, segunda entrega: pagos manuales (A5) y panel del afiliado (A6)
-- [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`), después del Bloque A
+- [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`)
+  - [x] PR A: backend (en revisión)
+  - [ ] PR B: Add-On de NinjaScript (👤 probar en Sim101 y en una evaluación Rithmic)
+  - [ ] PR C: `/dashboard/integrations`, badge NT8 y avisos de la prueba de 14 días
 - [x] Checkout de PayPal, soporte y errores de la API en inglés (2026-12-16)
 - [x] `/cookies` y `/privacy` declaran GA4, Google Ads y los proveedores de IA (2026-12-16)
 - [ ] Bloque 3b — presets de firma con reglas verificadas (T3.2) y siguiente paso guiado tras crear la cuenta (T3.3)

@@ -6,6 +6,22 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (6) — Auto-sync con NinjaTrader 8: backend (PR A)
+
+Rama `feat/sync-backend`. Spec: `TAREAS-SYNC-NINJATRADER-2026-12-16.md` (TA.1 a TA.6). Aún no hay pantalla ni Add-On.
+
+- `supabase/033_broker_sync.sql`: `sync_tokens`, `external_account_links`, `broker_executions`; en `trades`: `source`, `external_ref`, `entry_price`, `exit_price`, `commission`; `profiles.sync_trial_started_at`. Las tablas nuevas solo las usa el servidor. No cambia políticas RLS existentes.
+- `POST /api/sync/executions` y `GET /api/sync/ping` (token `zt_live_…`, 60 peticiones/min); `/api/sync/tokens` y `/api/sync/accounts` para la futura pantalla.
+- `lib/sync/build-trades.ts`: un trade = flat → flat por contrato, con parciales y reversals. El resultado es neto de comisiones y usa el valor por punto que informa la plataforma.
+- Planes (`lib/sync/rules.ts`): Free y Starter 14 días desde la primera ejecución y 1 cuenta; Professional 3 cuentas; ZenMode sin límite. Al vencer la prueba, las ejecuciones se guardan y se convierten al activar Professional o ZenMode.
+- En un trade sincronizado no se editan resultado, tamaño, lado, instrumento, fecha ni horas (API y trigger en la base). Notas, emociones, plan, motivo de salida y capturas sí.
+- **Cambios frente a la spec, aprobados por Axel:** borrar un trade lo elimina de verdad y conserva sus ejecuciones (sin `deleted_at`); Starter tiene la misma prueba que Free.
+- Dependencia de desarrollo nueva: `@electric-sql/pglite`, para probar la migración en un Postgres en memoria. 26 tests nuevos (174 en total).
+- **Pendiente (👤):** aplicar la 033 **antes** del merge. Sin ella, editar un trade falla.
+- **Por verificar en el PR B con NinjaTrader real:** el signo de `Execution.Position` y si `Commission` ya incluye `Fee`.
+
+---
+
 ## 2026-12-16 (5) — Un reembolso completo termina el plan
 
 Rama `feat/reembolso-corta-acceso`. Aprobado por Axel.

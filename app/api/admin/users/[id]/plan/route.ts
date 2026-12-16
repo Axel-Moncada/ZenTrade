@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/admin'
+import { releaseHeldTrades } from '@/lib/sync/sync-user'
 import { z } from 'zod'
 
 function isAdmin(email: string): boolean {
@@ -87,6 +88,7 @@ export async function POST(
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   }
 
+  releaseHeldTrades(targetUserId)
   return NextResponse.json({
     success: true,
     plan_key,
