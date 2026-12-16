@@ -14,7 +14,7 @@ Rama `fix/retiros-y-burbuja-chat`. Sin migraciones.
 - **ZenCoach:** burbuja junto al botón y etiqueta fija debajo. Con ZenMode: "What's costing you money?". En la prueba de 5 min: "Stuck on your evaluation?", porque esa prueba no lee los trades. Se oculta al cerrarla o abrir el chat, en móvil, durante el tour y en Live Session.
 - **Auto-sync, primera prueba real:** 26 ejecuciones de 2 cuentas de Apex coinciden con NinjaTrader.
 - **Decisiones de Axel:** solo mercado EE.UU.; sin presets fijos de firmas (T3.2), en su lugar llenar la cuenta con IA desde una captura; contactar afiliados y A5/A6, después de Navidad.
-- **Pendiente de decidir:** un retiro solo se puede registrar si el saldo supera el 130 % del inicial (`initial_balance * 1.30`).
+- **Registrar un retiro:** se quitó el requisito del 130 % del saldo inicial; el tope es la ganancia de la cuenta (`lib/withdrawals/rules.ts`). La consistencia ahora avisa, no bloquea. La API valida con Zod y los textos dicen "Record payout": ZenTrade anota el retiro, no lo solicita. 5 tests nuevos (186).
 
 ---
 

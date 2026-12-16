@@ -1,6 +1,7 @@
 'use client'
 
 import { Account } from '@/types/accounts'
+import { maxWithdrawal } from '@/lib/withdrawals/rules'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -28,7 +29,8 @@ export function WithdrawalAccountCard({ account, onWithdraw, consistencyData }: 
   const maxAllowedBiggestWin = (consistencyData?.netProfit ?? 0) * CONSISTENCY_THRESHOLD
   const meetsRule = consistencyData ? consistencyData.passesConsistency : false
   const hasTrades = consistencyData && consistencyData.netProfit > 0
-  const availableToWithdraw = meetsRule && totalProfit > 0 ? totalProfit : 0
+  const availableToWithdraw = maxWithdrawal(account)
+  const canRecord = availableToWithdraw > 0
 
   if (account.account_type !== 'live') return null
 
@@ -108,14 +110,14 @@ export function WithdrawalAccountCard({ account, onWithdraw, consistencyData }: 
         </div>
 
         {/* Disponible para retirar */}
-        <div className={`p-4 rounded-lg border ${meetsRule && availableToWithdraw > 0 ? 'bg-zen-caribbean-green/10 border-zen-caribbean-green/30' : 'bg-zen-rich-black/40 border-zen-forest/30'}`}>
-          <p className="text-xs text-zen-anti-flash/50 mb-1">{"Available for Payout"}</p>
-          <p className={`text-2xl font-bold ${meetsRule && availableToWithdraw > 0 ? 'text-zen-caribbean-green' : 'text-zen-anti-flash/40'}`}>
+        <div className={`p-4 rounded-lg border ${canRecord ? 'bg-zen-caribbean-green/10 border-zen-caribbean-green/30' : 'bg-zen-rich-black/40 border-zen-forest/30'}`}>
+          <p className="text-xs text-zen-anti-flash/50 mb-1">{"Profit available"}</p>
+          <p className={`text-2xl font-bold ${canRecord ? 'text-zen-caribbean-green' : 'text-zen-anti-flash/40'}`}>
             ${availableToWithdraw.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
           {!meetsRule && hasTrades && (
             <p className="text-xs text-zen-danger/70 mt-1">
-              {`Your biggest trade is over ${account.consistency_percent ?? 30}% of net profit`}
+              {`Your biggest trade is over ${account.consistency_percent ?? 30}% of net profit. Your firm may hold this payout.`}
             </p>
           )}
         </div>
@@ -123,15 +125,15 @@ export function WithdrawalAccountCard({ account, onWithdraw, consistencyData }: 
         {/* Botón */}
         <Button
           onClick={() => onWithdraw(account)}
-          disabled={!meetsRule || availableToWithdraw <= 0}
+          disabled={!canRecord}
           className={`w-full gap-2 font-semibold ${
-            meetsRule && availableToWithdraw > 0
+            canRecord
               ? 'bg-zen-caribbean-green hover:bg-zen-mountain-meadow text-zen-rich-black'
               : 'bg-zen-forest/30 hover:bg-zen-forest/40 text-zen-anti-flash/50 border border-zen-forest/40 cursor-not-allowed'
           }`}
         >
           <ArrowDownToLine className="h-4 w-4" />
-          {meetsRule && availableToWithdraw > 0 ? 'Request Payout' : 'Not available'}
+          {canRecord ? 'Record payout' : 'No profit yet'}
         </Button>
       </div>
     </Card>
