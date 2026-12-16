@@ -59,11 +59,7 @@ Al terminar una sesión que cambie código, estrategia o contenido:
 4. No implementes features que no estén en el `ROADMAP.md` sin acordarlo antes.
 5. Actualiza `CHANGELOG.md` y `ROADMAP.md` (ver la regla de documentación arriba).
 
-## Tema visual (Dark/Light Mode)
-- Dark mode es el **default**: no modifiques los estilos existentes de dark mode.
-- Light mode es una capa adicional que se activa con la clase `.light-mode` en `<html>` (overrides en `app/globals.css`).
-- Usa las clases `zen-*` (`bg-zen-surface`, `text-zen-anti-flash`, `zen-caribbean-green`, etc.); ya tienen su mapeo a light mode.
-- El switch Dark/Light está en el sidebar del layout privado. La preferencia se guarda en `localStorage` con la key `zentrade-theme`.
-- Transición suave: `transition-colors duration-300` en el root layout.
-- Solo aplica dentro de la zona autenticada: no toques las páginas públicas ni las de auth.
-- Light mode: moderno, colorido y profesional para trading (no genérico).
+## Tema visual (solo dark mode)
+- Desde 2026-12-16 ZenTrade es **solo dark mode** (decisión del fundador). No hay interruptor ni preferencia guardada: no agregues estilos ni opciones de light mode.
+- Usa las clases `zen-*` (`bg-zen-surface`, `text-zen-anti-flash`, `zen-caribbean-green`, etc.).
+- Las reglas `.light-mode` de `app/globals.css` quedaron sin uso; nada aplica esa clase.

@@ -6,6 +6,14 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (3) — Solo dark mode
+
+Rama `feat/solo-dark-mode`.
+
+- Solo dark mode (decisión de Axel): se quitó el interruptor del menú (escritorio y móvil) y el script que aplicaba el tema guardado. Las reglas `.light-mode` de `globals.css` quedan sin uso.
+
+---
+
 ## 2026-12-16 (2) — Checkout, soporte y errores en inglés; política de cookies corregida
 
 Rama `fix/english-checkout-y-cookies`. Aprobado por Axel ("todo en inglés, solo público gringo").

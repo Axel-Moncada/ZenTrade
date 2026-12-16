@@ -91,13 +91,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* Inline script runs before hydration to apply saved theme without flash */}
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('zentrade-theme');if(t==='light')document.documentElement.classList.add('light-mode');}catch(e){}})();`,
-          }}
-        />
         {/* llms.txt — descubrimiento para LLMs (ChatGPT, Claude, Perplexity, Gemini) */}
         <link rel="llms-txt" href="/llms.txt" />
       </head>
