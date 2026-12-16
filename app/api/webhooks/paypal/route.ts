@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { verifyWebhookSignature } from '@/lib/paypal/client';
+import { getSubscription, verifyWebhookSignature } from '@/lib/paypal/client';
 import type { PayPalWebhookEvent } from '@/lib/paypal/client';
 import { activatePayPalSubscription } from '@/lib/paypal/activate-subscription';
 import { recordCommission, voidCommission } from '@/lib/affiliates/commissions';
@@ -111,7 +111,7 @@ async function handlePaymentCompleted(resource: Record<string, unknown>) {
 
   const { data: sub } = await supabaseAdmin
     .from('subscriptions')
-    .select('id, billing_interval')
+    .select('id, status, billing_interval')
     .eq('processor_subscription_id', billingAgreementId)
     .maybeSingle();
 
@@ -119,6 +119,10 @@ async function handlePaymentCompleted(resource: Record<string, unknown>) {
     console.warn('[paypal-webhook] suscripción no encontrada para:', billingAgreementId);
     return;
   }
+
+  // PayPal puede reenviar un pago viejo después de cancelar: solo se reactiva si PayPal sigue cobrando.
+  // Si la consulta falla, la excepción devuelve 500 y PayPal reintenta.
+  if (sub.status === 'cancelled' && (await getSubscription(billingAgreementId)).status !== 'ACTIVE') return;
 
   const newEnd = new Date();
   newEnd.setDate(newEnd.getDate() + (sub.billing_interval === 'monthly' ? 30 : 365));

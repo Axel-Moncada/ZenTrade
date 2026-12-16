@@ -36,11 +36,11 @@ export async function POST(
 
   const { plan_key } = parsed.data
 
-  // Si se restablece a free, cancelar el override manual
+  // Si se restablece a free, el override termina ya ('cancelled' conservaría el acceso)
   if (plan_key === 'free') {
     await supabaseAdmin
       .from('subscriptions')
-      .update({ status: 'cancelled', updated_at: new Date().toISOString() })
+      .update({ status: 'expired', updated_at: new Date().toISOString() })
       .eq('user_id', targetUserId)
       .eq('variant_id', 'manual_override')
     return NextResponse.json({ success: true, plan_key: 'free' })

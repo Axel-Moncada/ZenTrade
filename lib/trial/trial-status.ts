@@ -4,9 +4,15 @@
 
 export const TRIAL_ID_PREFIX = "trial-zenmode-";
 
-/** Una fila 'on_trial' cuyo período ya terminó no da acceso, aunque el cron aún no la expire. */
+/** Estados que pueden dar acceso a un plan. Siempre se filtran además con isLiveSubscription. */
+export const ACCESS_STATUSES = ["active", "on_trial", "cancelled"] as const;
+
+/**
+ * 'on_trial' y 'cancelled' dan acceso solo hasta current_period_end: quien cancela conserva
+ * lo que ya pagó. La misma regla está en enforce_account_limit (supabase/032).
+ */
 export function isLiveSubscription(row: { status: string; current_period_end: string | null }): boolean {
-  if (row.status !== "on_trial") return true;
+  if (row.status !== "on_trial" && row.status !== "cancelled") return true;
   return !!row.current_period_end && new Date(row.current_period_end).getTime() > Date.now();
 }
 

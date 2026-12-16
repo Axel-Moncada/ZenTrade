@@ -120,11 +120,11 @@ async function getRecipients(audience: 'all' | 'zenmode' | 'paying'): Promise<Re
       });
     }
   } else {
-    // ZenMode: solo plan zenmode activo · Paying: cualquier suscripción de pago activa
+    // ZenMode: solo plan zenmode vigente · Paying: cualquier plan de pago vigente (incluye cancelados con período pagado)
     let subsQuery = supabaseAdmin
       .from('subscriptions')
       .select('user_id')
-      .eq('status', 'active');
+      .or(`status.eq.active,and(status.eq.cancelled,current_period_end.gt.${new Date().toISOString()})`);
     subsQuery = audience === 'zenmode'
       ? subsQuery.eq('plan_key', 'zenmode')
       : subsQuery.in('plan_key', ['starter', 'pro', 'zenmode']);

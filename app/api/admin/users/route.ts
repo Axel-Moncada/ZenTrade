@@ -1,3 +1,4 @@
+import { ACCESS_STATUSES, isLiveSubscription } from '@/lib/trial/trial-status'
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/admin'
@@ -29,7 +30,7 @@ export async function GET() {
   const { data: subscriptions } = await supabaseAdmin
     .from('subscriptions')
     .select('user_id, plan_key, status, current_period_end, variant_id')
-    .in('status', ['active', 'on_trial'])
+    .in('status', ACCESS_STATUSES)
 
   // Conteo de trades por usuario
   const { data: trades } = await supabaseAdmin
@@ -43,7 +44,7 @@ export async function GET() {
 
   // Mapa suscripción de mayor jerarquía por usuario
   const subsByUser = new Map<string, { plan_key: string; status: string; current_period_end: string | null; variant_id: string | null }>()
-  for (const sub of subscriptions ?? []) {
+  for (const sub of (subscriptions ?? []).filter(isLiveSubscription)) {
     const existing = subsByUser.get(sub.user_id)
     const subPriority = PLAN_PRIORITY[sub.plan_key as PlanKey] ?? 0
     const existingPriority = existing ? (PLAN_PRIORITY[existing.plan_key as PlanKey] ?? 0) : -1

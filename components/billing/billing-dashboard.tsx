@@ -61,11 +61,15 @@ const COPY = {
     portalUnavailable: 'Portal unavailable',
     portalUnavailableDesc: 'Contact support to manage your subscription.',
     cancelledToast: 'Subscription cancelled',
-    cancelledToastDesc: 'Your plan stays active until the end of the billing period.',
+    cancelledToastDesc: (date: string) => `You won't be charged again. Your plan stays active until ${date}.`,
+    cancelledNoPeriod: "You won't be charged again. You're now on the Free plan and keep all your data.",
+    accessEnds: 'Access until',
+    cancelledNote: "You won't be charged again. After this date you move to the Free plan and keep all your data. If you subscribe again, the new period starts and is charged that day.",
+    partnerNote: "ZenMode is free while you're an active partner.",
     cancelError: 'Could not cancel',
     cancelErrorDesc: 'Please try again or contact support.',
     cancelTitle: 'Cancel your subscription?',
-    cancelBody: 'Your plan stays active until the end of the current billing period. After that you will move to the Free plan and lose access to premium features.',
+    cancelBody: 'PayPal will stop future charges. You keep your plan until the end of the period you already paid for. After that you will move to the Free plan and lose access to premium features.',
     keep: 'Keep subscription',
     cancelling: 'Cancelling...',
     confirmCancel: 'Yes, cancel',
@@ -101,7 +105,8 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
   const [showSuccess, setShowSuccess] = useState(successParam === 'true');
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [cancelling, setCancelling] = useState(false);
-  const [cancelled, setCancelled] = useState(false);
+  // Cancelado en esta visita: hasta cuándo dura el acceso
+  const [cancelledUntil, setCancelledUntil] = useState<string | null | undefined>(undefined);
 
   const [confirmingPayment, setConfirmingPayment] = useState(false);
   const confirmStarted = useRef(false);
@@ -157,10 +162,16 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
     }
   }, [successParam, canceledParam]);
 
-  const activeSub = cancelled ? null : subscription;
+  let activeSub = subscription;
+  if (subscription && cancelledUntil !== undefined) {
+    const stillPaid = !!cancelledUntil && new Date(cancelledUntil).getTime() > Date.now();
+    activeSub = stillPaid ? { ...subscription, status: 'cancelled', current_period_end: cancelledUntil } : null;
+  }
+  const isCancelled = activeSub?.status === 'cancelled';
   // T3.3b: la prueba de ZenMode no es un plan pagado: se puede comprar cualquier plan y no hay cobro
   const isTrial = activeSub?.status === 'on_trial';
-  const paidSub = isTrial ? null : activeSub;
+  // Un plan cancelado tampoco cuenta: así se puede volver a comprar el mismo
+  const paidSub = isTrial || isCancelled ? null : activeSub;
   const activePlanSlug = paidSub?.plan_key ?? null;
   const statusInfo = activeSub
     ? (STATUS_MAP[activeSub.status] ?? { label: { en: activeSub.status }, className: 'text-stone-400' })
@@ -212,12 +223,14 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
     setCancelling(true);
     try {
       const res = await fetch('/api/billing/cancel', { method: 'POST' });
-      const data = await res.json() as { success?: boolean; error?: string };
+      const data = await res.json() as { success?: boolean; error?: string; ends_at?: string | null };
       if (!res.ok) throw new Error(data.error ?? c.unknownError);
-      setCancelled(true);
+      const endsAt = data.ends_at ?? null;
+      const stillPaid = !!endsAt && new Date(endsAt).getTime() > Date.now();
+      setCancelledUntil(endsAt);
       setShowCancelDialog(false);
       toast.success(c.cancelledToast, {
-        description: c.cancelledToastDesc,
+        description: stillPaid ? c.cancelledToastDesc(format(new Date(endsAt), c.dateFormat, { locale: enUS })) : c.cancelledNoPeriod,
       });
     } catch (err) {
       toast.error(c.cancelError, {
@@ -313,6 +326,10 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
             <div className="flex flex-wrap gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
               {isTrial ? (
                 <span>{c.trialNoCharge}</span>
+              ) : isCancelled ? (
+                <span>{c.cancelledNote}</span>
+              ) : activeSub.is_partner ? (
+                <span>{c.partnerNote}</span>
               ) : (
               <span>
                 {c.cycle}: {activeSub.billing_interval === 'monthly' ? c.monthly : c.annual}
@@ -321,7 +338,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
               {activeSub.current_period_end && (
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  {isTrial ? c.trialEnds : c.nextCharge}:{' '}
+                  {isTrial ? c.trialEnds : isCancelled ? c.accessEnds : c.nextCharge}:{' '}
                   {format(new Date(activeSub.current_period_end), c.dateFormat, { locale: enUS })}
                 </span>
               )}
@@ -346,7 +363,7 @@ export default function BillingDashboard({ plans, subscription, successParam, ca
                 {c.manageBilling}
               </Button>
             )}
-            {!isTrial && (
+            {!isTrial && !isCancelled && !activeSub.is_partner && (
             <Button
               onClick={() => setShowCancelDialog(true)}
               variant="ghost"

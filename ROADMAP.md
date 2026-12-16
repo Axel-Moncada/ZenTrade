@@ -33,7 +33,9 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [x] Bloque A, primera entrega — afiliados: link `?ref=`, 30 días de ZenMode, comisiones y `/partners` (2026-12-16, rama `feat/bloque-a-afiliados`)
 - [x] 👤 Activar Bloque A: migración 031, eventos de reembolso en PayPal y merge (2026-12-16)
 - [ ] 👤 Prueba real de afiliados con un link `test` (registro con y sin cookie)
-- [ ] 🔴 Cancelación: mantener el acceso hasta el final del período pagado y no responder éxito si PayPal falla (`/api/billing/cancel`, `getUserPlan`, `usePlan`)
+- [x] Cancelación: acceso hasta el final del período pagado y éxito solo si PayPal lo confirma (2026-12-16, rama `fix/cancelacion-de-planes`)
+- [ ] 👤 Aplicar `supabase/032_cancelled_access.sql` **antes** del merge y revisar en PayPal las cancelaciones anteriores
+- [ ] Decidir si un reembolso completo corta el acceso de inmediato
 - [ ] Bloque A, segunda entrega: pagos manuales (A5) y panel del afiliado (A6)
 - [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`), después del Bloque A
 - [x] Checkout de PayPal, soporte y errores de la API en inglés (2026-12-16)

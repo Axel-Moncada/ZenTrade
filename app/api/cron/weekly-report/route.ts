@@ -1,3 +1,4 @@
+import { ACCESS_STATUSES, isLiveSubscription } from "@/lib/trial/trial-status";
 import { NextResponse } from "next/server";
 import { render } from "@react-email/render";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -7,7 +8,6 @@ import { WeeklyReportEmail } from "@/lib/resend/emails/weekly-report-email";
 import { resend, FROM_EMAIL } from "@/lib/resend/client";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://zen-trader.com";
-const ACTIVE_PLAN_STATUSES = ["active", "on_trial"];
 
 /**
  * GET /api/cron/weekly-report
@@ -48,13 +48,13 @@ export async function GET(request: Request) {
 
   const { data: subscriptions } = await supabaseAdmin
     .from("subscriptions")
-    .select("user_id, plan_key, status")
+    .select("user_id, plan_key, status, current_period_end")
     .in("user_id", userIds)
-    .in("status", ACTIVE_PLAN_STATUSES);
+    .in("status", ACCESS_STATUSES);
 
   // Mapa user_id → plan_key
   const userPlanMap = new Map<string, string>();
-  for (const sub of subscriptions ?? []) {
+  for (const sub of (subscriptions ?? []).filter(isLiveSubscription)) {
     userPlanMap.set(sub.user_id, sub.plan_key);
   }
 

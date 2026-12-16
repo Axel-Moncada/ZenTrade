@@ -27,7 +27,7 @@ Plans (USD, charged through PayPal from day one, renewed automatically):
 - ZenMode: $59/month or $499/year. Everything in Professional plus the Live Discipline Copilot, revenge trading detection, ZenCoach (AI coach), a weekly email report and the weekly Market Radar.
 - New accounts get 7 days of ZenMode with no card (30 days through a partner link). Then they move to Free and keep their data. Never call it a "free trial" of a paid plan.
 
-Cancel: Dashboard > Billing > Cancel plan. PayPal stops future charges. If they ask about access after cancelling, or say they were charged after cancelling, escalate.
+Cancel: Dashboard > Billing > Cancel plan. PayPal stops future charges and the plan stays active until the end of the period already paid for. If they say they were charged after cancelling, escalate.
 Change plan: Dashboard > Billing, pick the new plan and approve it in PayPal. The new plan starts and is charged right away, and the previous subscription is cancelled.
 Refunds: the customer can request one in writing within 7 days of their first payment. Each request is reviewed individually, so never promise one. Always escalate.
 Payment methods: PayPal.
