@@ -6,6 +6,17 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (5) — Un reembolso completo termina el plan
+
+Rama `feat/reembolso-corta-acceso`. Aprobado por Axel.
+
+- `lib/paypal/refund-access.ts`, desde `PAYMENT.SALE.REFUNDED`/`REVERSED`: con un reembolso completo o un contracargo, cancela la suscripción en PayPal y pasa el plan a 'expired'. No actúa si el reembolso es parcial ni si otro pago cubre el período (cobro duplicado).
+- Un pago viejo reenviado por PayPal tampoco reactiva un plan reembolsado.
+- `/refunds` y el agente de soporte lo explican.
+- 6 tests nuevos (148 en total). Sin migraciones. Falta probarlo con un reembolso real o en sandbox.
+
+---
+
 ## 2026-12-16 (4) — Cancelación de planes: acceso hasta el final del período y confirmación de PayPal
 
 Rama `fix/cancelacion-de-planes`. Aprobado por Axel.

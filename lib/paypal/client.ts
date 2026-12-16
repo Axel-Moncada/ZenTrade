@@ -162,6 +162,47 @@ export async function cancelSubscription(subscriptionId: string): Promise<void> 
   }
 }
 
+// ── Pagos y reembolsos ────────────────────────────────────────────────────────
+
+export interface PayPalSale {
+  id: string;
+  /** completed | partially_refunded | refunded | pending | denied */
+  state: string;
+  billing_agreement_id?: string;
+}
+
+/** null si el ID no es una venta (p. ej. es el ID de un reembolso). */
+export async function getSale(saleId: string): Promise<PayPalSale | null> {
+  const token = await getAccessToken();
+  const res = await fetch(`${getApiBase()}/v1/payments/sale/${encodeURIComponent(saleId)}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`PayPal getSale error: ${res.status}`);
+  return res.json() as Promise<PayPalSale>;
+}
+
+export interface PayPalSubscriptionPayment {
+  id: string;
+  /** COMPLETED | PARTIALLY_REFUNDED | REFUNDED | DECLINED | PENDING */
+  status: string;
+}
+
+export async function listSubscriptionPayments(
+  subscriptionId: string,
+  from: Date,
+  to: Date
+): Promise<PayPalSubscriptionPayment[]> {
+  const token = await getAccessToken();
+  const query = new URLSearchParams({ start_time: from.toISOString(), end_time: to.toISOString() });
+  const res = await fetch(`${getApiBase()}/v1/billing/subscriptions/${subscriptionId}/transactions?${query}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`PayPal listSubscriptionPayments error: ${res.status}`);
+  const data = await res.json() as { transactions?: PayPalSubscriptionPayment[] };
+  return data.transactions ?? [];
+}
+
 // ── Webhook verification ──────────────────────────────────────────────────────
 
 export interface PayPalWebhookEvent {
