@@ -18,7 +18,7 @@ export async function GET(
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'No autenticado' },
+        { error: 'Unauthorized' },
         { status: 401 }
       );
     }
@@ -65,7 +65,7 @@ export async function PATCH(
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'No autenticado' },
+        { error: 'Unauthorized' },
         { status: 401 }
       );
     }
@@ -125,7 +125,7 @@ export async function DELETE(
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'No autenticado' },
+        { error: 'Unauthorized' },
         { status: 401 }
       );
     }
@@ -148,7 +148,7 @@ export async function DELETE(
       );
     }
 
-    return NextResponse.json({ message: 'Trade eliminado correctamente' });
+    return NextResponse.json({ message: 'Trade deleted' });
   } catch (error) {
     console.error('Unexpected error in DELETE /api/trades/[id]:', error);
     return NextResponse.json(

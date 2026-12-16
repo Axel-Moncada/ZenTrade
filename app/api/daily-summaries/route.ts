@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
 
     if (!accountId) {
       return NextResponse.json(
-        { error: "account_id es requerido" },
+        { error: "account_id is required" },
         { status: 400 }
       );
     }
@@ -98,7 +98,7 @@ export async function PATCH(request: NextRequest) {
 
     if (!account_id || !summary_date) {
       return NextResponse.json(
-        { error: "account_id y summary_date son requeridos" },
+        { error: "account_id and summary_date are required" },
         { status: 400 }
       );
     }

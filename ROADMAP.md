@@ -31,11 +31,13 @@ Detalle de cada cambio: [`CHANGELOG.md`](CHANGELOG.md)
 - [x] Bloque 3a — activación (2026-12-14, rama `feat/bloque-3-activacion`): T3.1 ya estaba (dashboard en inglés), T3.3a import CSV en Free/Starter con 30 trades/mes en servidor, T3.3b 7 días de ZenMode al registrarse (una vez por email)
 - [x] 👤 Activar Bloque 3a: migración 030 (aplicada el 2026-12-16, dos días después del merge)
 - [x] Bloque A, primera entrega — afiliados: link `?ref=`, 30 días de ZenMode, comisiones y `/partners` (2026-12-16, rama `feat/bloque-a-afiliados`)
-- [ ] 👤 Activar Bloque A: aplicar `supabase/031_affiliates_v2.sql` **antes** del merge, agregar `PAYMENT.SALE.REFUNDED` y `PAYMENT.SALE.REVERSED` al webhook de PayPal y probar
+- [x] 👤 Activar Bloque A: migración 031, eventos de reembolso en PayPal y merge (2026-12-16)
+- [ ] 👤 Prueba real de afiliados con un link `test` (registro con y sin cookie)
+- [ ] 🔴 Cancelación: mantener el acceso hasta el final del período pagado y no responder éxito si PayPal falla (`/api/billing/cancel`, `getUserPlan`, `usePlan`)
 - [ ] Bloque A, segunda entrega: pagos manuales (A5) y panel del afiliado (A6)
 - [ ] Auto-sync con NinjaTrader 8 (`PROYECTO GENERAL/TAREAS-SYNC-NINJATRADER-2026-12-16.md`), después del Bloque A
-- [ ] Checkout de PayPal en inglés: `locale` es `es-CO` en `lib/paypal/client.ts`
-- [ ] Corregir `/cookies`: niega el uso de cookies de publicidad, pero hay GA4 y Google Ads
+- [x] Checkout de PayPal, soporte y errores de la API en inglés (2026-12-16)
+- [x] `/cookies` y `/privacy` declaran GA4, Google Ads y los proveedores de IA (2026-12-16)
 - [ ] Bloque 3b — presets de firma con reglas verificadas (T3.2) y siguiente paso guiado tras crear la cuenta (T3.3)
 - [ ] Bloque 4 — hubs de firma con reglas verificadas, Organization/Person schema, copy de la home
 - [ ] **Congelado:** no publicar posts nuevos hasta que más del 50 % del sitemap esté indexado

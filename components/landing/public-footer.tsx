@@ -148,7 +148,7 @@ export default function PublicFooter() {
               href="https://x.com/ZenTrader_IA"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="ZenTrade en X (Twitter)"
+              aria-label="ZenTrade on X (Twitter)"
               className="text-zen-text-muted hover:text-zen-caribbean-green transition-colors"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

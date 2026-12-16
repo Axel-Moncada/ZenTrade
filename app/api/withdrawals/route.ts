@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     // Validaciones
     if (!account_id || !amount || !withdrawal_date) {
       return NextResponse.json({ 
-        error: 'Campos requeridos: account_id, amount, withdrawal_date' 
+        error: 'Account, amount and withdrawal date are required' 
       }, { status: 400 })
     }
 
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ 
       success: true, 
       withdrawal,
-      message: 'Retiro procesado exitosamente'
+      message: 'Withdrawal recorded'
     })
   } catch (error) {
     console.error('Error creating withdrawal:', error)

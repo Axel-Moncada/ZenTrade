@@ -487,7 +487,7 @@ const translations = {
       },
       privacy: {
         title: 'Privacy Policy',
-        date: 'March 1, 2026',
+        date: 'December 16, 2026',
         subtitle: 'At ZenTrade we are committed to protecting your privacy. This policy explains what data we collect, how we use it and what your rights are under GDPR and applicable laws.',
         sections: [
           {
@@ -503,13 +503,14 @@ const translations = {
               'Trading data: trade records, metrics, journal notes and account configurations you voluntarily enter into the platform.',
               'Billing data: managed directly by PayPal. ZenTrade does not store credit card data or banking information.',
               'Technical data: IP address, browser type, operating system and access logs, collected automatically for security and diagnostics.',
+              'Visit and referral data: the ad, campaign, website or partner link that brought you here, the first page you opened, your country and your browser language. If you create an account, we save it with your profile.',
             ],
           },
           {
             heading: '3. How We Use Your Data',
             body: [
               'We use your data to: provide and maintain the Service; manage your account and subscription; send transactional communications (payment confirmations, account notices, support); improve the platform and fix bugs; and comply with legal and regulatory obligations.',
-              'We do not sell your personal data to third parties or use it for third-party advertising.',
+              'We do not sell your personal data for money. We use Google Analytics and Google Ads to see which ads and pages lead to sign-ups and purchases, which means Google receives usage data as described in our Cookie Policy.',
             ],
           },
           {
@@ -518,6 +519,9 @@ const translations = {
               'Supabase (supabase.com): database and authentication provider. Your data is stored on Supabase servers. See their privacy policy at supabase.com/privacy.',
               'PayPal (paypal.com): payment processing and subscription management. They independently manage payment data. See their policy at paypal.com/privacy.',
               'Resend (resend.com): transactional email delivery service. They only receive your email address and the content of messages we send you. See their policy at resend.com/privacy.',
+              'Google (google.com): Google Analytics and Google Ads measurement, sign-in with Google if you choose it, and Gemini, the AI model behind ZenCoach and our AI reports. When you use those AI features, the trading data needed to answer is sent to Gemini. See their policy at policies.google.com/privacy.',
+              'Anthropic (anthropic.com): AI that may help answer emails you send to support. See their policy at anthropic.com/legal/privacy.',
+              'Cloudflare (cloudflare.com): Turnstile, which protects our sign-up and login forms from bots. See their policy at cloudflare.com/privacypolicy.',
               'Vercel (vercel.com): application hosting and deployment infrastructure. They may process access logs and performance metrics. See their policy at vercel.com/legal/privacy-policy.',
             ],
           },
@@ -595,7 +599,7 @@ const translations = {
       },
       cookies: {
         title: 'Cookie Policy',
-        date: 'March 1, 2026',
+        date: 'December 16, 2026',
         subtitle: 'This policy explains how ZenTrade uses cookies and similar technologies for the operation of the Service.',
         sections: [
           {
@@ -612,22 +616,25 @@ const translations = {
             ],
           },
           {
-            heading: '3. Analytics and Performance Cookies',
+            heading: '3. Analytics and Advertising Measurement Cookies',
             body: [
               'Vercel Analytics may collect anonymous, aggregated data about site performance (load times, error rates, pages visited) to help us improve the Service. This data does not include personally identifiable information.',
+              'Google Analytics sets cookies (such as _ga) to measure visits, sign-ups and purchases. If you are signed in when you buy a plan, the purchase we report to Google includes an internal account ID, not your name or email.',
+              'If you arrive from a Google ad, Google may set cookies (such as _gcl_au) so we can tell which ads lead to sign-ups and purchases.',
+              'Our own attribution cookie (zt_attr) remembers for 90 days which ad, campaign or website brought you here, plus your country, browser language and the first page you opened.',
               'If you arrive through a partner link, a referral cookie (zt_ref) remembers that partner for 90 days so we can credit them and apply your extra ZenMode days if you create an account.',
             ],
           },
           {
             heading: '4. What We Do Not Do',
             body: [
-              'ZenTrade does not use behavioral advertising or retargeting cookies. We do not track your activity on other websites. We do not share cookie data with ad networks. We do not use social media tracking cookies.',
+              'We do not show third-party ads on ZenTrade, and we do not use social media tracking cookies. We do not send your trades, journal notes or account balances to advertising services.',
             ],
           },
           {
             heading: '5. Cookie Control',
             body: [
-              'You can configure your browser to reject some or all cookies. Note that disabling essential cookies will prevent ZenTrade from functioning correctly, including logging in.',
+              'You can configure your browser to reject some or all cookies. You can also opt out of Google Analytics with the browser add-on at tools.google.com/dlpage/gaoptout and manage Google ads at adssettings.google.com. Note that disabling essential cookies will prevent ZenTrade from functioning correctly, including logging in.',
               'Instructions for common browsers: Chrome (chrome://settings/cookies), Firefox (Menu → Settings → Privacy), Safari (Preferences → Privacy), Edge (Settings → Cookies and site permissions).',
             ],
           },

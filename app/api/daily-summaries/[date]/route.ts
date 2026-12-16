@@ -29,7 +29,7 @@ export async function GET(
 
     if (!accountId) {
       return NextResponse.json(
-        { error: "account_id es requerido" },
+        { error: "account_id is required" },
         { status: 400 }
       );
     }

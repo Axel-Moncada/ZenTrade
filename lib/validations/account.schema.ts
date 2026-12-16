@@ -15,7 +15,7 @@ export const createAccountSchema = z.object({
     .optional(),
   platform: z
     .string()
-    .max(100, "La plataforma no puede exceder 100 caracteres")
+    .max(100, "Platform can't be longer than 100 characters")
     .optional(),
   initial_balance: z
     .number()
@@ -46,7 +46,7 @@ export const createAccountSchema = z.object({
     .nullable(),
   start_date: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe estar en formato YYYY-MM-DD"),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use the YYYY-MM-DD format"),
   status: z
     .enum(["active", "passed", "failed", "inactive"], {
       errorMap: () => ({ 
@@ -83,7 +83,7 @@ export const createAccountSchema = z.object({
     return startDate <= today;
   },
   {
-    message: "La fecha de inicio no puede ser futura",
+    message: "Start date can't be in the future",
     path: ["start_date"],
   }
 );
@@ -105,7 +105,7 @@ export const updateAccountSchema = z.object({
     .nullable(),
   platform: z
     .string()
-    .max(100, "La plataforma no puede exceder 100 caracteres")
+    .max(100, "Platform can't be longer than 100 characters")
     .optional()
     .nullable(),
   initial_balance: z
@@ -140,7 +140,7 @@ export const updateAccountSchema = z.object({
     .nullable(),
   start_date: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe estar en formato YYYY-MM-DD")
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use the YYYY-MM-DD format")
     .optional(),
   status: z
     .enum(["active", "passed", "failed", "inactive"])
@@ -180,7 +180,7 @@ export const updateAccountSchema = z.object({
     return true;
   },
   {
-    message: "La fecha de inicio no puede ser futura",
+    message: "Start date can't be in the future",
     path: ["start_date"],
   }
 );

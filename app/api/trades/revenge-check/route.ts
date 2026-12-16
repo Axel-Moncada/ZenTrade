@@ -33,7 +33,7 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const accountId = searchParams.get("account_id");
   if (!accountId) {
-    return NextResponse.json({ error: "account_id es requerido" }, { status: 400 });
+    return NextResponse.json({ error: "account_id is required" }, { status: 400 });
   }
 
   const today = new Date().toISOString().split("T")[0];

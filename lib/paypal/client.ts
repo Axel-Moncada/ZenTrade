@@ -88,7 +88,7 @@ export async function createSubscription(params: CreateSubscriptionParams): Prom
     },
     application_context: {
       brand_name:          'ZenTrade',
-      locale:              'es-CO',
+      locale:              'en-US',
       shipping_preference: 'NO_SHIPPING',
       user_action:         'SUBSCRIBE_NOW',
       payment_method: {

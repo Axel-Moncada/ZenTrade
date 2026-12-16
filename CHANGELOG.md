@@ -6,6 +6,20 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (2) — Checkout, soporte y errores en inglés; política de cookies corregida
+
+Rama `fix/english-checkout-y-cookies`. Aprobado por Axel ("todo en inglés, solo público gringo").
+
+- PayPal: `locale` pasa de `es-CO` a `en-US`.
+- Agente de soporte (`/api/webhooks/resend-inbound` y `/api/agents/support`): respondía al cliente en español y con datos viejos (Wompi, pagos en COP, import CSV desde Professional). Ahora ambos usan `lib/support/agent-prompt.ts` y `lib/support/reply-email.ts`, en inglés; escalan reembolsos y lo que no esté en la base de conocimiento.
+- Errores de la API y de validación que seguían en español. El endpoint interno `/api/agents/zencoach` también responde en inglés (el ZenCoach de la app ya lo hacía).
+- `/cookies` y `/privacy`: declaran Google Analytics, Google Ads, `zt_attr`, `zt_ref`, Gemini, Anthropic y Cloudflare. Antes negaban compartir datos con redes de anuncios.
+- `tests/english-only.test.ts` falla si vuelve a entrar español en la API, las validaciones o el soporte (136 tests en total).
+- PR #28 desplegado y migración 031 aplicada. Axel confirmó: pausar a un afiliado no corta sus comisiones, y cualquier reembolso anula la comisión completa.
+- **Encontrado, sin corregir (cambia el cobro, decide Axel):** (1) al cancelar, el usuario pierde el plan al instante, pero la app y `/refunds` prometen acceso hasta el final del período; (2) si PayPal falla al cancelar, `/api/billing/cancel` responde éxito igual y el cliente puede seguir pagando.
+
+---
+
 ## 2026-12-16 — Bloque A (primera entrega): programa de afiliados
 
 Rama `feat/bloque-a-afiliados`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-a-afiliados.md`.

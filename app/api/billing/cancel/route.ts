@@ -6,7 +6,7 @@ import { cancelSubscription } from '@/lib/paypal/client';
 export async function POST() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const { data: sub } = await supabaseAdmin
     .from('subscriptions')

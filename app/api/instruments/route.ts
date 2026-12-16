@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
       return NextResponse.json(
-        { error: 'No autenticado' },
+        { error: 'Unauthorized' },
         { status: 401 }
       );
     }
