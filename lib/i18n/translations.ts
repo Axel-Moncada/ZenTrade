@@ -172,7 +172,7 @@ const translations = {
     // ── Withdrawals page ─────────────────────────────────────
     withdrawals: {
       title: 'Withdrawals',
-      subtitle: 'Manage withdrawals from live accounts. You can only withdraw when your balance exceeds 30% of the initial balance.',
+      subtitle: 'Keep track of the payouts from your live accounts.',
       totalWithdrawn: 'Total Withdrawn',
       completed: 'Completed Withdrawals',
       lastWithdrawal: 'Last Withdrawal',

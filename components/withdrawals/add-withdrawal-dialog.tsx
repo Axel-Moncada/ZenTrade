@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { Account } from '@/types/accounts'
+import { maxWithdrawal } from '@/lib/withdrawals/rules'
+import { formatDateToISO } from '@/lib/utils/date-helpers'
 import {
   Dialog,
   DialogContent,
@@ -31,7 +33,7 @@ export function AddWithdrawalDialog({
   onSuccess 
 }: AddWithdrawalDialogProps) {
   const [amount, setAmount] = useState('')
-  const [withdrawalDate, setWithdrawalDate] = useState(new Date().toISOString().split('T')[0])
+  const [withdrawalDate, setWithdrawalDate] = useState(formatDateToISO(new Date()))
   const [notes, setNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -39,8 +41,7 @@ export function AddWithdrawalDialog({
   if (!account) return null
 
   // Calcular máximo disponible para retiro
-  const threshold = account.initial_balance * 1.30
-  const maxWithdrawal = Math.max(0, account.current_balance - threshold)
+  const available = maxWithdrawal(account)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -54,8 +55,8 @@ export function AddWithdrawalDialog({
       return
     }
 
-    if (withdrawalAmount > maxWithdrawal) {
-      setError(`${'Amount cannot exceed'} $${maxWithdrawal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`)
+    if (withdrawalAmount > available) {
+      setError(`${'Amount cannot exceed'} $${available.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`)
       return
     }
 
@@ -82,13 +83,13 @@ export function AddWithdrawalDialog({
       // Limpiar formulario
       setAmount('')
       setNotes('')
-      setWithdrawalDate(new Date().toISOString().split('T')[0])
+      setWithdrawalDate(formatDateToISO(new Date()))
       
       // Cerrar modal y notificar éxito
       onOpenChange(false)
       onSuccess()
-    } catch (err: any) {
-      setError(err.message)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the withdrawal')
     } finally {
       setLoading(false)
     }
@@ -113,10 +114,10 @@ export function AddWithdrawalDialog({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <ArrowDownToLine className="h-5 w-5 text-blue-400" />
-              {"Request Payout"}
+              {"Record payout"}
             </DialogTitle>
             <DialogDescription>
-              {"Payout from"} {account.name} ({account.broker})
+              {"Payout from"} {account.name}{account.broker ? ` (${account.broker})` : ""}
             </DialogDescription>
           </DialogHeader>
 
@@ -130,15 +131,15 @@ export function AddWithdrawalDialog({
                 </span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-400">{"30% threshold:"}</span>
+                <span className="text-slate-400">{"Starting balance:"}</span>
                 <span className="font-semibold text-slate-200">
-                  ${threshold.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                  ${account.initial_balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                 </span>
               </div>
               <div className="flex justify-between text-sm pt-2 border-t border-slate-700">
-                <span className="text-slate-300 font-medium">{"Max available:"}</span>
+                <span className="text-slate-300 font-medium">{"Profit available:"}</span>
                 <span className="font-bold text-emerald-400">
-                  ${maxWithdrawal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                  ${available.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                 </span>
               </div>
             </div>
@@ -157,7 +158,7 @@ export function AddWithdrawalDialog({
                   type="number"
                   step="0.01"
                   min="0"
-                  max={maxWithdrawal}
+                  max={available}
                   value={amount}
                   onChange={e => setAmount(e.target.value)}
                   placeholder="0.00"
@@ -167,7 +168,7 @@ export function AddWithdrawalDialog({
                 />
               </div>
               <p className="text-xs text-slate-500">
-                {"Max"}: ${maxWithdrawal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                {"Max"}: ${available.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
               </p>
             </div>
 
@@ -211,7 +212,7 @@ export function AddWithdrawalDialog({
             <Alert className="border-blue-500/50 bg-blue-500/10">
               <AlertTriangle className="h-4 w-4 text-blue-400" />
               <AlertDescription className="text-blue-400 text-xs">
-                {"The payout lowers your balance and is recorded as a manual adjustment on the account"}
+                {"This only records a payout in ZenTrade. Request the money from your firm. Your balance here goes down by this amount."}
               </AlertDescription>
             </Alert>
           </div>
@@ -232,7 +233,7 @@ export function AddWithdrawalDialog({
                   {"Processing..."}
                 </>
               ) : (
-                'Confirm Payout'
+                'Save payout'
               )}
             </Button>
           </DialogFooter>

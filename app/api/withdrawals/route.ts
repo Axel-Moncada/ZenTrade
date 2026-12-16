@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createWithdrawalSchema, maxWithdrawal } from '@/lib/withdrawals/rules'
 
 export async function GET(request: NextRequest) {
   try {
@@ -51,18 +52,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { account_id, amount, withdrawal_date, notes } = await request.json()
-
-    // Validaciones
-    if (!account_id || !amount || !withdrawal_date) {
-      return NextResponse.json({ 
-        error: 'Account, amount and withdrawal date are required' 
-      }, { status: 400 })
+    const parsed = createWithdrawalSchema.safeParse(await request.json().catch(() => null))
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.errors[0]?.message ?? 'Invalid data' }, { status: 400 })
     }
-
-    if (amount <= 0) {
-      return NextResponse.json({ error: 'Amount must be greater than 0' }, { status: 400 })
-    }
+    const { account_id, amount, withdrawal_date, notes } = parsed.data
 
     // Obtener cuenta y verificar pertenencia al usuario
     const { data: account, error: accountError } = await supabase
@@ -76,13 +70,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Account not found' }, { status: 404 })
     }
 
-    // Validar regla del 30%
-    const threshold = account.initial_balance * 1.30
-    const maxWithdrawal = account.current_balance - threshold
-
-    if (amount > maxWithdrawal) {
+    const available = maxWithdrawal(account)
+    if (amount > available) {
       return NextResponse.json({ 
-        error: `Amount exceeds the maximum available ($${maxWithdrawal.toFixed(2)})` 
+        error: `Amount exceeds the account's profit ($${available.toFixed(2)})` 
       }, { status: 400 })
     }
 
