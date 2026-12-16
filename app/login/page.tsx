@@ -12,6 +12,7 @@ import { GoogleSignInButton } from "@/components/google-signin-button";
 import { TurnstileWidget, TURNSTILE_ENABLED } from "@/components/auth/turnstile";
 import { ArrowLeft, LogIn, UserPlus, CheckCircle2 } from "lucide-react";
 import logoZen from "@/data/assets/Logo-white.png";
+import { useReferral } from "@/components/landing/use-referral";
 import { useI18n } from "@/lib/i18n/context";
 
 const COPY = {
@@ -58,6 +59,7 @@ export default function LoginPage() {
   const captchaPending = TURNSTILE_ENABLED && !captchaToken;
   const { locale } = useI18n();
   const c = COPY.en;
+  const referral = useReferral();
 
   // /register y los CTAs de "Sign up" llegan con ?mode=register
   useEffect(() => {
@@ -207,6 +209,12 @@ export default function LoginPage() {
               {c.register}
             </button>
           </div>
+
+          {mode === "register" && referral && (
+            <p className="mb-6 rounded-xl border border-zen-caribbean-green/40 bg-zen-caribbean-green/10 px-4 py-3 text-center text-sm font-medium text-zen-anti-flash">
+              Invited by {referral.name}: {referral.trialDays} days of ZenMode free
+            </p>
+          )}
 
           {/* Error Alert */}
           {error && (

@@ -13,6 +13,7 @@ import { TRIAL_ID_PREFIX, normalizeEmailForTrial } from "@/lib/trial/trial-statu
  *   cron diario la marca 'expired'. No se cobra nada ni se borran datos.
  * - Si el usuario paga durante la prueba, la activación de PayPal reutiliza la fila más
  *   reciente del usuario, así que la prueba se convierte en la suscripción pagada.
+ * - Quien llega por el link de un afiliado recibe 30 días (lib/affiliates/signup.ts decide cuántos).
  * - Una sola vez por email: `trial_grants` guarda el hash del email normalizado.
  */
 
@@ -20,7 +21,6 @@ export const TRIAL_DAYS = 7;
 export const TRIAL_PLAN = "zenmode" as const;
 /** Solo cuentas creadas desde el lanzamiento de la prueba (las anteriores no la reciben). */
 export const TRIAL_ELIGIBLE_FROM = "2026-12-14T00:00:00Z";
-const TRIAL_VARIANT = "trial-zenmode-7d";
 
 export function emailHashForTrial(email: string): string {
   return createHash("sha256").update(normalizeEmailForTrial(email)).digest("hex");
@@ -41,7 +41,7 @@ export type TrialGrantResult =
   | { granted: false; reason: "NO_EMAIL" | "NOT_ELIGIBLE" | "HAS_SUBSCRIPTION" | "ALREADY_USED" | "DB_ERROR" };
 
 /** Idempotente: se puede llamar en cada login; solo concede la primera vez. */
-export async function grantSignupTrial(user: TrialUser): Promise<TrialGrantResult> {
+export async function grantSignupTrial(user: TrialUser, days: number = TRIAL_DAYS): Promise<TrialGrantResult> {
   if (!user.email) return { granted: false, reason: "NO_EMAIL" };
   if (!user.created_at || new Date(user.created_at) < new Date(TRIAL_ELIGIBLE_FROM)) {
     return { granted: false, reason: "NOT_ELIGIBLE" };
@@ -60,7 +60,7 @@ export async function grantSignupTrial(user: TrialUser): Promise<TrialGrantResul
   if (existing && existing.length > 0) return { granted: false, reason: "HAS_SUBSCRIPTION" };
 
   const now = new Date();
-  const endsAt = new Date(now.getTime() + TRIAL_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  const endsAt = new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
   const emailHash = emailHashForTrial(user.email);
 
   // La clave primaria del hash hace que solo una llamada gane, aunque lleguen dos a la vez
@@ -80,7 +80,7 @@ export async function grantSignupTrial(user: TrialUser): Promise<TrialGrantResul
     status: "on_trial",
     processor_subscription_id: `${TRIAL_ID_PREFIX}${user.id}`,
     processor_customer_id: "trial",
-    variant_id: TRIAL_VARIANT,
+    variant_id: `trial-zenmode-${days}d`,
     current_period_end: endsAt,
     customer_portal_url: null,
     created_at: now.toISOString(),
@@ -93,6 +93,6 @@ export async function grantSignupTrial(user: TrialUser): Promise<TrialGrantResul
     return { granted: false, reason: "DB_ERROR" };
   }
 
-  console.log(`[trial] ZenMode ${TRIAL_DAYS} días concedido a ${user.id} hasta ${endsAt}`);
+  console.log(`[trial] ZenMode ${days} días concedido a ${user.id} hasta ${endsAt}`);
   return { granted: true, endsAt };
 }

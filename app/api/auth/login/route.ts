@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
 import { trackSignupCompletion, type SignupMethod } from "@/lib/analytics/save-signup-attribution";
-import { grantSignupTrial } from "@/lib/trial/signup-trial";
+import { applySignupBenefits } from "@/lib/affiliates/signup";
+import { REF_COOKIE } from "@/lib/affiliates/rules";
 import { CAPTCHA_ERROR_MESSAGE, captchaTokenField, isCaptchaError } from "@/lib/auth/captcha";
 
 const loginSchema = z.object({
@@ -57,7 +58,10 @@ export async function POST(request: NextRequest) {
 
     // T3.3b: si la prueba no se concedió al confirmar, el primer login la concede (idempotente)
     try {
-      await grantSignupTrial(data.user);
+      await applySignupBenefits(data.user, {
+        refCookie: request.cookies.get(REF_COOKIE)?.value,
+        isNewSignup: signup !== null,
+      });
     } catch (e) {
       console.error("[auth/login] trial grant failed:", e);
     }

@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/admin'
+import { PARTNER_VARIANT } from '@/lib/affiliates/partner-access'
 import { ExternalLink } from 'lucide-react'
 
 function isAdmin(email: string): boolean {
@@ -47,7 +48,7 @@ export default async function MetricsPage() {
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('accounts').select('*', { count: 'exact', head: true }),
     supabaseAdmin.from('newsletter_subscribers').select('*', { count: 'exact', head: true }),
-    supabaseAdmin.from('subscriptions').select('user_id, plan_key, status, current_period_end').in('status', ['active', 'on_trial']),
+    supabaseAdmin.from('subscriptions').select('user_id, plan_key, status, current_period_end, variant_id').in('status', ['active', 'on_trial']),
     supabaseAdmin.from('profiles').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)).eq('is_suspected_bot', false),
     supabaseAdmin.from('trades').select('*', { count: 'exact', head: true }).gte('created_at', daysAgo(7)),
     supabaseAdmin.from('profiles').select('id').eq('is_suspected_bot', true),
@@ -62,9 +63,9 @@ export default async function MetricsPage() {
   ).length
 
   // T3.3b: las pruebas de ZenMode (on_trial) no son clientes de pago: van aparte y sin bots
-  type SubRow = { user_id: string; plan_key: string; status: string; current_period_end: string | null }
+  type SubRow = { user_id: string; plan_key: string; status: string; current_period_end: string | null; variant_id: string | null }
   const allSubs = (subscriptions ?? []) as SubRow[]
-  const paidSubs = allSubs.filter(s => s.status === 'active')
+  const paidSubs = allSubs.filter(s => s.status === 'active' && s.variant_id !== PARTNER_VARIANT) // sin el ZenMode gratis de los afiliados
   const liveTrials = allSubs.filter(s =>
     s.status === 'on_trial' && !!s.current_period_end && new Date(s.current_period_end) > new Date() && !botIds.has(s.user_id)
   ).length

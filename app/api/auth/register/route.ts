@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ATTRIBUTION_COOKIE, parseAttribution } from "@/lib/analytics/attribution";
+import { REF_COOKIE, parseRefSlug } from "@/lib/affiliates/rules";
 import { CAPTCHA_ERROR_MESSAGE, captchaTokenField, isCaptchaError } from "@/lib/auth/captcha";
 
 const registerSchema = z.object({
@@ -32,6 +33,9 @@ export async function POST(request: Request) {
       .find((c) => c.startsWith(`${ATTRIBUTION_COOKIE}=`))
       ?.slice(ATTRIBUTION_COOKIE.length + 1);
     const attribution = parseAttribution(rawAttr);
+    const ref = parseRefSlug(
+      cookieHeader.split("; ").find((c) => c.startsWith(`${REF_COOKIE}=`))?.slice(REF_COOKIE.length + 1)
+    );
     const supabase = await createClient();
 
     const { data, error } = await supabase.auth.signUp({
@@ -43,6 +47,7 @@ export async function POST(request: Request) {
         data: {
           signup_locale: "en",
           ...(attribution ? { attribution } : {}),
+          ...(ref ? { ref } : {}),
         },
       },
     });

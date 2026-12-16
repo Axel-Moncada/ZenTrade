@@ -6,6 +6,23 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 — Bloque A (primera entrega): programa de afiliados
+
+Rama `feat/bloque-a-afiliados`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-a-afiliados.md`.
+
+- **[A1]** `supabase/031_affiliates_v2.sql`: `affiliate_codes` pasa a ser la tabla de afiliados (slug, emails, estado, 30 % por 12 meses, 30 días de prueba), `profiles.referred_by` protegido con un trigger y tabla `affiliate_commissions`. No cambia políticas RLS. Los códigos viejos quedan pausados.
+- **[A2]** `?ref=<slug>` guarda `zt_ref` 90 días (último clic), solo si el afiliado está activo. El referido se guarda una vez, al registrarse; sin auto-referidos. Reglas puras en `lib/affiliates/rules.ts`.
+- **[A3]** Los referidos reciben 30 días de ZenMode en vez de 7. Aviso "Invited by <name>" en la home y el registro.
+- **[A4]** El webhook de PayPal registra la comisión de cada pago (idempotente por venta, aunque llegue antes que la activación) y la anula con `PAYMENT.SALE.REFUNDED`/`REVERSED`. Si falla, responde 500 para que PayPal reintente.
+- **[A7]** `/partners` con términos y formulario (campo trampa y tope por hora), en el footer y el sitemap.
+- Panel `/dashboard/admin/affiliates` rehecho en inglés: crear, activar, pausar, copiar link, registros y comisiones.
+- Decisión del fundador: el creador tiene ZenMode gratis mientras sea afiliado activo (`lib/affiliates/partner-access.ts`); no cuenta como cliente de pago.
+- `/cookies` menciona `zt_ref`. 11 tests nuevos (133 en total).
+- Corrección operativa: la migración 030 no se había aplicado al desplegar el PR #27; del 14 al 16 de diciembre Free y Starter no podían importar CSV y las cuentas nuevas no recibían la prueba. Aplicada el 2026-12-16.
+- **Pendiente (👤):** aplicar la 031 antes del merge, agregar los dos eventos de reembolso al webhook de PayPal y hacer las pruebas reales. Después: A5 y A6.
+
+---
+
 ## 2026-12-14 (7) — Bloque 3a: import CSV en Free (30/mes) y 7 días de ZenMode
 
 Rama `feat/bloque-3-activacion`. Reporte: `PROYECTO GENERAL/REPORTES/bloque-3a.md`.

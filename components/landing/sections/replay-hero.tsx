@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 import { track } from "@/lib/analytics/track";
+import { useReferral } from "@/components/landing/use-referral";
 import { monoFont } from "@/components/landing/fonts";
 import {
   ALERT_MINUTE,
@@ -106,6 +107,7 @@ function stepSim(s: Sim): Sim {
 export default function ReplayHero() {
   const { locale } = useI18n();
   const c = COPY.en;
+  const referral = useReferral();
   const [sim, setSim] = useState<Sim>(START);
   const [reduced, setReduced] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -201,6 +203,11 @@ export default function ReplayHero() {
     <section className="relative mx-auto flex max-w-[1240px] flex-wrap items-center gap-12 px-4 pb-16 pt-28 sm:px-6 md:pt-32 lg:pb-[72px]">
       {/* Texto */}
       <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
+        {referral && (
+          <p className="self-start rounded-xl border border-zen-caribbean-green/40 bg-zen-caribbean-green/10 px-4 py-2.5 text-sm font-semibold text-zen-anti-flash">
+            Invited by {referral.name}: {referral.trialDays} days of ZenMode free for new accounts
+          </p>
+        )}
         <div className="inline-flex items-center gap-2 self-start rounded-full border border-[#F5A524]/35 bg-[#F5A524]/[0.08] px-3 py-1.5 text-[13px] font-semibold text-[#F5A524]">
           {c.pill}
         </div>
@@ -217,7 +224,7 @@ export default function ReplayHero() {
             {c.cta}
           </Link>
           <div className="flex flex-col text-sm text-[#8FA0A3]">
-            <span>{c.ctaNote}</span>
+            <span>{referral ? `Includes ${referral.trialDays} days of ZenMode · No card required` : c.ctaNote}</span>
             <span className="text-xs">{c.planNote}</span>
           </div>
         </div>

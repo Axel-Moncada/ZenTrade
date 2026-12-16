@@ -1,38 +1,21 @@
-import { redirect } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { supabaseAdmin } from '@/lib/supabase/admin';
-import AffiliatesAdminPanel from '@/components/admin/affiliates-admin-panel';
-
-function isAdmin(email: string): boolean {
-  const adminEmails = (process.env.ADMIN_EMAILS ?? '')
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-  return adminEmails.includes(email.toLowerCase());
-}
+import { redirect } from "next/navigation";
+import AffiliatesAdminPanel from "@/components/admin/affiliates-admin-panel";
+import { isAdminSession } from "@/lib/affiliates/require-admin";
+import { listAffiliates } from "@/lib/affiliates/list";
 
 export default async function AffiliatesAdminPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) redirect('/login');
-  if (!user.email || !isAdmin(user.email)) redirect('/dashboard');
-
-  const { data: codes } = await supabaseAdmin
-    .from('affiliate_codes')
-    .select('*, affiliate_conversions(id, commission_cents, discounted_amount_cents, created_at)')
-    .order('created_at', { ascending: false });
+  if (!(await isAdminSession())) redirect("/dashboard");
+  const affiliates = await listAffiliates();
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-zen-anti-flash">Afiliados</h1>
-        <p className="text-sm text-zen-text-muted mt-1">
-          Gestiona códigos de influencers y códigos de descuento
+        <h1 className="text-2xl font-semibold text-zen-anti-flash">Affiliates</h1>
+        <p className="mt-1 text-sm text-zen-text-muted">
+          Partner links, signups and commissions. Applications from /partners arrive as pending.
         </p>
       </div>
-
-      <AffiliatesAdminPanel codes={codes ?? []} />
+      <AffiliatesAdminPanel affiliates={affiliates} />
     </div>
   );
 }

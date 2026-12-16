@@ -74,7 +74,7 @@ const COPY = {
     monthly: 'Monthly',
     annual: 'Annual',
     nextCharge: 'Next charge',
-    trialEnds: 'Your 7 days of ZenMode end',
+    trialEnds: 'Your ZenMode trial ends',
     trialNoCharge: 'No card on file: nothing will be charged. After that you move to the Free plan and keep all your data.',
     dateFormat: 'MMMM d, yyyy',
     pastDue: 'Payment failed. Update your payment method to avoid suspension.',
