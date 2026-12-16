@@ -32,6 +32,7 @@ interface ExecutionRow {
   tick_size: number | string;
   position_after: number | null;
   executed_at: string;
+  received_at: string;
 }
 
 export interface SyncResult {
@@ -40,6 +41,8 @@ export interface SyncResult {
   pendingLink: string[];
   /** Ejecuciones guardadas que esperan un plan superior */
   heldForUpgrade: number;
+  /** Parece faltar una ejecución reciente: conviene volver a llamar en un minuto */
+  waiting: boolean;
 }
 
 export async function getUserSyncAccess(
@@ -65,7 +68,7 @@ async function readOpenExecutions(userId: string, link: LinkRow): Promise<Execut
     const { data, error } = await supabaseAdmin
       .from("broker_executions")
       .select(
-        "id, execution_id, instrument_raw, root_symbol, side, quantity, allocated_quantity, price, commission, point_value, tick_size, position_after, executed_at"
+        "id, execution_id, instrument_raw, root_symbol, side, quantity, allocated_quantity, price, commission, point_value, tick_size, position_after, executed_at, received_at"
       )
       .eq("user_id", userId)
       .eq("source", link.source)
@@ -135,6 +138,7 @@ const toFill = (r: ExecutionRow): Fill => ({
   pointValue: Number(r.point_value),
   executedAt: r.executed_at,
   positionAfter: r.position_after,
+  receivedAt: r.received_at,
 });
 
 function clockTime(iso: string, timezone: string): string {
@@ -166,10 +170,10 @@ function toRecord(item: BuildItem, link: LinkRow, instruments: Map<string, strin
   };
 }
 
-async function syncLink(userId: string, link: LinkRow, timezone: string): Promise<number> {
+async function syncLink(userId: string, link: LinkRow, timezone: string): Promise<{ created: number; waiting: boolean }> {
   const rows = await readOpenExecutions(userId, link);
-  const items = buildTrades(rows.map(toFill));
-  if (items.length === 0) return 0;
+  const { items, waiting } = buildTrades(rows.map(toFill));
+  if (items.length === 0) return { created: 0, waiting };
   const instruments = await resolveInstruments(rows);
   const records = items.map((item) => toRecord(item, link, instruments, timezone));
 
@@ -182,7 +186,7 @@ async function syncLink(userId: string, link: LinkRow, timezone: string): Promis
     if (error) throw new Error(`record_synced_trades: ${error.message}`);
     created += Number(data ?? 0);
   }
-  return created;
+  return { created, waiting };
 }
 
 /** Se puede llamar las veces que haga falta: cada ejecución se usa una sola vez. */
@@ -197,16 +201,21 @@ export async function syncUserTrades(userId: string): Promise<SyncResult> {
   const links = (data as LinkRow[]).filter((l) => !l.ignored);
   const pendingLink = links.filter((l) => !l.account_id).map((l) => l.external_account);
   const linked = links.filter((l) => l.account_id);
-  if (linked.length === 0) return { created: 0, pendingLink, heldForUpgrade: 0 };
+  if (linked.length === 0) return { created: 0, pendingLink, heldForUpgrade: 0, waiting: false };
 
   const access = await getUserSyncAccess(userId);
   // Si bajó de plan, siguen activas las primeras que vinculó
   const activeCount = access.allowed ? (access.accountLimit ?? linked.length) : 0;
 
   let created = 0;
-  for (const link of linked.slice(0, activeCount)) created += await syncLink(userId, link, access.timezone);
+  let waiting = false;
+  for (const link of linked.slice(0, activeCount)) {
+    const result = await syncLink(userId, link, access.timezone);
+    created += result.created;
+    waiting = waiting || result.waiting;
+  }
   const held = await Promise.all(linked.slice(activeCount).map((l) => countOpenExecutions(userId, l)));
-  return { created, pendingLink, heldForUpgrade: held.reduce((a, b) => a + b, 0) };
+  return { created, pendingLink, heldForUpgrade: held.reduce((a, b) => a + b, 0), waiting };
 }
 
 /**

@@ -6,6 +6,19 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (7) — Auto-sync con NinjaTrader 8: Add-On (PR B)
+
+Rama `feat/sync-addon-nt8`. El PR A (#33) y la migración 033 ya están en producción. Sin migraciones nuevas.
+
+- `integrations/ninjatrader/ZenTradeSync.cs`: cola en disco, reintentos, relectura de la sesión, token cifrado (DPAPI), log y ventana *New → ZenTrade Sync*. Guía de uso y publicación en su `README.md`.
+- **Corrección del PR A:** NinjaTrader entrega en cualquier orden las ejecuciones del mismo instante, y `build-trades.ts` habría descartado esos trades. Ahora las ordena por posición. Ante un hueco recién recibido espera 1 min antes de descartar, y avisa al Add-On con `recheckInSeconds`.
+- **`Execution.Position` no es confiable** después de una reconexión. El Add-On calcula la posición desde la que informa el broker.
+- Comprobado con el historial local de Axel (473 ejecuciones, solo lectura): 110 trades y 1 ejecución sin cierre. El resultado no cambia con el orden de llegada.
+- Las comisiones de ese historial son todas 0: sin plantilla de comisiones en NinjaTrader, el resultado es bruto. Hay que decirlo en la pantalla del PR C.
+- **Falta:** probarlo dentro de NinjaTrader (Sim101 y una evaluación), comparar el P&L con Trade Performance y exportar el zip para `/downloads`.
+
+---
+
 ## 2026-12-16 (6) — Auto-sync con NinjaTrader 8: backend (PR A)
 
 Rama `feat/sync-backend`. Spec: `TAREAS-SYNC-NINJATRADER-2026-12-16.md` (TA.1 a TA.6). Aún no hay pantalla ni Add-On.
