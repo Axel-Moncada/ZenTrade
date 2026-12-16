@@ -1,6 +1,7 @@
 import type { User } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { normalizeEmailForTrial } from "@/lib/trial/trial-status";
+import { sendTrialWelcome } from "@/lib/trial/trial-emails";
 import { TRIAL_DAYS, grantSignupTrial } from "@/lib/trial/signup-trial";
 import { parseRefSlug } from "@/lib/affiliates/rules";
 import { grantPartnerAccess } from "@/lib/affiliates/partner-access";
@@ -80,5 +81,8 @@ export async function applySignupBenefits(
   } catch (e) {
     console.error("[affiliates] no se pudo dar ZenMode al afiliado:", e);
   }
-  if (!isPartner) await grantSignupTrial(user, await trialDaysFor(user.id));
+  if (isPartner) return;
+
+  const trial = await grantSignupTrial(user, await trialDaysFor(user.id));
+  if (trial.granted && user.email) await sendTrialWelcome(user.id, user.email, trial.endsAt);
 }
