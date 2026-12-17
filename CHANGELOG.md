@@ -6,6 +6,19 @@ Formato: fecha · qué se hizo · archivos clave · pendientes o decisiones.
 
 ---
 
+## 2026-12-16 (12) — Diseño de los correos de la prueba (T10.4)
+
+Rama `feat/diseno-correos-prueba`.
+
+- Los 6 correos usan el diseño de "Confirm your account": fondo oscuro, logo, tarjeta verde y un botón (E8 no lleva). Los textos y la versión en texto plano no cambian; en el diseño, los enlaces se muestran sin `https://www.`.
+- `lib/trial/trial-email-html.ts` (nuevo) arma el correo; los textos siguen en `trial-email-copy.ts`.
+- `npm run preview:trial-emails` genera los HTML en `.preview/`; con `-- --send correo` también los envía con `[TEST]`.
+- `supabase/templates/confirmation.html`: fuera "pass evaluations", "dominating your evaluations", Tradoverse, Uprofit y "Used by futures traders operating on".
+- Dirección postal igual a la del documento de tareas ("Barrio Capri").
+- **Pendiente (👤):** revisar los 6 en Gmail y Outlook, y pegar de nuevo la plantilla de confirmación en Supabase.
+
+---
+
 ## 2026-12-16 (11) — Correos durante la prueba de ZenMode (T10.1)
 
 Rama `feat/correos-prueba`.

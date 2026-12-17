@@ -27,6 +27,7 @@ vi.mock("resend", () => ({
 vi.mock("@/lib/supabase/admin", () => ({ supabaseAdmin: fakeSupabase(() => h.db!) }));
 
 import { dueTrialEmail, firstName, trialEmailCopy, type TrialEmailKind } from "@/lib/trial/trial-email-copy";
+import { renderTrialEmail } from "@/lib/trial/trial-email-html";
 import { sendDueTrialEmails, sendTrialWelcome } from "@/lib/trial/trial-emails";
 
 const USER = "00000000-0000-4000-8000-000000000001";
@@ -89,6 +90,18 @@ describe("textos", () => {
       expect(body.startsWith("Hi Ann,")).toBe(true);
     }
   });
+  it("el diseño conserva el texto completo y pone un solo botón donde toca", () => {
+    const plain = (html: string) =>
+      html.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    for (const [kind, trades] of [["e0", 0], ["e3", 0], ["e3", 2], ["e5", 0], ["e7", 0], ["e8", 0]] as const) {
+      const copy = trialEmailCopy(kind, { ...data, trades });
+      const { html, text, subject } = renderTrialEmail(kind, { ...data, trades }, null);
+      for (const paragraph of copy.body.split("\n\n")) expect(plain(html)).toContain(paragraph.replace(/https:\/\/www\./g, ""));
+      expect(text.startsWith(copy.body)).toBe(true);
+      expect(subject.endsWith(copy.highlight)).toBe(true);
+      expect(html.match(/&rarr;/g)?.length ?? 0).toBe(kind === "e8" ? 0 : 1);
+    }
+  });
   it("e7 dice hoy o mañana según la fecha del Este", () => {
     expect(trialEmailCopy("e7", data).subject).toBe("ZenMode ends today");
     expect(trialEmailCopy("e7", { ...data, now: cron(6) }).subject).toBe("ZenMode ends tomorrow");
@@ -118,7 +131,7 @@ describe("envíos", () => {
     expect((await sendDueTrialEmails(cron(5))).e5).toBe(0);
     expect(sent()).toHaveLength(1);
     expect(sent()[0].text).toContain("1 Test St, Cali");
-    expect(sent()[0].html).toContain("unsubscribe here");
+    expect(sent()[0].html).toMatch(/href="https:[^"]*\/api\/email\/unsubscribe\?[^"]*"[^>]*>Unsubscribe</);
     expect(sent()[0].headers?.["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
   });
   it("sin dirección postal no salen los promocionales", async () => {
