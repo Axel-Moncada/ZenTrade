@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "reactivate": "tsx scripts/reactivate-users.ts"
+    "reactivate": "tsx scripts/reactivate-users.ts",
+    "preview:trial-emails": "tsx scripts/preview-trial-emails.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.79.0",

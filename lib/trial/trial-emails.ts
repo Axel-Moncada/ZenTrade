@@ -3,8 +3,9 @@ import { resend } from "@/lib/resend/client";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { TRIAL_ID_PREFIX } from "@/lib/trial/trial-status";
 import {
-  dueTrialEmail, isPromotional, trialEmailCopy, trialEmailFooter, trialEmailHtml, type TrialEmailKind,
+  dueTrialEmail, isPromotional, TRIAL_EMAIL_FROM, TRIAL_EMAIL_REPLY_TO, type TrialEmailKind,
 } from "@/lib/trial/trial-email-copy";
+import { renderTrialEmail, type PromoFooter } from "@/lib/trial/trial-email-html";
 
 /**
  * T10.1: correos de Axel durante la prueba de ZenMode. e0 sale al empezar; el resto, en el cron diario
@@ -13,8 +14,6 @@ import {
  */
 
 const DAY = 86_400_000;
-const SENDER = "info@zen-trader.com";
-const FROM = `Axel from ZenTrade <${SENDER}>`;
 
 interface Recipient {
   id: string;
@@ -34,15 +33,14 @@ async function countTrades(userId: string): Promise<number> {
 
 /** Devuelve true solo si el correo salió. Reserva la fila antes de enviar para que dos procesos no lo repitan. */
 async function sendTrialEmail(to: Recipient, kind: TrialEmailKind, now: Date): Promise<boolean> {
-  let promo: { address: string; unsubscribe: string } | null = null;
+  let promo: PromoFooter | null = null;
   if (isPromotional(kind)) {
     const address = process.env.COMPANY_POSTAL_ADDRESS?.trim();
     if (!address) return false;
     promo = { address, unsubscribe: unsubscribeUrl(to.email) };
   }
   const trades = kind === "e3" ? await countTrades(to.id) : 0;
-  const { subject, body } = trialEmailCopy(kind, { name: to.name, endsAt: to.endsAt, trades, now });
-  const footer = trialEmailFooter(promo);
+  const { subject, text, html } = renderTrialEmail(kind, { name: to.name, endsAt: to.endsAt, trades, now }, promo);
 
   const { error: claimError } = await supabaseAdmin.from("trial_emails").insert({ user_id: to.id, kind });
   if (claimError) {
@@ -54,12 +52,12 @@ async function sendTrialEmail(to: Recipient, kind: TrialEmailKind, now: Date): P
   try {
     const result = await resend.emails.send(
       {
-        from: FROM,
-        replyTo: SENDER,
+        from: TRIAL_EMAIL_FROM,
+        replyTo: TRIAL_EMAIL_REPLY_TO,
         to: to.email,
         subject,
-        text: `${body}\n\n--\n${footer}`,
-        html: trialEmailHtml(body, footer),
+        text,
+        html,
         ...(promo && {
           headers: {
             "List-Unsubscribe": `<${promo.unsubscribe}>`,
